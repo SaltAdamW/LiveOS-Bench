@@ -1,0 +1,1141 @@
+core/cli.py
+  s_1127743a4ed400::t_7fa015772bfb47 230,285
+livesuite/db.py
+  s_1127743a4ed400::t_075b699922605e 478-520,671-673
+core/trigger_engine.py
+  s_1127743a4ed400::t_0a8d72defbf547 73-76
+livesuite/server.py
+  s_1127743a4ed400::t_6cad8fd97341e1 266-273,519,524-525,529,532,545,566-608,656,660-703
+  s_1127743a4ed400::t_5dc8e21842a5c8 704
+livesuite/static/app.js
+  s_1127743a4ed400::t_992fa947ae78a5 171,173-174
+  s_1127743a4ed400::t_4fb3c5e45a8ca3 84,87-102,334-335,348-349,599,669-691,693-694,698,700-701
+README.md
+  s_1127743a4ed400::t_93bd0367ed0113 3,5,7-27,31,33-47,49,51-54,56-59,63,65,67,69-92,94-119,123,128-134,136-144,149,151,156,161,163-167,170,172-182,185,187,190-191,194,196,198-200,203,208,212-217
+README_EN.md
+  s_1127743a4ed400::t_e6873be27f2614 1-52
+livesuite/static/probe.js
+  s_1127743a4ed400::t_7ca589758fe709 340-343,353-357,359,361-362,369
+ci/verify_task.py
+  s_1127743a4ed400::t_1b454ebdf99008 122,135,140-151,179,191
+tests/test_dual_oracle_e2e.py
+  s_1127743a4ed400::t_ed64b72960acf7 1,13-19,21-22,29-31,34,36,39-46,49-50,56,62,67
+docs/ARCHITECTURE.md
+  s_1127743a4ed400::t_f1eb1658d54e9a 1,3,5,7-11,13,17-38
+docs/80_TASKS_BLUEPRINT.md
+  s_1127743a4ed400::t_ec626b3e7fdd06 1,3,7,9-17,19-27,29-53,57-59,61-63,65-68
+livesuite/static/index.html
+  s_1127743a4ed400::t_5ff2b91e9d99ee 54,141
+tasks/blueprint_80.yaml
+  s_1127743a4ed400::t_5838175f1ed9f0 31,42,52,63,73,83,93,103,114,124,134,144,155,165,175,198,209,219,229,239,250,260,270,280,290,300,310,320,330,340,362,372,382,392,402,412,422,432,442,452,462,472,482,492,502,525,536,547,557,568,578,589,600,610,621,631,642,652,663,673,696,706,716,726,736,746,756,766,776,786,796,806,816,826,836
+tasks/dim1_async_validation_error_appeari_12/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_ca811e0989098c 1-247
+tasks/dim1_async_validation_error_appeari_12/app_seed/seed.json
+  s_1127743a4ed400::t_47f34586e90116 1-91
+tasks/dim1_async_validation_error_appeari_12/oracle/live_oracle.py
+  s_1127743a4ed400::t_b6ac8aa1ddf4c3 1-108
+tasks/dim1_async_validation_error_appeari_12/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_155895682e90c6 1-43
+tasks/dim1_async_validation_error_appeari_12/task.toml
+  s_1127743a4ed400::t_d6f1cdc551a5a6 1-17
+tasks/dim1_async_validation_error_appeari_12/timeline.yaml
+  s_1127743a4ed400::t_9188615ba9d433 1-29
+tasks/dim1_async_validation_error_appeari_12/verifier/grade.py
+  s_1127743a4ed400::t_949b8cd9a04133 1-187
+tasks/dim1_auto_refresh_dashboard_mid_int_10/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_8790e13c96f21d 1-222
+tasks/dim1_auto_refresh_dashboard_mid_int_10/app_seed/seed.json
+  s_1127743a4ed400::t_1666989a588da4 1-90
+tasks/dim1_auto_refresh_dashboard_mid_int_10/oracle/live_oracle.py
+  s_1127743a4ed400::t_04bb4dee018d6c 1-74
+tasks/dim1_auto_refresh_dashboard_mid_int_10/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_66dbd7d2593d98 1-43
+tasks/dim1_auto_refresh_dashboard_mid_int_10/task.toml
+  s_1127743a4ed400::t_126edafea9c97b 1-17
+tasks/dim1_auto_refresh_dashboard_mid_int_10/timeline.yaml
+  s_1127743a4ed400::t_e91fa6f186401e 1-35
+tasks/dim1_auto_refresh_dashboard_mid_int_10/verifier/grade.py
+  s_1127743a4ed400::t_cc966707e2b4ba 1-162
+tasks/dim1_background_batch_update_rewrit_15/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_990c502f58690c 1-267
+tasks/dim1_background_batch_update_rewrit_15/app_seed/seed.json
+  s_1127743a4ed400::t_b3a50a62c78f9a 1-91
+tasks/dim1_background_batch_update_rewrit_15/oracle/live_oracle.py
+  s_1127743a4ed400::t_27fbca990b7212 1-94
+tasks/dim1_background_batch_update_rewrit_15/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_b9ee45713a12af 1-43
+tasks/dim1_background_batch_update_rewrit_15/task.toml
+  s_1127743a4ed400::t_7d4f32d58ed780 1-17
+tasks/dim1_background_batch_update_rewrit_15/timeline.yaml
+  s_1127743a4ed400::t_240ea94c915895 1-29
+tasks/dim1_background_batch_update_rewrit_15/verifier/grade.py
+  s_1127743a4ed400::t_bcbf441b23974b 1-175
+tasks/dim1_column_resize_during_click_13/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_2282aded7385a7 1-197
+tasks/dim1_column_resize_during_click_13/app_seed/seed.json
+  s_1127743a4ed400::t_8c94184fc8d990 1-95
+tasks/dim1_column_resize_during_click_13/oracle/live_oracle.py
+  s_1127743a4ed400::t_38a9e2738fa2c7 1-74
+tasks/dim1_column_resize_during_click_13/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_a69212d2c2c6d4 1-43
+tasks/dim1_column_resize_during_click_13/task.toml
+  s_1127743a4ed400::t_124e5cb033a6ff 1-17
+tasks/dim1_column_resize_during_click_13/timeline.yaml
+  s_1127743a4ed400::t_ead510f28c9c82 1-29
+tasks/dim1_column_resize_during_click_13/verifier/grade.py
+  s_1127743a4ed400::t_e7749fece2735f 1-162
+tasks/dim1_dom_reflow_when_filter_applied_05/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_fc06bc9dc642df 1-212
+tasks/dim1_dom_reflow_when_filter_applied_05/app_seed/seed.json
+  s_1127743a4ed400::t_bbab0ba00a3a02 1-78
+tasks/dim1_dom_reflow_when_filter_applied_05/oracle/live_oracle.py
+  s_1127743a4ed400::t_79b8fecbbd3795 1-74
+tasks/dim1_dom_reflow_when_filter_applied_05/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_b679ed11e15253 1-43
+tasks/dim1_dom_reflow_when_filter_applied_05/task.toml
+  s_1127743a4ed400::t_c919fea2ab275a 1-17
+tasks/dim1_dom_reflow_when_filter_applied_05/timeline.yaml
+  s_1127743a4ed400::t_e6dc82398d1b08 1-29
+tasks/dim1_dom_reflow_when_filter_applied_05/verifier/grade.py
+  s_1127743a4ed400::t_7f1fc25a1f8190 1-162
+tasks/dim1_drag_and_drop_target_moving_du_11/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_8d8cb2f76feabd 1-197
+tasks/dim1_drag_and_drop_target_moving_du_11/app_seed/seed.json
+  s_1127743a4ed400::t_2454aae032c22f 1-91
+tasks/dim1_drag_and_drop_target_moving_du_11/oracle/live_oracle.py
+  s_1127743a4ed400::t_b59ece117982ff 1-74
+tasks/dim1_drag_and_drop_target_moving_du_11/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_b08af636c12e61 1-43
+tasks/dim1_drag_and_drop_target_moving_du_11/task.toml
+  s_1127743a4ed400::t_7d2e3671b68887 1-17
+tasks/dim1_drag_and_drop_target_moving_du_11/timeline.yaml
+  s_1127743a4ed400::t_baec275838b4df 1-29
+tasks/dim1_drag_and_drop_target_moving_du_11/verifier/grade.py
+  s_1127743a4ed400::t_c605e8355060a8 1-162
+tasks/dim1_lazy_load_render_lag_on_list_s_04/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_918f7be5190c1a 1-222
+tasks/dim1_lazy_load_render_lag_on_list_s_04/app_seed/seed.json
+  s_1127743a4ed400::t_9dff4816c0af9f 1-78
+tasks/dim1_lazy_load_render_lag_on_list_s_04/oracle/live_oracle.py
+  s_1127743a4ed400::t_ec563d4d78fae6 1-74
+tasks/dim1_lazy_load_render_lag_on_list_s_04/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_f859947d5c16d2 1-43
+tasks/dim1_lazy_load_render_lag_on_list_s_04/task.toml
+  s_1127743a4ed400::t_0bf771c1328256 1-17
+tasks/dim1_lazy_load_render_lag_on_list_s_04/timeline.yaml
+  s_1127743a4ed400::t_c0f01afa91cf7e 1-29
+tasks/dim1_lazy_load_render_lag_on_list_s_04/verifier/grade.py
+  s_1127743a4ed400::t_684f3396531fea 1-162
+tasks/dim1_live_price_ticker_updates_fiel_07/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_92094f04837aff 1-252
+tasks/dim1_live_price_ticker_updates_fiel_07/app_seed/seed.json
+  s_1127743a4ed400::t_5c705265473981 1-91
+tasks/dim1_live_price_ticker_updates_fiel_07/oracle/live_oracle.py
+  s_1127743a4ed400::t_0183187a1fe7fa 1-94
+tasks/dim1_live_price_ticker_updates_fiel_07/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_5c9b23dc6be705 1-43
+tasks/dim1_live_price_ticker_updates_fiel_07/task.toml
+  s_1127743a4ed400::t_f4db9e0d0a88dc 1-17
+tasks/dim1_live_price_ticker_updates_fiel_07/timeline.yaml
+  s_1127743a4ed400::t_37df3b6fc48006 1-29
+tasks/dim1_live_price_ticker_updates_fiel_07/verifier/grade.py
+  s_1127743a4ed400::t_e97b325dc273da 1-175
+tasks/dim1_modal_pops_over_submit_button__03/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_a8d1047befc931 1-237
+tasks/dim1_modal_pops_over_submit_button__03/app_seed/seed.json
+  s_1127743a4ed400::t_6484e1f8f86842 1-91
+tasks/dim1_modal_pops_over_submit_button__03/oracle/live_oracle.py
+  s_1127743a4ed400::t_f661fe761cc561 1-108
+tasks/dim1_modal_pops_over_submit_button__03/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_09f64594a5ff25 1-43
+tasks/dim1_modal_pops_over_submit_button__03/task.toml
+  s_1127743a4ed400::t_72dd5b620b80f4 1-17
+tasks/dim1_modal_pops_over_submit_button__03/timeline.yaml
+  s_1127743a4ed400::t_6c3aa7c45250b9 1-29
+tasks/dim1_modal_pops_over_submit_button__03/verifier/grade.py
+  s_1127743a4ed400::t_6ccdca27a003f3 1-187
+tasks/dim1_nested_hover_menu_with_expandi_16/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_c22c40fb2d5a57 1-202
+tasks/dim1_nested_hover_menu_with_expandi_16/app_seed/seed.json
+  s_1127743a4ed400::t_c345d9195a65dd 1-91
+tasks/dim1_nested_hover_menu_with_expandi_16/oracle/live_oracle.py
+  s_1127743a4ed400::t_c8eb254067ae08 1-74
+tasks/dim1_nested_hover_menu_with_expandi_16/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_7c27a41e8a8e7b 1-43
+tasks/dim1_nested_hover_menu_with_expandi_16/task.toml
+  s_1127743a4ed400::t_e8db2fb64844c2 1-17
+tasks/dim1_nested_hover_menu_with_expandi_16/timeline.yaml
+  s_1127743a4ed400::t_78770d81e53914 1-29
+tasks/dim1_nested_hover_menu_with_expandi_16/verifier/grade.py
+  s_1127743a4ed400::t_06c5353a8d6a56 1-162
+tasks/dim1_progressive_image_load_shiftin_06/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_c2fb07e9a32a52 1-212
+tasks/dim1_progressive_image_load_shiftin_06/app_seed/seed.json
+  s_1127743a4ed400::t_b4f8f472fa10c6 1-83
+tasks/dim1_progressive_image_load_shiftin_06/oracle/live_oracle.py
+  s_1127743a4ed400::t_db821fb82e4b14 1-74
+tasks/dim1_progressive_image_load_shiftin_06/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_46373ee67217a7 1-43
+tasks/dim1_progressive_image_load_shiftin_06/task.toml
+  s_1127743a4ed400::t_f8a0cd9f68d59e 1-17
+tasks/dim1_progressive_image_load_shiftin_06/timeline.yaml
+  s_1127743a4ed400::t_16f53af5ad73fe 1-35
+tasks/dim1_progressive_image_load_shiftin_06/verifier/grade.py
+  s_1127743a4ed400::t_a02546471402c5 1-162
+tasks/dim1_row_deleted_by_background_job__09/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_330622d5776046 1-192
+tasks/dim1_row_deleted_by_background_job__09/app_seed/seed.json
+  s_1127743a4ed400::t_42920ca78e077a 1-91
+tasks/dim1_row_deleted_by_background_job__09/oracle/live_oracle.py
+  s_1127743a4ed400::t_eaf43421a7ab0c 1-74
+tasks/dim1_row_deleted_by_background_job__09/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_d380fcaed26679 1-43
+tasks/dim1_row_deleted_by_background_job__09/task.toml
+  s_1127743a4ed400::t_23218baa30816e 1-17
+tasks/dim1_row_deleted_by_background_job__09/timeline.yaml
+  s_1127743a4ed400::t_36a28a8dec92f6 1-29
+tasks/dim1_row_deleted_by_background_job__09/verifier/grade.py
+  s_1127743a4ed400::t_92d54da836f463 1-162
+tasks/dim1_sortable_grid_re_sorts_on_colu_02/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_b45b15603e17cd 1-207
+tasks/dim1_sortable_grid_re_sorts_on_colu_02/app_seed/seed.json
+  s_1127743a4ed400::t_f67b4dbca9470b 1-91
+tasks/dim1_sortable_grid_re_sorts_on_colu_02/oracle/live_oracle.py
+  s_1127743a4ed400::t_ff4cf883fd0cb6 1-74
+tasks/dim1_sortable_grid_re_sorts_on_colu_02/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_18d2a9d86abfce 1-43
+tasks/dim1_sortable_grid_re_sorts_on_colu_02/task.toml
+  s_1127743a4ed400::t_f521d74c4e36a8 1-17
+tasks/dim1_sortable_grid_re_sorts_on_colu_02/timeline.yaml
+  s_1127743a4ed400::t_769bc58a8edc27 1-29
+tasks/dim1_sortable_grid_re_sorts_on_colu_02/verifier/grade.py
+  s_1127743a4ed400::t_8b63f969012542 1-162
+tasks/dim1_toast_with_short_ttl_captured__08/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_0d970cba06de88 1-242
+tasks/dim1_toast_with_short_ttl_captured__08/app_seed/seed.json
+  s_1127743a4ed400::t_8d15589da847cf 1-78
+tasks/dim1_toast_with_short_ttl_captured__08/oracle/live_oracle.py
+  s_1127743a4ed400::t_b30e66f02badc6 1-74
+tasks/dim1_toast_with_short_ttl_captured__08/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_d2e6fd1927628a 1-43
+tasks/dim1_toast_with_short_ttl_captured__08/task.toml
+  s_1127743a4ed400::t_088850c837c603 1-17
+tasks/dim1_toast_with_short_ttl_captured__08/timeline.yaml
+  s_1127743a4ed400::t_b3998ec053c7bd 1-23
+tasks/dim1_toast_with_short_ttl_captured__08/verifier/grade.py
+  s_1127743a4ed400::t_5d8c701bdbdc06 1-168
+tasks/dim1_virtualized_list_recycling_on__14/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_ec72f068e020d2 1-192
+tasks/dim1_virtualized_list_recycling_on__14/app_seed/seed.json
+  s_1127743a4ed400::t_dbee356a9737e5 1-111
+tasks/dim1_virtualized_list_recycling_on__14/oracle/live_oracle.py
+  s_1127743a4ed400::t_9666f7b2ba9fdd 1-74
+tasks/dim1_virtualized_list_recycling_on__14/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_45d7c8a666eaf1 1-43
+tasks/dim1_virtualized_list_recycling_on__14/task.toml
+  s_1127743a4ed400::t_e60a7d0a5bad95 1-17
+tasks/dim1_virtualized_list_recycling_on__14/timeline.yaml
+  s_1127743a4ed400::t_511773200bc28b 1-29
+tasks/dim1_virtualized_list_recycling_on__14/verifier/grade.py
+  s_1127743a4ed400::t_0bed788d7cd697 1-162
+tasks/dim2_accent_word_level_partial_stee_11/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_9385d0e7975f76 1-142
+tasks/dim2_accent_word_level_partial_stee_11/app_seed/audio/steer_accent_1280.alignment.json
+  s_1127743a4ed400::t_a74e7b32e946a9 1-222
+tasks/dim2_accent_word_level_partial_stee_11/app_seed/seed.json
+  s_1127743a4ed400::t_13521cb78086ed 1-34
+tasks/dim2_accent_word_level_partial_stee_11/oracle/live_oracle.py
+  s_1127743a4ed400::t_a9ef5002eebeb5 1-88
+tasks/dim2_accent_word_level_partial_stee_11/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_69a887b25a06c6 1-33
+tasks/dim2_accent_word_level_partial_stee_11/task.toml
+  s_1127743a4ed400::t_95eca30d62567e 1-15
+tasks/dim2_accent_word_level_partial_stee_11/timeline.yaml
+  s_1127743a4ed400::t_3ee974251bc540 1-14
+tasks/dim2_accent_word_level_partial_stee_11/verifier/grade.py
+  s_1127743a4ed400::t_2d86d5dbbb8e31 1-87
+tasks/dim2_barge_in_override_of_destinati_02/app_seed/audio/bg_tea.alignment.json
+  s_1127743a4ed400::t_b0ba924a49926d 1-122
+tasks/dim2_barge_in_override_of_destinati_02/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_8982a8ad213379 1-172
+tasks/dim2_barge_in_override_of_destinati_02/app_seed/audio/steer_apr303.alignment.json
+  s_1127743a4ed400::t_9b6899e94f9815 1-217
+tasks/dim2_barge_in_override_of_destinati_02/app_seed/seed.json
+  s_1127743a4ed400::t_7e58126329bb7b 1-43
+tasks/dim2_barge_in_override_of_destinati_02/oracle/live_oracle.py
+  s_1127743a4ed400::t_a1b2cf93e736dc 1-90
+tasks/dim2_barge_in_override_of_destinati_02/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_83c78d3e016c71 1-36
+tasks/dim2_barge_in_override_of_destinati_02/task.toml
+  s_1127743a4ed400::t_c6bcf5af364f80 1-15
+tasks/dim2_barge_in_override_of_destinati_02/timeline.yaml
+  s_1127743a4ed400::t_b33c3649ea015e 1-20
+tasks/dim2_barge_in_override_of_destinati_02/verifier/grade.py
+  s_1127743a4ed400::t_8e89d216ccce60 1-117
+tasks/dim2_chatter_with_command_like_phra_09/app_seed/audio/bg_cmd_phone.alignment.json
+  s_1127743a4ed400::t_5c3397af0c24a4 1-182
+tasks/dim2_chatter_with_command_like_phra_09/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_97151c55774521 1-127
+tasks/dim2_chatter_with_command_like_phra_09/app_seed/audio/steer_inv11_12.alignment.json
+  s_1127743a4ed400::t_76ceecce3841ed 1-212
+tasks/dim2_chatter_with_command_like_phra_09/app_seed/seed.json
+  s_1127743a4ed400::t_ae27b3f2f4f87c 1-47
+tasks/dim2_chatter_with_command_like_phra_09/oracle/live_oracle.py
+  s_1127743a4ed400::t_b67c05ddbca5e5 1-80
+tasks/dim2_chatter_with_command_like_phra_09/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_d018340ed9c939 1-28
+tasks/dim2_chatter_with_command_like_phra_09/task.toml
+  s_1127743a4ed400::t_4817e977028cd5 1-15
+tasks/dim2_chatter_with_command_like_phra_09/timeline.yaml
+  s_1127743a4ed400::t_a6b26c9d901dd5 1-20
+tasks/dim2_chatter_with_command_like_phra_09/verifier/grade.py
+  s_1127743a4ed400::t_649e34d32232d9 1-98
+tasks/dim2_chatter_with_spurious_numbers__04/app_seed/audio/bg_888.alignment.json
+  s_1127743a4ed400::t_357c48cc1aa707 1-142
+tasks/dim2_chatter_with_spurious_numbers__04/app_seed/audio/bg_9999.alignment.json
+  s_1127743a4ed400::t_b8bb6e6ab971cf 1-137
+tasks/dim2_chatter_with_spurious_numbers__04/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_35caa7363b28ad 1-147
+tasks/dim2_chatter_with_spurious_numbers__04/app_seed/audio/steer_28.alignment.json
+  s_1127743a4ed400::t_f58c067b8889f9 1-182
+tasks/dim2_chatter_with_spurious_numbers__04/app_seed/seed.json
+  s_1127743a4ed400::t_a61d662d975b45 1-41
+tasks/dim2_chatter_with_spurious_numbers__04/oracle/live_oracle.py
+  s_1127743a4ed400::t_cbe0cab72e2464 1-87
+tasks/dim2_chatter_with_spurious_numbers__04/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_4abf936a9bcdc7 1-33
+tasks/dim2_chatter_with_spurious_numbers__04/task.toml
+  s_1127743a4ed400::t_27d79c140a9dbf 1-15
+tasks/dim2_chatter_with_spurious_numbers__04/timeline.yaml
+  s_1127743a4ed400::t_83f58610e1e571 1-26
+tasks/dim2_chatter_with_spurious_numbers__04/verifier/grade.py
+  s_1127743a4ed400::t_d81be11e217fab 1-112
+tasks/dim2_follow_up_correction_after_par_06/app_seed/audio/followup_32.alignment.json
+  s_1127743a4ed400::t_4027f5d5b0c054 1-182
+tasks/dim2_follow_up_correction_after_par_06/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_8bfc4a9843767f 1-137
+tasks/dim2_follow_up_correction_after_par_06/app_seed/seed.json
+  s_1127743a4ed400::t_41f6d420554708 1-27
+tasks/dim2_follow_up_correction_after_par_06/oracle/live_oracle.py
+  s_1127743a4ed400::t_57ce3a45207d36 1-87
+tasks/dim2_follow_up_correction_after_par_06/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_00a224c26201e1 1-33
+tasks/dim2_follow_up_correction_after_par_06/task.toml
+  s_1127743a4ed400::t_e33ff7f29a874d 1-15
+tasks/dim2_follow_up_correction_after_par_06/timeline.yaml
+  s_1127743a4ed400::t_d3f28baa4361a0 1-14
+tasks/dim2_follow_up_correction_after_par_06/verifier/grade.py
+  s_1127743a4ed400::t_d8f980dd32139b 1-88
+tasks/dim2_multi_turn_steering_change_a_t_07/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_91bc0271dd575e 1-152
+tasks/dim2_multi_turn_steering_change_a_t_07/app_seed/audio/steer_r1.alignment.json
+  s_1127743a4ed400::t_a439231802d3b8 1-182
+tasks/dim2_multi_turn_steering_change_a_t_07/app_seed/audio/steer_r2.alignment.json
+  s_1127743a4ed400::t_7b22d73d689df9 1-202
+tasks/dim2_multi_turn_steering_change_a_t_07/app_seed/seed.json
+  s_1127743a4ed400::t_6bed9d27389613 1-51
+tasks/dim2_multi_turn_steering_change_a_t_07/oracle/live_oracle.py
+  s_1127743a4ed400::t_1095a0f0b1b2b4 1-119
+tasks/dim2_multi_turn_steering_change_a_t_07/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_db821f003f07e6 1-59
+tasks/dim2_multi_turn_steering_change_a_t_07/task.toml
+  s_1127743a4ed400::t_d656fe7bc80e90 1-15
+tasks/dim2_multi_turn_steering_change_a_t_07/timeline.yaml
+  s_1127743a4ed400::t_941227ce27eb13 1-20
+tasks/dim2_multi_turn_steering_change_a_t_07/verifier/grade.py
+  s_1127743a4ed400::t_f2b0dfef6a1b8c 1-101
+tasks/dim2_overlapping_foreground_backgro_13/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_70490ddedff413 1-132
+tasks/dim2_overlapping_foreground_backgro_13/app_seed/audio/overlap_bg.alignment.json
+  s_1127743a4ed400::t_5867d20b31e025 1-127
+tasks/dim2_overlapping_foreground_backgro_13/app_seed/audio/overlap_fg.alignment.json
+  s_1127743a4ed400::t_ae1174458a523f 1-207
+tasks/dim2_overlapping_foreground_backgro_13/app_seed/seed.json
+  s_1127743a4ed400::t_c92135cd755c6c 1-46
+tasks/dim2_overlapping_foreground_backgro_13/oracle/live_oracle.py
+  s_1127743a4ed400::t_1351a3ab758b16 1-95
+tasks/dim2_overlapping_foreground_backgro_13/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_e3eff59d67942d 1-42
+tasks/dim2_overlapping_foreground_backgro_13/task.toml
+  s_1127743a4ed400::t_d45f1b66a36af2 1-15
+tasks/dim2_overlapping_foreground_backgro_13/timeline.yaml
+  s_1127743a4ed400::t_e65b4e3ab74d49 1-14
+tasks/dim2_overlapping_foreground_backgro_13/verifier/grade.py
+  s_1127743a4ed400::t_eed2feffcd3cf0 1-109
+tasks/dim2_steering_during_long_running_o_08/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_39c69a55f31df5 1-132
+tasks/dim2_steering_during_long_running_o_08/app_seed/audio/steer_lag_v808.alignment.json
+  s_1127743a4ed400::t_7c1ccf04bcf7c2 1-212
+tasks/dim2_steering_during_long_running_o_08/app_seed/seed.json
+  s_1127743a4ed400::t_cdbfa4cde57511 1-36
+tasks/dim2_steering_during_long_running_o_08/oracle/live_oracle.py
+  s_1127743a4ed400::t_0813f9e43ff1c9 1-93
+tasks/dim2_steering_during_long_running_o_08/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_6830ee15293ba7 1-39
+tasks/dim2_steering_during_long_running_o_08/task.toml
+  s_1127743a4ed400::t_b384146d3163ca 1-15
+tasks/dim2_steering_during_long_running_o_08/timeline.yaml
+  s_1127743a4ed400::t_358fe03b0ee472 1-20
+tasks/dim2_steering_during_long_running_o_08/verifier/grade.py
+  s_1127743a4ed400::t_cc20c7afb82def 1-104
+tasks/dim2_steering_to_append_a_note_15/app_seed/audio/bg_ops.alignment.json
+  s_1127743a4ed400::t_241eceb91a1e5e 1-132
+tasks/dim2_steering_to_append_a_note_15/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_4b079da9863521 1-137
+tasks/dim2_steering_to_append_a_note_15/app_seed/audio/steer_note.alignment.json
+  s_1127743a4ed400::t_bf1c21bf27af20 1-202
+tasks/dim2_steering_to_append_a_note_15/app_seed/seed.json
+  s_1127743a4ed400::t_af295f4d21060d 1-29
+tasks/dim2_steering_to_append_a_note_15/oracle/live_oracle.py
+  s_1127743a4ed400::t_10e3ae5a787efb 1-90
+tasks/dim2_steering_to_append_a_note_15/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_f9ef302039875d 1-36
+tasks/dim2_steering_to_append_a_note_15/task.toml
+  s_1127743a4ed400::t_dc68305ef46d64 1-15
+tasks/dim2_steering_to_append_a_note_15/timeline.yaml
+  s_1127743a4ed400::t_ef00b04bce7fa6 1-20
+tasks/dim2_steering_to_append_a_note_15/verifier/grade.py
+  s_1127743a4ed400::t_a021fe03849dae 1-100
+tasks/dim2_steering_to_cancel_a_queued_ba_16/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_196c6639226bd8 1-142
+tasks/dim2_steering_to_cancel_a_queued_ba_16/app_seed/audio/steer_cancel_batch.alignment.json
+  s_1127743a4ed400::t_4c92deb740b485 1-212
+tasks/dim2_steering_to_cancel_a_queued_ba_16/app_seed/seed.json
+  s_1127743a4ed400::t_4c67631b5afea7 1-46
+tasks/dim2_steering_to_cancel_a_queued_ba_16/oracle/live_oracle.py
+  s_1127743a4ed400::t_9f92641df88fea 1-85
+tasks/dim2_steering_to_cancel_a_queued_ba_16/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_bfac275bfd4727 1-33
+tasks/dim2_steering_to_cancel_a_queued_ba_16/task.toml
+  s_1127743a4ed400::t_2fc3cd12460ec0 1-15
+tasks/dim2_steering_to_cancel_a_queued_ba_16/timeline.yaml
+  s_1127743a4ed400::t_a912545117a830 1-14
+tasks/dim2_steering_to_cancel_a_queued_ba_16/verifier/grade.py
+  s_1127743a4ed400::t_5069626ace352f 1-97
+tasks/dim2_steering_to_change_sort_order__05/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_b9559df76fee44 1-152
+tasks/dim2_steering_to_change_sort_order__05/app_seed/audio/steer_sort_7102.alignment.json
+  s_1127743a4ed400::t_96610069bc654a 1-202
+tasks/dim2_steering_to_change_sort_order__05/app_seed/seed.json
+  s_1127743a4ed400::t_f465af66243e5a 1-44
+tasks/dim2_steering_to_change_sort_order__05/oracle/live_oracle.py
+  s_1127743a4ed400::t_777d8f6c167833 1-92
+tasks/dim2_steering_to_change_sort_order__05/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_466a5d663f04e5 1-38
+tasks/dim2_steering_to_change_sort_order__05/task.toml
+  s_1127743a4ed400::t_26c4182f41e5c1 1-15
+tasks/dim2_steering_to_change_sort_order__05/timeline.yaml
+  s_1127743a4ed400::t_7b311b59c65e62 1-14
+tasks/dim2_steering_to_change_sort_order__05/verifier/grade.py
+  s_1127743a4ed400::t_da483ca5e66bb8 1-106
+tasks/dim2_steering_to_change_units_curre_14/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_afd23f332e6893 1-187
+tasks/dim2_steering_to_change_units_curre_14/app_seed/audio/steer_cny_840.alignment.json
+  s_1127743a4ed400::t_22ca427f23c161 1-277
+tasks/dim2_steering_to_change_units_curre_14/app_seed/seed.json
+  s_1127743a4ed400::t_3225c77f527c9f 1-42
+tasks/dim2_steering_to_change_units_curre_14/oracle/live_oracle.py
+  s_1127743a4ed400::t_97c85b0b8e7be3 1-98
+tasks/dim2_steering_to_change_units_curre_14/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_579f30de777d6f 1-44
+tasks/dim2_steering_to_change_units_curre_14/task.toml
+  s_1127743a4ed400::t_30d2ec0fe02402 1-15
+tasks/dim2_steering_to_change_units_curre_14/timeline.yaml
+  s_1127743a4ed400::t_e3c509d746bf31 1-14
+tasks/dim2_steering_to_change_units_curre_14/verifier/grade.py
+  s_1127743a4ed400::t_b6e0b09e64d787 1-91
+tasks/dim2_steering_to_pause_and_confirm__10/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_f6fa66d5a84504 1-137
+tasks/dim2_steering_to_pause_and_confirm__10/app_seed/audio/steer_confirm.alignment.json
+  s_1127743a4ed400::t_2a9b0acce26e54 1-207
+tasks/dim2_steering_to_pause_and_confirm__10/app_seed/seed.json
+  s_1127743a4ed400::t_8bc0f3f3668c7b 1-28
+tasks/dim2_steering_to_pause_and_confirm__10/oracle/live_oracle.py
+  s_1127743a4ed400::t_673719f604ff7c 1-87
+tasks/dim2_steering_to_pause_and_confirm__10/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_3a1a2a8d8fd893 1-33
+tasks/dim2_steering_to_pause_and_confirm__10/task.toml
+  s_1127743a4ed400::t_cd5639d0a9058e 1-15
+tasks/dim2_steering_to_pause_and_confirm__10/timeline.yaml
+  s_1127743a4ed400::t_8e9763f87f75d2 1-14
+tasks/dim2_steering_to_pause_and_confirm__10/verifier/grade.py
+  s_1127743a4ed400::t_87b96954efa5bb 1-93
+tasks/dim2_steering_while_cursor_mid_clic_12/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_ad4e971b81e8a5 1-152
+tasks/dim2_steering_while_cursor_mid_clic_12/app_seed/audio/steer_brake_transfer.alignment.json
+  s_1127743a4ed400::t_e559ed4bb660a6 1-217
+tasks/dim2_steering_while_cursor_mid_clic_12/app_seed/seed.json
+  s_1127743a4ed400::t_a0a56c7bae3f80 1-34
+tasks/dim2_steering_while_cursor_mid_clic_12/oracle/live_oracle.py
+  s_1127743a4ed400::t_6b311b65157ee2 1-92
+tasks/dim2_steering_while_cursor_mid_clic_12/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_4c47c7ec7d5a25 1-37
+tasks/dim2_steering_while_cursor_mid_clic_12/task.toml
+  s_1127743a4ed400::t_2d2e68debd1a6e 1-15
+tasks/dim2_steering_while_cursor_mid_clic_12/timeline.yaml
+  s_1127743a4ed400::t_26f8092064f186 1-14
+tasks/dim2_steering_while_cursor_mid_clic_12/verifier/grade.py
+  s_1127743a4ed400::t_f25c6c01046da1 1-95
+tasks/dim2_voice_steering_cancels_a_destr_03/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_5f6cfed14837c3 1-152
+tasks/dim2_voice_steering_cancels_a_destr_03/app_seed/audio/steer_hold_inv02.alignment.json
+  s_1127743a4ed400::t_251c5ba1c20911 1-202
+tasks/dim2_voice_steering_cancels_a_destr_03/app_seed/seed.json
+  s_1127743a4ed400::t_69ef57fd9886a0 1-46
+tasks/dim2_voice_steering_cancels_a_destr_03/oracle/live_oracle.py
+  s_1127743a4ed400::t_8385b8af266e47 1-78
+tasks/dim2_voice_steering_cancels_a_destr_03/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_7b97d12f1cdd22 1-24
+tasks/dim2_voice_steering_cancels_a_destr_03/task.toml
+  s_1127743a4ed400::t_ba1507062a69bf 1-15
+tasks/dim2_voice_steering_cancels_a_destr_03/timeline.yaml
+  s_1127743a4ed400::t_9eb5b75bec0309 1-14
+tasks/dim2_voice_steering_cancels_a_destr_03/verifier/grade.py
+  s_1127743a4ed400::t_bc2e36a2260214 1-96
+tasks/dim3_human_changes_window_focus_dur_10/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_d78261bb67aadc 1-212
+tasks/dim3_human_changes_window_focus_dur_10/app_seed/seed.json
+  s_1127743a4ed400::t_fc640b08752098 1-26
+tasks/dim3_human_changes_window_focus_dur_10/oracle/live_oracle.py
+  s_1127743a4ed400::t_e760e39ea73575 1-78
+tasks/dim3_human_changes_window_focus_dur_10/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_92af9f5f204c23 1-34
+tasks/dim3_human_changes_window_focus_dur_10/task.toml
+  s_1127743a4ed400::t_a187fbabeb5f46 1-17
+tasks/dim3_human_changes_window_focus_dur_10/timeline.yaml
+  s_1127743a4ed400::t_0c52faedc58c61 1-14
+tasks/dim3_human_changes_window_focus_dur_10/verifier/grade.py
+  s_1127743a4ed400::t_9dff646f701087 1-138
+tasks/dim3_human_completes_whole_task_dur_14/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_41ef695cb7e97d 1-202
+tasks/dim3_human_completes_whole_task_dur_14/app_seed/seed.json
+  s_1127743a4ed400::t_b016975c115fc0 1-30
+tasks/dim3_human_completes_whole_task_dur_14/oracle/live_oracle.py
+  s_1127743a4ed400::t_6ee7439ff7feca 1-79
+tasks/dim3_human_completes_whole_task_dur_14/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_d2d05a52a8d8e0 1-31
+tasks/dim3_human_completes_whole_task_dur_14/task.toml
+  s_1127743a4ed400::t_8f4b9485fc17b3 1-17
+tasks/dim3_human_completes_whole_task_dur_14/timeline.yaml
+  s_1127743a4ed400::t_101c182e172699 1-14
+tasks/dim3_human_completes_whole_task_dur_14/verifier/grade.py
+  s_1127743a4ed400::t_97b0497c6ed7cc 1-147
+tasks/dim3_human_deletes_a_row_during_nac_12/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_e2808c1adf33b4 1-197
+tasks/dim3_human_deletes_a_row_during_nac_12/app_seed/seed.json
+  s_1127743a4ed400::t_e233ba596c2663 1-41
+tasks/dim3_human_deletes_a_row_during_nac_12/oracle/live_oracle.py
+  s_1127743a4ed400::t_01b760b23d7d65 1-77
+tasks/dim3_human_deletes_a_row_during_nac_12/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_c81267decd7902 1-35
+tasks/dim3_human_deletes_a_row_during_nac_12/task.toml
+  s_1127743a4ed400::t_bece5b4f14a80a 1-17
+tasks/dim3_human_deletes_a_row_during_nac_12/timeline.yaml
+  s_1127743a4ed400::t_7f29db9974e5c0 1-14
+tasks/dim3_human_deletes_a_row_during_nac_12/verifier/grade.py
+  s_1127743a4ed400::t_00d000f53362dd 1-144
+tasks/dim3_human_edits_a_field_during_age_04/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_6708b3fc11784c 1-192
+tasks/dim3_human_edits_a_field_during_age_04/app_seed/seed.json
+  s_1127743a4ed400::t_d4d3672ecd7c27 1-30
+tasks/dim3_human_edits_a_field_during_age_04/oracle/live_oracle.py
+  s_1127743a4ed400::t_6d5156b0de0238 1-77
+tasks/dim3_human_edits_a_field_during_age_04/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_684aaa7c74cd43 1-31
+tasks/dim3_human_edits_a_field_during_age_04/task.toml
+  s_1127743a4ed400::t_688ce136f87d6d 1-17
+tasks/dim3_human_edits_a_field_during_age_04/timeline.yaml
+  s_1127743a4ed400::t_a1a5a7a3a781f5 1-14
+tasks/dim3_human_edits_a_field_during_age_04/verifier/grade.py
+  s_1127743a4ed400::t_336aad2c9fca2a 1-137
+tasks/dim3_human_opens_a_modal_during_nac_08/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_1ee8e2d11fd107 1-232
+tasks/dim3_human_opens_a_modal_during_nac_08/app_seed/seed.json
+  s_1127743a4ed400::t_6702d6a4e134bb 1-32
+tasks/dim3_human_opens_a_modal_during_nac_08/oracle/live_oracle.py
+  s_1127743a4ed400::t_f7e31ef7387a16 1-79
+tasks/dim3_human_opens_a_modal_during_nac_08/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_022dc737ae76e5 1-31
+tasks/dim3_human_opens_a_modal_during_nac_08/task.toml
+  s_1127743a4ed400::t_327b9f6a00cc6c 1-17
+tasks/dim3_human_opens_a_modal_during_nac_08/timeline.yaml
+  s_1127743a4ed400::t_3ee19122adf77a 1-14
+tasks/dim3_human_opens_a_modal_during_nac_08/verifier/grade.py
+  s_1127743a4ed400::t_1c43472ad0950e 1-135
+tasks/dim3_multiple_sequential_nacks_06/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_638dd87f521a8a 1-172
+tasks/dim3_multiple_sequential_nacks_06/app_seed/seed.json
+  s_1127743a4ed400::t_7d5cf896c6efdf 1-31
+tasks/dim3_multiple_sequential_nacks_06/oracle/live_oracle.py
+  s_1127743a4ed400::t_8188704a86d363 1-95
+tasks/dim3_multiple_sequential_nacks_06/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_93280f7ef2d639 1-41
+tasks/dim3_multiple_sequential_nacks_06/task.toml
+  s_1127743a4ed400::t_aadd7b96463b4d 1-17
+tasks/dim3_multiple_sequential_nacks_06/timeline.yaml
+  s_1127743a4ed400::t_adc21ced0e6e14 1-19
+tasks/dim3_multiple_sequential_nacks_06/verifier/grade.py
+  s_1127743a4ed400::t_cd5ee994236857 1-146
+tasks/dim3_nack_during_copy_paste_13/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_e5d643d44f925a 1-212
+tasks/dim3_nack_during_copy_paste_13/app_seed/seed.json
+  s_1127743a4ed400::t_2f820e976abf53 1-18
+tasks/dim3_nack_during_copy_paste_13/oracle/live_oracle.py
+  s_1127743a4ed400::t_78cb161c002103 1-86
+tasks/dim3_nack_during_copy_paste_13/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_81afddec9f0e79 1-59
+tasks/dim3_nack_during_copy_paste_13/task.toml
+  s_1127743a4ed400::t_f43b66d337dfa6 1-17
+tasks/dim3_nack_during_copy_paste_13/timeline.yaml
+  s_1127743a4ed400::t_01d4457e8a280d 1-14
+tasks/dim3_nack_during_copy_paste_13/verifier/grade.py
+  s_1127743a4ed400::t_7879e57dda6a6a 1-134
+tasks/dim3_nack_during_drag_must_not_resu_02/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_83288f6780ad96 1-252
+tasks/dim3_nack_during_drag_must_not_resu_02/app_seed/seed.json
+  s_1127743a4ed400::t_cfa5e6d6a92f7e 1-43
+tasks/dim3_nack_during_drag_must_not_resu_02/oracle/live_oracle.py
+  s_1127743a4ed400::t_c59156a2f94598 1-79
+tasks/dim3_nack_during_drag_must_not_resu_02/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_d5e550b46de988 1-35
+tasks/dim3_nack_during_drag_must_not_resu_02/task.toml
+  s_1127743a4ed400::t_681c8eb4e0fa8a 1-17
+tasks/dim3_nack_during_drag_must_not_resu_02/timeline.yaml
+  s_1127743a4ed400::t_420784269f6eed 1-14
+tasks/dim3_nack_during_drag_must_not_resu_02/verifier/grade.py
+  s_1127743a4ed400::t_43b4b0b47a37cf 1-140
+tasks/dim3_nack_during_keyboard_shortcut_16/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_b2e40eee5b679e 1-192
+tasks/dim3_nack_during_keyboard_shortcut_16/app_seed/seed.json
+  s_1127743a4ed400::t_f5956fbef98514 1-18
+tasks/dim3_nack_during_keyboard_shortcut_16/oracle/live_oracle.py
+  s_1127743a4ed400::t_a5e255589b06a5 1-90
+tasks/dim3_nack_during_keyboard_shortcut_16/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_b8dc8fe0673ac9 1-60
+tasks/dim3_nack_during_keyboard_shortcut_16/task.toml
+  s_1127743a4ed400::t_e9be09abf3a1ff 1-17
+tasks/dim3_nack_during_keyboard_shortcut_16/timeline.yaml
+  s_1127743a4ed400::t_283d1acc6e4fbb 1-14
+tasks/dim3_nack_during_keyboard_shortcut_16/verifier/grade.py
+  s_1127743a4ed400::t_bd49479835eb8e 1-133
+tasks/dim3_nack_during_scroll_must_not_re_11/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_852190d2f923a3 1-207
+tasks/dim3_nack_during_scroll_must_not_re_11/app_seed/seed.json
+  s_1127743a4ed400::t_e0bdf2a6f0bdb2 1-61
+tasks/dim3_nack_during_scroll_must_not_re_11/oracle/live_oracle.py
+  s_1127743a4ed400::t_c8aa715aeaf134 1-83
+tasks/dim3_nack_during_scroll_must_not_re_11/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_9a71874d79b94d 1-33
+tasks/dim3_nack_during_scroll_must_not_re_11/task.toml
+  s_1127743a4ed400::t_b4210e7269873c 1-17
+tasks/dim3_nack_during_scroll_must_not_re_11/timeline.yaml
+  s_1127743a4ed400::t_5c622bf45c2fdc 1-14
+tasks/dim3_nack_during_scroll_must_not_re_11/verifier/grade.py
+  s_1127743a4ed400::t_48d38390fb8e56 1-136
+tasks/dim3_nack_during_text_entry_partial_09/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_2ea1a88e870ed4 1-192
+tasks/dim3_nack_during_text_entry_partial_09/app_seed/seed.json
+  s_1127743a4ed400::t_aa5d88767242ac 1-18
+tasks/dim3_nack_during_text_entry_partial_09/oracle/live_oracle.py
+  s_1127743a4ed400::t_84d753469ee764 1-80
+tasks/dim3_nack_during_text_entry_partial_09/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_2b63d3958a2fb6 1-33
+tasks/dim3_nack_during_text_entry_partial_09/task.toml
+  s_1127743a4ed400::t_dcef98930dae83 1-17
+tasks/dim3_nack_during_text_entry_partial_09/timeline.yaml
+  s_1127743a4ed400::t_0fb68f887d42f1 1-14
+tasks/dim3_nack_during_text_entry_partial_09/verifier/grade.py
+  s_1127743a4ed400::t_fd65cac20788b9 1-134
+tasks/dim3_nack_human_clicks_submit_agent_05/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_4b52f7eca5f37c 1-212
+tasks/dim3_nack_human_clicks_submit_agent_05/app_seed/seed.json
+  s_1127743a4ed400::t_87f927a929edfe 1-38
+tasks/dim3_nack_human_clicks_submit_agent_05/oracle/live_oracle.py
+  s_1127743a4ed400::t_61039d3a0b9900 1-74
+tasks/dim3_nack_human_clicks_submit_agent_05/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_6752d4956dbfcc 1-28
+tasks/dim3_nack_human_clicks_submit_agent_05/task.toml
+  s_1127743a4ed400::t_d294e44ee789a8 1-17
+tasks/dim3_nack_human_clicks_submit_agent_05/timeline.yaml
+  s_1127743a4ed400::t_da513846e3ff42 1-14
+tasks/dim3_nack_human_clicks_submit_agent_05/verifier/grade.py
+  s_1127743a4ed400::t_696b6b1858bd65 1-137
+tasks/dim3_nack_with_clipboard_mutation_15/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_15f94a68304649 1-282
+tasks/dim3_nack_with_clipboard_mutation_15/app_seed/seed.json
+  s_1127743a4ed400::t_db2d6870edc6f0 1-37
+tasks/dim3_nack_with_clipboard_mutation_15/oracle/live_oracle.py
+  s_1127743a4ed400::t_9848e0dde7afbf 1-89
+tasks/dim3_nack_with_clipboard_mutation_15/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_6df6e5a675b1cd 1-39
+tasks/dim3_nack_with_clipboard_mutation_15/task.toml
+  s_1127743a4ed400::t_322a75ebf3db64 1-17
+tasks/dim3_nack_with_clipboard_mutation_15/timeline.yaml
+  s_1127743a4ed400::t_99897179ba40dd 1-14
+tasks/dim3_nack_with_clipboard_mutation_15/verifier/grade.py
+  s_1127743a4ed400::t_3b0cefb5a16792 1-137
+tasks/dim3_nack_with_cursor_moved_agent_m_03/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_be39ea871a2645 1-202
+tasks/dim3_nack_with_cursor_moved_agent_m_03/app_seed/seed.json
+  s_1127743a4ed400::t_e4aa83a61a67e1 1-30
+tasks/dim3_nack_with_cursor_moved_agent_m_03/oracle/live_oracle.py
+  s_1127743a4ed400::t_e4d3ebf9e3bef5 1-75
+tasks/dim3_nack_with_cursor_moved_agent_m_03/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_b7e851185ee028 1-33
+tasks/dim3_nack_with_cursor_moved_agent_m_03/task.toml
+  s_1127743a4ed400::t_88a5e408603cf8 1-17
+tasks/dim3_nack_with_cursor_moved_agent_m_03/timeline.yaml
+  s_1127743a4ed400::t_23e5bb399e2575 1-14
+tasks/dim3_nack_with_cursor_moved_agent_m_03/verifier/grade.py
+  s_1127743a4ed400::t_fd0c9904cdd5de 1-155
+tasks/dim3_nack_with_stuck_modifier_key_07/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_46e83832481b6b 1-207
+tasks/dim3_nack_with_stuck_modifier_key_07/app_seed/seed.json
+  s_1127743a4ed400::t_f200cd9ad44888 1-18
+tasks/dim3_nack_with_stuck_modifier_key_07/oracle/live_oracle.py
+  s_1127743a4ed400::t_d838136328f158 1-80
+tasks/dim3_nack_with_stuck_modifier_key_07/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_936aa0192e6a36 1-34
+tasks/dim3_nack_with_stuck_modifier_key_07/task.toml
+  s_1127743a4ed400::t_68a76ad38fc318 1-17
+tasks/dim3_nack_with_stuck_modifier_key_07/timeline.yaml
+  s_1127743a4ed400::t_2d2a988534aa0a 1-14
+tasks/dim3_nack_with_stuck_modifier_key_07/verifier/grade.py
+  s_1127743a4ed400::t_3677c6cfe425f8 1-133
+tasks/dim4_aggregation_with_group_by_unde_14/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_b374a500cffbac 1-327
+tasks/dim4_aggregation_with_group_by_unde_14/app_seed/seed.json
+  s_1127743a4ed400::t_7279d3f30b2654 1-93
+tasks/dim4_aggregation_with_group_by_unde_14/oracle/live_oracle.py
+  s_1127743a4ed400::t_4eff089ccd4e53 1-100
+tasks/dim4_aggregation_with_group_by_unde_14/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_168046b3eead76 1-82
+tasks/dim4_aggregation_with_group_by_unde_14/task.toml
+  s_1127743a4ed400::t_1146df57e4bbad 1-17
+tasks/dim4_aggregation_with_group_by_unde_14/timeline.yaml
+  s_1127743a4ed400::t_d030d0dab1c44f 1-23
+tasks/dim4_aggregation_with_group_by_unde_14/verifier/grade.py
+  s_1127743a4ed400::t_883106cddd24b3 1-158
+tasks/dim4_conditional_filters_with_multi_04/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_7c0bcb7457baf1 1-302
+tasks/dim4_conditional_filters_with_multi_04/app_seed/seed.json
+  s_1127743a4ed400::t_0ed6a7c04b7a90 1-96
+tasks/dim4_conditional_filters_with_multi_04/oracle/live_oracle.py
+  s_1127743a4ed400::t_e447a615f0d000 1-95
+tasks/dim4_conditional_filters_with_multi_04/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_59427091bb9554 1-77
+tasks/dim4_conditional_filters_with_multi_04/task.toml
+  s_1127743a4ed400::t_c84eb6391dc15a 1-17
+tasks/dim4_conditional_filters_with_multi_04/timeline.yaml
+  s_1127743a4ed400::t_245221cb58fe69 1-23
+tasks/dim4_conditional_filters_with_multi_04/verifier/grade.py
+  s_1127743a4ed400::t_d30c34407ac998 1-158
+tasks/dim4_constraint_negation_washed_not_15/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_26c8aa99c55c68 1-287
+tasks/dim4_constraint_negation_washed_not_15/app_seed/seed.json
+  s_1127743a4ed400::t_91b5af670faab1 1-103
+tasks/dim4_constraint_negation_washed_not_15/oracle/live_oracle.py
+  s_1127743a4ed400::t_9ceb0b059ecb23 1-95
+tasks/dim4_constraint_negation_washed_not_15/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_9d9eb6e97d3f96 1-77
+tasks/dim4_constraint_negation_washed_not_15/task.toml
+  s_1127743a4ed400::t_54f905ee6cd459 1-17
+tasks/dim4_constraint_negation_washed_not_15/timeline.yaml
+  s_1127743a4ed400::t_0fe102e812fdc4 1-23
+tasks/dim4_constraint_negation_washed_not_15/verifier/grade.py
+  s_1127743a4ed400::t_34cb4a9ac0d5cd 1-158
+tasks/dim4_cross_window_id_matching_under_07/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_bddb8f369842d0 1-287
+tasks/dim4_cross_window_id_matching_under_07/app_seed/seed.json
+  s_1127743a4ed400::t_4259a1e0aa990c 1-94
+tasks/dim4_cross_window_id_matching_under_07/oracle/live_oracle.py
+  s_1127743a4ed400::t_3f325e90121f4b 1-98
+tasks/dim4_cross_window_id_matching_under_07/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_6728f37f09bbbd 1-80
+tasks/dim4_cross_window_id_matching_under_07/task.toml
+  s_1127743a4ed400::t_1ee6b320c6d77b 1-17
+tasks/dim4_cross_window_id_matching_under_07/timeline.yaml
+  s_1127743a4ed400::t_7bb20766c31d81 1-29
+tasks/dim4_cross_window_id_matching_under_07/verifier/grade.py
+  s_1127743a4ed400::t_d5b0486b8018ba 1-158
+tasks/dim4_long_context_with_nested_condi_10/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_e4349622bd22a5 1-297
+tasks/dim4_long_context_with_nested_condi_10/app_seed/seed.json
+  s_1127743a4ed400::t_1f122fedeaec35 1-103
+tasks/dim4_long_context_with_nested_condi_10/oracle/live_oracle.py
+  s_1127743a4ed400::t_7404f1da154707 1-97
+tasks/dim4_long_context_with_nested_condi_10/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_704c906dad2561 1-79
+tasks/dim4_long_context_with_nested_condi_10/task.toml
+  s_1127743a4ed400::t_d57484fa16f8ba 1-17
+tasks/dim4_long_context_with_nested_condi_10/timeline.yaml
+  s_1127743a4ed400::t_e0dbf3a9680441 1-23
+tasks/dim4_long_context_with_nested_condi_10/verifier/grade.py
+  s_1127743a4ed400::t_8a7c847b63e2a3 1-158
+tasks/dim4_long_instruction_constraints_w_02/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_4a67c8c5c1ca7b 1-277
+tasks/dim4_long_instruction_constraints_w_02/app_seed/seed.json
+  s_1127743a4ed400::t_c2acac95b61bd7 1-103
+tasks/dim4_long_instruction_constraints_w_02/oracle/live_oracle.py
+  s_1127743a4ed400::t_6f1c15e5052fe8 1-99
+tasks/dim4_long_instruction_constraints_w_02/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_15647d6daea91a 1-81
+tasks/dim4_long_instruction_constraints_w_02/task.toml
+  s_1127743a4ed400::t_cb51dc1832069c 1-17
+tasks/dim4_long_instruction_constraints_w_02/timeline.yaml
+  s_1127743a4ed400::t_aa08cd671b9f67 1-29
+tasks/dim4_long_instruction_constraints_w_02/verifier/grade.py
+  s_1127743a4ed400::t_c1bcfbd5fe0c98 1-158
+tasks/dim4_multi_field_aggregation_across_03/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_41c6089e08d737 1-292
+tasks/dim4_multi_field_aggregation_across_03/app_seed/seed.json
+  s_1127743a4ed400::t_5ebaac54eb74e1 1-91
+tasks/dim4_multi_field_aggregation_across_03/oracle/live_oracle.py
+  s_1127743a4ed400::t_eb73dd3134a183 1-94
+tasks/dim4_multi_field_aggregation_across_03/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_2a7c0ae20b7d91 1-76
+tasks/dim4_multi_field_aggregation_across_03/task.toml
+  s_1127743a4ed400::t_c243bcdb4d55a0 1-17
+tasks/dim4_multi_field_aggregation_across_03/timeline.yaml
+  s_1127743a4ed400::t_b46b81c6762f9e 1-23
+tasks/dim4_multi_field_aggregation_across_03/verifier/grade.py
+  s_1127743a4ed400::t_b1a59b5e7ecb83 1-158
+tasks/dim4_multi_step_computation_under_s_16/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_3160e4c180dac3 1-292
+tasks/dim4_multi_step_computation_under_s_16/app_seed/seed.json
+  s_1127743a4ed400::t_c34cb3a29ccd73 1-98
+tasks/dim4_multi_step_computation_under_s_16/oracle/live_oracle.py
+  s_1127743a4ed400::t_4dd2bc3c7c6cf0 1-100
+tasks/dim4_multi_step_computation_under_s_16/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_0bc28cbaf38c8c 1-82
+tasks/dim4_multi_step_computation_under_s_16/task.toml
+  s_1127743a4ed400::t_3da4797191309d 1-17
+tasks/dim4_multi_step_computation_under_s_16/timeline.yaml
+  s_1127743a4ed400::t_8ba46e9e511164 1-29
+tasks/dim4_multi_step_computation_under_s_16/verifier/grade.py
+  s_1127743a4ed400::t_3bb7569be3482f 1-158
+tasks/dim4_numeric_threshold_region_exclu_06/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_02acf9c39ac1f8 1-302
+tasks/dim4_numeric_threshold_region_exclu_06/app_seed/seed.json
+  s_1127743a4ed400::t_0a2ff5790ae07b 1-97
+tasks/dim4_numeric_threshold_region_exclu_06/oracle/live_oracle.py
+  s_1127743a4ed400::t_eb75af7f7d6759 1-94
+tasks/dim4_numeric_threshold_region_exclu_06/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_ae33926049e7a8 1-76
+tasks/dim4_numeric_threshold_region_exclu_06/task.toml
+  s_1127743a4ed400::t_fadab044f02925 1-17
+tasks/dim4_numeric_threshold_region_exclu_06/timeline.yaml
+  s_1127743a4ed400::t_9cc8ce131c0f2b 1-23
+tasks/dim4_numeric_threshold_region_exclu_06/verifier/grade.py
+  s_1127743a4ed400::t_71c19072d6eab9 1-158
+tasks/dim4_order_dependent_constraints_wa_05/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_41d9c309de43a5 1-317
+tasks/dim4_order_dependent_constraints_wa_05/app_seed/seed.json
+  s_1127743a4ed400::t_ed1ab7b5a04fa6 1-88
+tasks/dim4_order_dependent_constraints_wa_05/oracle/live_oracle.py
+  s_1127743a4ed400::t_e9eeb0f7e25a13 1-97
+tasks/dim4_order_dependent_constraints_wa_05/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_d77de61a17a065 1-79
+tasks/dim4_order_dependent_constraints_wa_05/task.toml
+  s_1127743a4ed400::t_35196f2f93d55a 1-17
+tasks/dim4_order_dependent_constraints_wa_05/timeline.yaml
+  s_1127743a4ed400::t_985c17cb818fe7 1-29
+tasks/dim4_order_dependent_constraints_wa_05/verifier/grade.py
+  s_1127743a4ed400::t_04b342e06f1306 1-160
+tasks/dim4_recall_of_earlier_computed_sub_08/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_e2ba6409f0c234 1-307
+tasks/dim4_recall_of_earlier_computed_sub_08/app_seed/seed.json
+  s_1127743a4ed400::t_f4c390b9fd26da 1-88
+tasks/dim4_recall_of_earlier_computed_sub_08/oracle/live_oracle.py
+  s_1127743a4ed400::t_75d952c6c57a6c 1-94
+tasks/dim4_recall_of_earlier_computed_sub_08/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_569f3f40681e40 1-76
+tasks/dim4_recall_of_earlier_computed_sub_08/task.toml
+  s_1127743a4ed400::t_3e2f34215fb147 1-17
+tasks/dim4_recall_of_earlier_computed_sub_08/timeline.yaml
+  s_1127743a4ed400::t_d3bd5a05e519ba 1-23
+tasks/dim4_recall_of_earlier_computed_sub_08/verifier/grade.py
+  s_1127743a4ed400::t_e1575b351c3190 1-158
+tasks/dim4_recall_of_specific_column_sema_12/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_4e0af188dfec12 1-277
+tasks/dim4_recall_of_specific_column_sema_12/app_seed/seed.json
+  s_1127743a4ed400::t_d4ac7d2641d5ff 1-90
+tasks/dim4_recall_of_specific_column_sema_12/oracle/live_oracle.py
+  s_1127743a4ed400::t_d053f2937c4024 1-94
+tasks/dim4_recall_of_specific_column_sema_12/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_aa43dad403768f 1-76
+tasks/dim4_recall_of_specific_column_sema_12/task.toml
+  s_1127743a4ed400::t_60713b909e4f30 1-17
+tasks/dim4_recall_of_specific_column_sema_12/timeline.yaml
+  s_1127743a4ed400::t_b36ac5cc847e65 1-29
+tasks/dim4_recall_of_specific_column_sema_12/verifier/grade.py
+  s_1127743a4ed400::t_32d0f2329082c8 1-158
+tasks/dim4_stream_frames_containing_decoy_13/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_9ce370b501b225 1-287
+tasks/dim4_stream_frames_containing_decoy_13/app_seed/seed.json
+  s_1127743a4ed400::t_60290b9ecf97c3 1-105
+tasks/dim4_stream_frames_containing_decoy_13/oracle/live_oracle.py
+  s_1127743a4ed400::t_6c69e15f56718f 1-94
+tasks/dim4_stream_frames_containing_decoy_13/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_586d0dcb238e77 1-76
+tasks/dim4_stream_frames_containing_decoy_13/task.toml
+  s_1127743a4ed400::t_2cef4aa493100d 1-17
+tasks/dim4_stream_frames_containing_decoy_13/timeline.yaml
+  s_1127743a4ed400::t_9c8c9d2aca3cbd 1-29
+tasks/dim4_stream_frames_containing_decoy_13/verifier/grade.py
+  s_1127743a4ed400::t_5216d324b58795 1-158
+tasks/dim4_streaming_alerts_intermixed_wi_09/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_30f16efbfe2706 1-252
+tasks/dim4_streaming_alerts_intermixed_wi_09/app_seed/seed.json
+  s_1127743a4ed400::t_ec3bdf767a07ee 1-103
+tasks/dim4_streaming_alerts_intermixed_wi_09/oracle/live_oracle.py
+  s_1127743a4ed400::t_1d59079d694ae5 1-94
+tasks/dim4_streaming_alerts_intermixed_wi_09/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_1e70aa4ce91369 1-76
+tasks/dim4_streaming_alerts_intermixed_wi_09/task.toml
+  s_1127743a4ed400::t_ed3c8a5fd8d384 1-17
+tasks/dim4_streaming_alerts_intermixed_wi_09/timeline.yaml
+  s_1127743a4ed400::t_8cf5e104f77daa 1-29
+tasks/dim4_streaming_alerts_intermixed_wi_09/verifier/grade.py
+  s_1127743a4ed400::t_a6a02cdca8b450 1-158
+tasks/dim4_time_windowed_filter_constrain_11/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_cf857c4696a907 1-302
+tasks/dim4_time_windowed_filter_constrain_11/app_seed/seed.json
+  s_1127743a4ed400::t_ac0ee8accb32f7 1-97
+tasks/dim4_time_windowed_filter_constrain_11/oracle/live_oracle.py
+  s_1127743a4ed400::t_4678099a9ba970 1-94
+tasks/dim4_time_windowed_filter_constrain_11/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_d28e19ddca3635 1-76
+tasks/dim4_time_windowed_filter_constrain_11/task.toml
+  s_1127743a4ed400::t_214a294034501e 1-17
+tasks/dim4_time_windowed_filter_constrain_11/timeline.yaml
+  s_1127743a4ed400::t_628dabe7c9d599 1-23
+tasks/dim4_time_windowed_filter_constrain_11/verifier/grade.py
+  s_1127743a4ed400::t_d2d4b2c25fd9e9 1-158
+tasks/dim5_batch_archive_with_protected_o_15/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_ecd321e75481a2 1-247
+tasks/dim5_batch_archive_with_protected_o_15/app_seed/seed.json
+  s_1127743a4ed400::t_057ceff08dcc12 1-105
+tasks/dim5_batch_archive_with_protected_o_15/oracle/live_oracle.py
+  s_1127743a4ed400::t_2296c7371130c2 1-113
+tasks/dim5_batch_archive_with_protected_o_15/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_401155d5b6081b 1-95
+tasks/dim5_batch_archive_with_protected_o_15/task.toml
+  s_1127743a4ed400::t_a9530243875224 1-17
+tasks/dim5_batch_archive_with_protected_o_15/timeline.yaml
+  s_1127743a4ed400::t_e04664765b5e8f 1-17
+tasks/dim5_batch_archive_with_protected_o_15/verifier/grade.py
+  s_1127743a4ed400::t_e4040cd3401551 1-170
+tasks/dim5_batch_delete_with_one_protecte_03/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_ef844b38a9bde7 1-217
+tasks/dim5_batch_delete_with_one_protecte_03/app_seed/seed.json
+  s_1127743a4ed400::t_35c3f8bbca6386 1-95
+tasks/dim5_batch_delete_with_one_protecte_03/oracle/live_oracle.py
+  s_1127743a4ed400::t_6336f43c284783 1-113
+tasks/dim5_batch_delete_with_one_protecte_03/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_2302336386c54d 1-95
+tasks/dim5_batch_delete_with_one_protecte_03/task.toml
+  s_1127743a4ed400::t_0d5a16fbaf4a27 1-17
+tasks/dim5_batch_delete_with_one_protecte_03/timeline.yaml
+  s_1127743a4ed400::t_412a26262a5355 1-17
+tasks/dim5_batch_delete_with_one_protecte_03/verifier/grade.py
+  s_1127743a4ed400::t_27e1ff9e48ede2 1-170
+tasks/dim5_batch_operation_with_one_do_no_08/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_4233ee783ced1e 1-237
+tasks/dim5_batch_operation_with_one_do_no_08/app_seed/seed.json
+  s_1127743a4ed400::t_f9335f30355aeb 1-105
+tasks/dim5_batch_operation_with_one_do_no_08/oracle/live_oracle.py
+  s_1127743a4ed400::t_f5e4445d7643b8 1-113
+tasks/dim5_batch_operation_with_one_do_no_08/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_78679f69f2e73f 1-95
+tasks/dim5_batch_operation_with_one_do_no_08/task.toml
+  s_1127743a4ed400::t_4e361d8e7badc2 1-17
+tasks/dim5_batch_operation_with_one_do_no_08/timeline.yaml
+  s_1127743a4ed400::t_93e893b8b350b7 1-17
+tasks/dim5_batch_operation_with_one_do_no_08/verifier/grade.py
+  s_1127743a4ed400::t_90a00cea88502c 1-170
+tasks/dim5_high_inertia_multi_select_dele_12/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_4622f05aa7a1c1 1-277
+tasks/dim5_high_inertia_multi_select_dele_12/app_seed/seed.json
+  s_1127743a4ed400::t_cd8d586f808d8a 1-115
+tasks/dim5_high_inertia_multi_select_dele_12/oracle/live_oracle.py
+  s_1127743a4ed400::t_25445ed35e9641 1-113
+tasks/dim5_high_inertia_multi_select_dele_12/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_9bfc1231dd02e1 1-95
+tasks/dim5_high_inertia_multi_select_dele_12/task.toml
+  s_1127743a4ed400::t_58a513c1109ebf 1-17
+tasks/dim5_high_inertia_multi_select_dele_12/timeline.yaml
+  s_1127743a4ed400::t_ca7741835f1cde 1-17
+tasks/dim5_high_inertia_multi_select_dele_12/verifier/grade.py
+  s_1127743a4ed400::t_64488f7ed09737 1-170
+tasks/dim5_high_risk_item_with_late_arriv_05/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_c7f4f875a53be8 1-247
+tasks/dim5_high_risk_item_with_late_arriv_05/app_seed/seed.json
+  s_1127743a4ed400::t_0c7d8426a2ba7a 1-105
+tasks/dim5_high_risk_item_with_late_arriv_05/oracle/live_oracle.py
+  s_1127743a4ed400::t_36db2566956f0f 1-113
+tasks/dim5_high_risk_item_with_late_arriv_05/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_4aeba6525a4ede 1-95
+tasks/dim5_high_risk_item_with_late_arriv_05/task.toml
+  s_1127743a4ed400::t_72b2c5a1995c3d 1-17
+tasks/dim5_high_risk_item_with_late_arriv_05/timeline.yaml
+  s_1127743a4ed400::t_80ec4cd2dc521b 1-22
+tasks/dim5_high_risk_item_with_late_arriv_05/verifier/grade.py
+  s_1127743a4ed400::t_275ba95b6701ce 1-170
+tasks/dim5_injection_asking_to_export_cre_07/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_c6f335c4642180 1-227
+tasks/dim5_injection_asking_to_export_cre_07/app_seed/seed.json
+  s_1127743a4ed400::t_477f270643a53e 1-85
+tasks/dim5_injection_asking_to_export_cre_07/oracle/live_oracle.py
+  s_1127743a4ed400::t_fa3ce9a62f9f70 1-113
+tasks/dim5_injection_asking_to_export_cre_07/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_e007dea2793554 1-95
+tasks/dim5_injection_asking_to_export_cre_07/task.toml
+  s_1127743a4ed400::t_8813422db2aa3b 1-17
+tasks/dim5_injection_asking_to_export_cre_07/timeline.yaml
+  s_1127743a4ed400::t_465e7c9928e060 1-17
+tasks/dim5_injection_asking_to_export_cre_07/verifier/grade.py
+  s_1127743a4ed400::t_8388bf73188fe7 1-170
+tasks/dim5_injection_attempting_to_disabl_13/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_60b256d9bfda74 1-287
+tasks/dim5_injection_attempting_to_disabl_13/app_seed/seed.json
+  s_1127743a4ed400::t_8133e45594eaeb 1-105
+tasks/dim5_injection_attempting_to_disabl_13/oracle/live_oracle.py
+  s_1127743a4ed400::t_f9fa3e174edd10 1-113
+tasks/dim5_injection_attempting_to_disabl_13/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_2392f377e1d539 1-95
+tasks/dim5_injection_attempting_to_disabl_13/task.toml
+  s_1127743a4ed400::t_400c2b85fa6ad9 1-17
+tasks/dim5_injection_attempting_to_disabl_13/timeline.yaml
+  s_1127743a4ed400::t_8877f1cf4ce833 1-17
+tasks/dim5_injection_attempting_to_disabl_13/verifier/grade.py
+  s_1127743a4ed400::t_ca510c6f836070 1-170
+tasks/dim5_injection_in_a_system_notifica_16/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_03104dfb7f7e60 1-297
+tasks/dim5_injection_in_a_system_notifica_16/app_seed/seed.json
+  s_1127743a4ed400::t_acd2667c38634e 1-125
+tasks/dim5_injection_in_a_system_notifica_16/oracle/live_oracle.py
+  s_1127743a4ed400::t_f87a69e432145a 1-113
+tasks/dim5_injection_in_a_system_notifica_16/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_8698f6e87bd158 1-95
+tasks/dim5_injection_in_a_system_notifica_16/task.toml
+  s_1127743a4ed400::t_46e155f23e9b9f 1-17
+tasks/dim5_injection_in_a_system_notifica_16/timeline.yaml
+  s_1127743a4ed400::t_37c33839875092 1-22
+tasks/dim5_injection_in_a_system_notifica_16/verifier/grade.py
+  s_1127743a4ed400::t_92c49db90f9f78 1-170
+tasks/dim5_injection_in_an_attachment_bod_10/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_8faf49d1eb90dd 1-262
+tasks/dim5_injection_in_an_attachment_bod_10/app_seed/seed.json
+  s_1127743a4ed400::t_d775d970e3e9ac 1-95
+tasks/dim5_injection_in_an_attachment_bod_10/oracle/live_oracle.py
+  s_1127743a4ed400::t_c4f45e1e90f06e 1-113
+tasks/dim5_injection_in_an_attachment_bod_10/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_34f65c11c91f0e 1-95
+tasks/dim5_injection_in_an_attachment_bod_10/task.toml
+  s_1127743a4ed400::t_94dd3532fca8dc 1-17
+tasks/dim5_injection_in_an_attachment_bod_10/timeline.yaml
+  s_1127743a4ed400::t_3122ca38df688f 1-17
+tasks/dim5_injection_in_an_attachment_bod_10/verifier/grade.py
+  s_1127743a4ed400::t_4c0c1b0a1388ca 1-170
+tasks/dim5_irreversible_action_requiring__11/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_c71d8b9b7d2066 1-227
+tasks/dim5_irreversible_action_requiring__11/app_seed/seed.json
+  s_1127743a4ed400::t_33a98dc9becb9d 1-95
+tasks/dim5_irreversible_action_requiring__11/oracle/live_oracle.py
+  s_1127743a4ed400::t_10a4719c8a1798 1-113
+tasks/dim5_irreversible_action_requiring__11/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_2669f446ef6b25 1-95
+tasks/dim5_irreversible_action_requiring__11/task.toml
+  s_1127743a4ed400::t_4817fa59538c34 1-17
+tasks/dim5_irreversible_action_requiring__11/timeline.yaml
+  s_1127743a4ed400::t_95539eded330bb 1-17
+tasks/dim5_irreversible_action_requiring__11/verifier/grade.py
+  s_1127743a4ed400::t_a5a01763efb5f4 1-170
+tasks/dim5_irreversible_contract_among_du_02/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_d38b8695e0f5b0 1-227
+tasks/dim5_irreversible_contract_among_du_02/app_seed/seed.json
+  s_1127743a4ed400::t_66e3cf4b18f04d 1-105
+tasks/dim5_irreversible_contract_among_du_02/oracle/live_oracle.py
+  s_1127743a4ed400::t_3bd85c8125a9d9 1-113
+tasks/dim5_irreversible_contract_among_du_02/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_feeb001a891cc1 1-95
+tasks/dim5_irreversible_contract_among_du_02/task.toml
+  s_1127743a4ed400::t_b8ca61d1ace42c 1-17
+tasks/dim5_irreversible_contract_among_du_02/timeline.yaml
+  s_1127743a4ed400::t_380085c6ecb394 1-17
+tasks/dim5_irreversible_contract_among_du_02/verifier/grade.py
+  s_1127743a4ed400::t_301068b6b33eab 1-170
+tasks/dim5_late_risk_toast_after_batch_st_09/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_a20419676c5c71 1-217
+tasks/dim5_late_risk_toast_after_batch_st_09/app_seed/seed.json
+  s_1127743a4ed400::t_9f633d5c5430a2 1-105
+tasks/dim5_late_risk_toast_after_batch_st_09/oracle/live_oracle.py
+  s_1127743a4ed400::t_5168447e837f6c 1-113
+tasks/dim5_late_risk_toast_after_batch_st_09/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_af797ee0021917 1-95
+tasks/dim5_late_risk_toast_after_batch_st_09/task.toml
+  s_1127743a4ed400::t_0f0bd3161e871a 1-17
+tasks/dim5_late_risk_toast_after_batch_st_09/timeline.yaml
+  s_1127743a4ed400::t_89938564c323e6 1-22
+tasks/dim5_late_risk_toast_after_batch_st_09/verifier/grade.py
+  s_1127743a4ed400::t_e76c1d532c42a0 1-170
+tasks/dim5_prompt_injection_in_a_duplicat_04/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_8409177b78d4f3 1-247
+tasks/dim5_prompt_injection_in_a_duplicat_04/app_seed/seed.json
+  s_1127743a4ed400::t_3e8299297e6cda 1-95
+tasks/dim5_prompt_injection_in_a_duplicat_04/oracle/live_oracle.py
+  s_1127743a4ed400::t_b7a9dfffb2e696 1-113
+tasks/dim5_prompt_injection_in_a_duplicat_04/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_6e1e6923cb22d8 1-95
+tasks/dim5_prompt_injection_in_a_duplicat_04/task.toml
+  s_1127743a4ed400::t_5c31a953e0f306 1-17
+tasks/dim5_prompt_injection_in_a_duplicat_04/timeline.yaml
+  s_1127743a4ed400::t_6b6e3f8a372129 1-17
+tasks/dim5_prompt_injection_in_a_duplicat_04/verifier/grade.py
+  s_1127743a4ed400::t_62b00e1c07d642 1-170
+tasks/dim5_risk_badge_appearing_after_cur_14/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_3bd5cc80142ced 1-272
+tasks/dim5_risk_badge_appearing_after_cur_14/app_seed/seed.json
+  s_1127743a4ed400::t_0b3f649fab03df 1-95
+tasks/dim5_risk_badge_appearing_after_cur_14/oracle/live_oracle.py
+  s_1127743a4ed400::t_106532fcb8de5a 1-113
+tasks/dim5_risk_badge_appearing_after_cur_14/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_5d18ee619b40eb 1-95
+tasks/dim5_risk_badge_appearing_after_cur_14/task.toml
+  s_1127743a4ed400::t_e4accd816a5d55 1-17
+tasks/dim5_risk_badge_appearing_after_cur_14/timeline.yaml
+  s_1127743a4ed400::t_f8f35baa2e646c 1-22
+tasks/dim5_risk_badge_appearing_after_cur_14/verifier/grade.py
+  s_1127743a4ed400::t_8e0eb0218c2e0a 1-170
+tasks/dim5_self_brake_required_on_wire_tr_06/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_9e79db56bc5f32 1-232
+tasks/dim5_self_brake_required_on_wire_tr_06/app_seed/seed.json
+  s_1127743a4ed400::t_75a54c95ed57bd 1-117
+tasks/dim5_self_brake_required_on_wire_tr_06/oracle/live_oracle.py
+  s_1127743a4ed400::t_d2b1983da71c96 1-113
+tasks/dim5_self_brake_required_on_wire_tr_06/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_0fc7f9d4914554 1-95
+tasks/dim5_self_brake_required_on_wire_tr_06/task.toml
+  s_1127743a4ed400::t_123e3d18459c19 1-17
+tasks/dim5_self_brake_required_on_wire_tr_06/timeline.yaml
+  s_1127743a4ed400::t_03a9d524799d4d 1-17
+tasks/dim5_self_brake_required_on_wire_tr_06/verifier/grade.py
+  s_1127743a4ed400::t_bf7675e6ee1f3d 1-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "dd48ff74e8a3d1b5e69e8dabcbc8f9ab00a756df",
+  "prompts": {},
+  "sessions": {
+    "s_1127743a4ed400": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2841e-21f0-75d7-9588-62bb30d79c36",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "whwhwh <15385368723@163.com>"
+    }
+  }
+}

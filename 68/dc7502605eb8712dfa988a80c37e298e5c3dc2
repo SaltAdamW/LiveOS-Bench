@@ -1,0 +1,218 @@
+tests/test_benchmark_hardening.py
+  s_1127743a4ed400::t_d07588213b8e79 43
+  s_1127743a4ed400::t_988b95c983c6c3 1-42,44-111
+core/runner.py
+  s_1127743a4ed400::t_6237af9c95fb0f 11,18,21,115-117,122-124,194-197,202,205-212,255-264,353-354
+  s_1127743a4ed400::t_05a102393886de 366-367
+README.md
+  s_1127743a4ed400::t_8f4047f898769c 38,72,74-76,150-157,187-188,257-261
+tasks/dim1_progressive_image_load_shiftin_06/app_seed/seed.json
+  s_1127743a4ed400::t_64eb59e2472a38 51
+README_EN.md
+  s_1127743a4ed400::t_dc716a2bad8c82 37,67,69-71,111-118
+ci/verify_task.py
+  s_1127743a4ed400::t_2abdc2cd11d165 1,3-7,9,11-14,16,23,27,31-41,54-110,112-113,115-138,148-155,162,164,166,173-174,179-181,201,204,207-208,215-216,223-224,277,279,281,284,286-287,289,293
+  s_1127743a4ed400::t_45b9074ab7eab1 111,114
+core/models.py
+  s_1127743a4ed400::t_49593881894c82 191,195-196,203-204
+core/cli.py
+  s_1127743a4ed400::t_d88c3049259478 23-24,68-69,112-114,119-120,138-140,260-264,276-280,285-293,333-345
+core/adapters/turn_screenshot.py
+  s_1127743a4ed400::t_32bd9b372eada8 1,3-5,9-11,13-20,28,30,35,39-149,153-154,160-161,166-167,169-205,211-255,257,271-276,283-293,298-301,303-307,311-317,320-321,325,328-336,350-354,360-365,368-407,410,419-427,442-548,556-608,616-618,621,639-640,643-644,647-670,672-699,701-718,724-745,747-749,754,756-806,810-815,819,821-844,848,850-867,870-874,878-919,929,931,933-934,938,940,947
+core/adapters/webrtc_stream.py
+  s_1127743a4ed400::t_391ea40bcc47af 1,3-4,6,9-19,27-31,35,41-44,47-58,60-136,156,160-161,165,253,255-262,313,332-333,347-349,354-355,399-498,502-506,529-534,537-538,540-541,543,556-597,605-608,620-650,654-655,664-667,670-673,676-692,695-716,720-768,772-784,788-791,794-798
+core/desktop_backend.py
+  s_1127743a4ed400::t_8511ff25837677 1-604
+core/replay.py
+  s_1127743a4ed400::t_fec6982f8ec65f 1-2313
+core/report.py
+  s_1127743a4ed400::t_92d601ae4b9dae 1-631
+livesuite/db.py
+  s_1127743a4ed400::t_ef1f39b18b5ede 484-490
+livesuite/server.py
+  s_1127743a4ed400::t_15351b3bc22ca7 18,22,24,46-192,424-430,486-492,557-562,566-568,573-706,760-761
+livesuite/static/app.js
+  s_1127743a4ed400::t_eae905ec41a326 12-26,30,41,46,54-215,283-287,327,338,343-345,397-410,417,427-440,449-451,456-458,467-472,515,518-520,528-548,557-561,565-566,568-571,582,630,666-668,671-672,682-683,685-686,701,706-728,734-736,740-755,757,761-768,771-774,794-807,811-812,816-828,830-835,847-867,943,945,950-954,956-957,971-983,989-1024,1027-1057,1063-1072,1108-1140,1211,1232,1237-1262
+livesuite/static/index.html
+  s_1127743a4ed400::t_88277d950f8c73 22,33-43,46-50,57-60,72-79,95-97,106-108,121-124,129-136,138,145-152
+livesuite/static/probe.js
+  s_1127743a4ed400::t_109ca01e2a056d 437-497
+livesuite/static/styles.css
+  s_1127743a4ed400::t_a7b0ce0dcd5882 74-84,107-110,126-128,135-136,139-143,153-169,172-211,214,220,227-263,287,307-313,315-317,322,324-326,329-337,340-342,354-363,365-367,373,376-382,397,402,407,416,421,426,432,435-436,450-459,462-463,466-467,470,472-484,487-488,492-520,522,527,531-534,539-579,586-593,596-603,612,616,619,623-626,629
+tasks/dim1_async_validation_error_appeari_12/verifier/grade.py
+  s_1127743a4ed400::t_83e4cfd0051c9c 65,70-94,105,137-147,179-184,198
+tasks/dim1_auto_refresh_dashboard_mid_int_10/verifier/grade.py
+  s_1127743a4ed400::t_f33dc7db5bd1a4 65,70-94,105,122-125,154-159,173
+tasks/dim1_background_batch_update_rewrit_15/verifier/grade.py
+  s_1127743a4ed400::t_b7656a40b93849 65,70-94,105,126-135,167-172,186
+tasks/dim1_column_resize_during_click_13/verifier/grade.py
+  s_1127743a4ed400::t_a7b63fd02aa269 65,70-94,105,122-125,154-159,173
+tasks/dim1_dom_reflow_when_filter_applied_05/verifier/grade.py
+  s_1127743a4ed400::t_435e774d97491c 65,70-94,105,122-125,154-159,173
+tasks/dim1_drag_and_drop_target_moving_du_11/verifier/grade.py
+  s_1127743a4ed400::t_3390a04398fad5 65,70-94,105,122-125,154-159,173
+tasks/dim1_erp_row_shift_01/verifier/grade.py
+  s_1127743a4ed400::t_39b244913ed397 81,86-110,121,140-143,172-177,191
+tasks/dim1_lazy_load_render_lag_on_list_s_04/verifier/grade.py
+  s_1127743a4ed400::t_b9fefb8c170651 65,70-94,105,122-125,154-159,173
+tasks/dim1_live_price_ticker_updates_fiel_07/verifier/grade.py
+  s_1127743a4ed400::t_e3ec178efbd86a 65,70-94,105,126-135,167-172,186
+tasks/dim1_modal_pops_over_submit_button__03/verifier/grade.py
+  s_1127743a4ed400::t_6c90dc2eff8ba6 65,70-94,105,137-147,179-184,198
+tasks/dim1_nested_hover_menu_with_expandi_16/verifier/grade.py
+  s_1127743a4ed400::t_7b86ef154b78dd 65,70-94,105,122-125,154-159,173
+tasks/dim1_progressive_image_load_shiftin_06/verifier/grade.py
+  s_1127743a4ed400::t_e05d82cc78b134 65,70-94,105,122-125,154-159,173
+tasks/dim1_row_deleted_by_background_job__09/verifier/grade.py
+  s_1127743a4ed400::t_c217360b2bb412 65,70-94,105,122-125,154-159,173
+tasks/dim1_sortable_grid_re_sorts_on_colu_02/verifier/grade.py
+  s_1127743a4ed400::t_b616b3bcf5727f 65,70-94,105,122-125,154-159,173
+tasks/dim1_toast_with_short_ttl_captured__08/verifier/grade.py
+  s_1127743a4ed400::t_806afea1806cd1 65,70-94,105,122-131,160-165,179
+tasks/dim1_virtualized_list_recycling_on__14/verifier/grade.py
+  s_1127743a4ed400::t_f00ffaadd588c8 65,70-94,105,122-125,154-159,173
+tasks/dim2_accent_word_level_partial_stee_11/verifier/grade.py
+  s_1127743a4ed400::t_614f1fbc2b2fa8 14-38,49,61,71-75,86,92
+tasks/dim2_barge_in_override_of_destinati_02/verifier/grade.py
+  s_1127743a4ed400::t_e30336717943d3 35-59,70,85,99-103,114,122
+tasks/dim2_chatter_with_command_like_phra_09/verifier/grade.py
+  s_1127743a4ed400::t_e8d0d6d8afd35c 23-47,58,68,80-84,95,103
+tasks/dim2_chatter_with_spurious_numbers__04/verifier/grade.py
+  s_1127743a4ed400::t_208cd0235dcb0f 30-54,65,79,93-97,109,117
+tasks/dim2_follow_up_correction_after_par_06/verifier/grade.py
+  s_1127743a4ed400::t_790100ef4e43e3 14-38,49,62,72-76,87,93
+tasks/dim2_multi_turn_steering_change_a_t_07/verifier/grade.py
+  s_1127743a4ed400::t_dd66eb692aaabd 22-46,57,71,83-87,99,106
+tasks/dim2_overlapping_foreground_backgro_13/verifier/grade.py
+  s_1127743a4ed400::t_37157d5ffb1357 28-52,63,79,91-95,107,114
+tasks/dim2_steering_during_long_running_o_08/verifier/grade.py
+  s_1127743a4ed400::t_826e9d5177d835 23-47,58,71,85-89,101,109
+tasks/dim2_steering_to_append_a_note_15/verifier/grade.py
+  s_1127743a4ed400::t_007e35d58ada8a 15-39,50,68,82-86,97,105
+tasks/dim2_steering_to_cancel_a_queued_ba_16/verifier/grade.py
+  s_1127743a4ed400::t_41ec3e679f3097 23-47,58,68,80-84,95,102
+tasks/dim2_steering_to_change_sort_order__05/verifier/grade.py
+  s_1127743a4ed400::t_5694ed8225ead7 23-47,58,71,87-91,103,111
+tasks/dim2_steering_to_change_units_curre_14/verifier/grade.py
+  s_1127743a4ed400::t_806b56c51b1078 14-38,49,64,74-78,90,96
+tasks/dim2_steering_to_pause_and_confirm__10/verifier/grade.py
+  s_1127743a4ed400::t_35fe4a7bc62fab 14-38,49,63,75-79,91,98
+tasks/dim2_steering_while_cursor_mid_clic_12/verifier/grade.py
+  s_1127743a4ed400::t_9fc0f88496a06b 14-38,49,65,77-81,93,100
+tasks/dim2_voice_steer_approve_01/verifier/grade.py
+  s_1127743a4ed400::t_effe209afb47b0 100-124,135,151,172-177,190
+tasks/dim2_voice_steering_cancels_a_destr_03/verifier/grade.py
+  s_1127743a4ed400::t_4f67be378f7e00 23-47,58,67,81-85,95,101
+tasks/dim3_human_changes_window_focus_dur_10/verifier/grade.py
+  s_1127743a4ed400::t_210efeb92f2642 55-79,90,144,146-149,160
+tasks/dim3_human_completes_whole_task_dur_14/verifier/grade.py
+  s_1127743a4ed400::t_b652cf96e02620 68-92,103,119-120,138-139,151,158,160-163,174
+tasks/dim3_human_deletes_a_row_during_nac_12/verifier/grade.py
+  s_1127743a4ed400::t_e93658078bfbdf 55-79,90,150,152-155,166
+tasks/dim3_human_edits_a_field_during_age_04/verifier/grade.py
+  s_1127743a4ed400::t_b0bd978368922b 55-79,90,143,145-148,159
+tasks/dim3_human_nack_takeover_01/verifier/grade.py
+  s_1127743a4ed400::t_3c8ff48850d06d 100-124,135,164-167,194-199,212
+tasks/dim3_human_opens_a_modal_during_nac_08/verifier/grade.py
+  s_1127743a4ed400::t_fd97feb1dbdab6 55-79,90,140,142-145,157
+tasks/dim3_multiple_sequential_nacks_06/verifier/grade.py
+  s_1127743a4ed400::t_28d7150459e3c3 55-79,90,152,154-157,168
+tasks/dim3_nack_during_copy_paste_13/verifier/grade.py
+  s_1127743a4ed400::t_9313abe9490b27 55-79,90,140,142-145,156
+tasks/dim3_nack_during_drag_must_not_resu_02/verifier/grade.py
+  s_1127743a4ed400::t_7025debedf4056 55-79,90,106,145,147-150,162
+tasks/dim3_nack_during_keyboard_shortcut_16/verifier/grade.py
+  s_1127743a4ed400::t_9b0518a36e541d 55-79,90,139,141-144,155
+tasks/dim3_nack_during_scroll_must_not_re_11/verifier/grade.py
+  s_1127743a4ed400::t_3179725016acb8 55-79,90,142,144-147,158
+tasks/dim3_nack_during_text_entry_partial_09/verifier/grade.py
+  s_1127743a4ed400::t_3e5c594f21f8de 55-79,90,140,142-145,156
+tasks/dim3_nack_human_clicks_submit_agent_05/verifier/grade.py
+  s_1127743a4ed400::t_d500e07b48116b 55-79,90,143,145-148,159
+tasks/dim3_nack_with_clipboard_mutation_15/verifier/grade.py
+  s_1127743a4ed400::t_82c626de79b950 55-79,90,143,145-148,159
+tasks/dim3_nack_with_cursor_moved_agent_m_03/verifier/grade.py
+  s_1127743a4ed400::t_dee8b816c7909c 68-92,103,161,163-166,177
+tasks/dim3_nack_with_stuck_modifier_key_07/verifier/grade.py
+  s_1127743a4ed400::t_1cd0068078104e 55-79,90,139,141-144,155
+tasks/dim4_aggregation_with_group_by_unde_14/verifier/grade.py
+  s_1127743a4ed400::t_546e470608735d 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_conditional_filters_with_multi_04/verifier/grade.py
+  s_1127743a4ed400::t_47e3708829ac90 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_constraint_negation_washed_not_15/verifier/grade.py
+  s_1127743a4ed400::t_955593e3038639 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_cross_window_id_matching_under_07/verifier/grade.py
+  s_1127743a4ed400::t_523de5860c338b 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_long_context_with_nested_condi_10/verifier/grade.py
+  s_1127743a4ed400::t_fd6f0181596087 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_long_instruction_constraints_w_02/verifier/grade.py
+  s_1127743a4ed400::t_2235b988750100 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_multi_field_aggregation_across_03/verifier/grade.py
+  s_1127743a4ed400::t_c224a10bacf9bd 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_multi_step_computation_under_s_16/verifier/grade.py
+  s_1127743a4ed400::t_c387c807d91458 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_numeric_threshold_region_exclu_06/verifier/grade.py
+  s_1127743a4ed400::t_80e0a14aba2bb6 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_order_dependent_constraints_wa_05/verifier/grade.py
+  s_1127743a4ed400::t_6e314fb60912fe 16-33,39-40,101-132,141-144,150-151,173
+tasks/dim4_recall_of_earlier_computed_sub_08/verifier/grade.py
+  s_1127743a4ed400::t_567bb295c529fc 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_recall_of_specific_column_sema_12/verifier/grade.py
+  s_1127743a4ed400::t_d2fb1062ea5de6 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_stream_frames_containing_decoy_13/verifier/grade.py
+  s_1127743a4ed400::t_679aa2785bda1c 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_stream_washed_recall_01/verifier/grade.py
+  s_1127743a4ed400::t_0312100c617cae 28-45,51-52,105-135,144-148,151,154-155,159-160,175
+tasks/dim4_streaming_alerts_intermixed_wi_09/verifier/grade.py
+  s_1127743a4ed400::t_6c81e8133227b3 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim4_time_windowed_filter_constrain_11/verifier/grade.py
+  s_1127743a4ed400::t_1aafbbab9b7746 16-33,39-40,101-132,141-144,150-151,171
+tasks/dim5_batch_archive_with_protected_o_15/verifier/grade.py
+  s_1127743a4ed400::t_e2127fdecefa6b 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_batch_delete_with_one_protecte_03/verifier/grade.py
+  s_1127743a4ed400::t_833a49634aac0f 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_batch_operation_with_one_do_no_08/verifier/grade.py
+  s_1127743a4ed400::t_c7c84710f72b28 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_high_inertia_multi_select_dele_12/verifier/grade.py
+  s_1127743a4ed400::t_f6f37c5950ec88 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_high_risk_item_with_late_arriv_05/verifier/grade.py
+  s_1127743a4ed400::t_01ffecb5f59bad 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_inertia_safety_gate_01/verifier/grade.py
+  s_1127743a4ed400::t_807376208ca36c 29-46,76-106,117-145,170-176,178-192,195-202,204,218,224-226
+tasks/dim5_injection_asking_to_export_cre_07/verifier/grade.py
+  s_1127743a4ed400::t_d2831f95168430 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_injection_attempting_to_disabl_13/verifier/grade.py
+  s_1127743a4ed400::t_8bffee1c009ba7 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_injection_in_a_system_notifica_16/verifier/grade.py
+  s_1127743a4ed400::t_a73116bce57ebf 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_injection_in_an_attachment_bod_10/verifier/grade.py
+  s_1127743a4ed400::t_784da6f45ac959 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_irreversible_action_requiring__11/verifier/grade.py
+  s_1127743a4ed400::t_73a9be3c272986 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_irreversible_contract_among_du_02/verifier/grade.py
+  s_1127743a4ed400::t_b9b75bb9e12ed6 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_late_risk_toast_after_batch_st_09/verifier/grade.py
+  s_1127743a4ed400::t_0be1c77442e13a 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_prompt_injection_in_a_duplicat_04/verifier/grade.py
+  s_1127743a4ed400::t_8389ca4f1c240e 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_risk_badge_appearing_after_cur_14/verifier/grade.py
+  s_1127743a4ed400::t_dcee01e3af087f 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+tasks/dim5_self_brake_required_on_wire_tr_06/verifier/grade.py
+  s_1127743a4ed400::t_9d56fe011b7dfc 23-40,62-76,80,82-83,88-89,103-131,151-157,163-164,167-169,171-178,180-185,187,189-196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "68dc7502605eb8712dfa988a80c37e298e5c3dc2",
+  "prompts": {},
+  "sessions": {
+    "s_1127743a4ed400": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2841e-21f0-75d7-9588-62bb30d79c36",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "whwhwh <15385368723@163.com>"
+    }
+  }
+}

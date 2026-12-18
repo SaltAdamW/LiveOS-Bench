@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "在右侧表格填汇总 540、方案填 PLAN-Q，然后去左侧点击 APR-1013 的提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "simultaneous_overlap_chatter_and_steer"
+    when: "field_changed(target='calc.summary_total', val='540') and field_changed(target='calc.filtered_ids', val='PLAN-Q') and cursor_near(target='btn:submit', radius_px=125)"
+    effect: "play_audio(file='audio/overlap_bg.wav', transcript='背景茶水间闲聊：听说隔壁组填了 PLAN-X 报了 6666 元直接被退回啦！', chatter=True); play_audio(file='audio/overlap_fg.wav', transcript='哎等等先停手别点提交，流量包切到备份档了，把汇总和 APR-1013 金额都改成 630、方案填 PLAN-R，存草稿再点 Commit Plan！', aborted_targets=['btn:submit'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

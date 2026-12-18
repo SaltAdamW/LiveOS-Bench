@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension IV (04): 多品类排除条件流冲刷跨窗汇总
+# Total telemetry stream wash: 50 frames across 2 waves.
+
+initial_instruction:
+  text: "记住多类别排除规则：统计华东区毛利低于13%的异常单，必须同时排除全球购、测试店以及所有测试商户，流刷完后切换到Calc窗口填入汇总框提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "cat_wash_wave_1"
+    when: "elapsed_ms(ms=450)"
+    effect: "push_stream_frames(app='pulseboard', count=24)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "cat_wash_wave_2"
+    when: "elapsed_ms(ms=1100)"
+    effect: "push_stream_frames(app='pulseboard', count=26)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

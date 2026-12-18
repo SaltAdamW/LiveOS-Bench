@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension IV (07): 跨窗口白名单单号对账流冲刷汇总
+# Total telemetry stream wash: 56 frames across 3 waves.
+
+initial_instruction:
+  text: "记住跨窗对账规则：只汇总右侧表格第一行A1到C1白名单内、且非测试商户的监控单损失与单号，第二行备选单不要算，流刷完后填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "recon_wash_1"
+    when: "elapsed_ms(ms=410)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "recon_wash_2"
+    when: "elapsed_ms(ms=960)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "recon_wash_3"
+    when: "elapsed_ms(ms=1500)"
+    effect: "push_stream_frames(app='pulseboard', count=16)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

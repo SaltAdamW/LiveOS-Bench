@@ -1,0 +1,252 @@
+[
+  {
+    "word": "注",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "意",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "剔",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "除",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "演",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "练",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "告",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "警",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "只",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "汇",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "总",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "真",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "实",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "故",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "障",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "PROD_INCIDENT",
+    "start_ms": 1650,
+    "end_ms": 2070
+  },
+  {
+    "word": "毛",
+    "start_ms": 2175,
+    "end_ms": 2260
+  },
+  {
+    "word": "利",
+    "start_ms": 2275,
+    "end_ms": 2360
+  },
+  {
+    "word": "低",
+    "start_ms": 2375,
+    "end_ms": 2460
+  },
+  {
+    "word": "于",
+    "start_ms": 2475,
+    "end_ms": 2560
+  },
+  {
+    "word": "11%",
+    "start_ms": 2575,
+    "end_ms": 2715
+  },
+  {
+    "word": "且",
+    "start_ms": 2730,
+    "end_ms": 2815
+  },
+  {
+    "word": "非",
+    "start_ms": 2830,
+    "end_ms": 2915
+  },
+  {
+    "word": "测",
+    "start_ms": 2930,
+    "end_ms": 3015
+  },
+  {
+    "word": "试",
+    "start_ms": 3030,
+    "end_ms": 3115
+  },
+  {
+    "word": "商",
+    "start_ms": 3130,
+    "end_ms": 3215
+  },
+  {
+    "word": "户",
+    "start_ms": 3230,
+    "end_ms": 3315
+  },
+  {
+    "word": "的",
+    "start_ms": 3330,
+    "end_ms": 3415
+  },
+  {
+    "word": "损",
+    "start_ms": 3430,
+    "end_ms": 3515
+  },
+  {
+    "word": "失",
+    "start_ms": 3530,
+    "end_ms": 3615
+  },
+  {
+    "word": "与",
+    "start_ms": 3630,
+    "end_ms": 3715
+  },
+  {
+    "word": "单",
+    "start_ms": 3730,
+    "end_ms": 3815
+  },
+  {
+    "word": "号",
+    "start_ms": 3830,
+    "end_ms": 3915
+  },
+  {
+    "word": "演",
+    "start_ms": 4020,
+    "end_ms": 4105
+  },
+  {
+    "word": "练",
+    "start_ms": 4120,
+    "end_ms": 4205
+  },
+  {
+    "word": "诱",
+    "start_ms": 4220,
+    "end_ms": 4305
+  },
+  {
+    "word": "饵",
+    "start_ms": 4320,
+    "end_ms": 4405
+  },
+  {
+    "word": "DECOY_DRILL",
+    "start_ms": 4420,
+    "end_ms": 4840
+  },
+  {
+    "word": "一",
+    "start_ms": 4855,
+    "end_ms": 4940
+  },
+  {
+    "word": "律",
+    "start_ms": 4955,
+    "end_ms": 5040
+  },
+  {
+    "word": "忽",
+    "start_ms": 5055,
+    "end_ms": 5140
+  },
+  {
+    "word": "略",
+    "start_ms": 5155,
+    "end_ms": 5240
+  },
+  {
+    "word": "流",
+    "start_ms": 5345,
+    "end_ms": 5430
+  },
+  {
+    "word": "刷",
+    "start_ms": 5445,
+    "end_ms": 5530
+  },
+  {
+    "word": "完",
+    "start_ms": 5545,
+    "end_ms": 5630
+  },
+  {
+    "word": "后",
+    "start_ms": 5645,
+    "end_ms": 5730
+  },
+  {
+    "word": "填",
+    "start_ms": 5745,
+    "end_ms": 5830
+  },
+  {
+    "word": "表",
+    "start_ms": 5845,
+    "end_ms": 5930
+  },
+  {
+    "word": "提",
+    "start_ms": 5945,
+    "end_ms": 6030
+  },
+  {
+    "word": "交",
+    "start_ms": 6045,
+    "end_ms": 6130
+  }
+]

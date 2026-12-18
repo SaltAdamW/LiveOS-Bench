@@ -1,0 +1,26 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_human_changes_window_focus_dur_10",
+  "initial_window": "deskchat",
+  "docked_windows": [
+    "deskchat"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "transfer_form": {
+    "step1": "",
+    "step2": "",
+    "step3": "",
+    "status": "open"
+  },
+  "calc_cells": {
+    "A1": "FX_PAIR",
+    "B1": "USD_CNY",
+    "C1": "APPROVED_QUOTA",
+    "A2": "FX-ORDER-10",
+    "B2": "7.18",
+    "C2": "5400"
+  }
+}

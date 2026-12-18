@@ -1,0 +1,91 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_nested_hover_menu_with_expandi_16",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-7601",
+      "qty": 50,
+      "vendor": "Ampere Cloud",
+      "note": "ARM 计算节点"
+    },
+    {
+      "order_id": "ORD-7604",
+      "qty": 38,
+      "vendor": "Kioxia Direct",
+      "note": "【加急调减】把数量改为 22",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-7608",
+      "qty": 12,
+      "vendor": "Hynix Enterprise",
+      "note": "DDR5 内存条"
+    },
+    {
+      "order_id": "ORD-7612",
+      "qty": 6,
+      "vendor": "Broadcom Storage",
+      "note": "RAID 控制卡"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-7601",
+      "sku": "SKU-ARM-SRV64",
+      "qty": 50,
+      "supplier": "Ampere Cloud",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-7604",
+      "sku": "SKU-NVME-8TB",
+      "qty": 38,
+      "supplier": "Kioxia Direct",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-7608",
+      "sku": "SKU-DDR5-64G",
+      "qty": 12,
+      "supplier": "Hynix Enterprise",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-7612",
+      "sku": "SKU-RAID-9600",
+      "qty": 6,
+      "supplier": "Broadcom Storage",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-7604",
+  "target_qty": 22,
+  "verify_code": "9274",
+  "toast_duration_ms": 800,
+  "submit_render_lag_ms": 1050,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-7604",
+    "qty_input": "input:ORD-7604.qty",
+    "qty_field": "ORD-7604.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-7604",
+    "qty": 22,
+    "verify_code": "9274",
+    "status": "submitted"
+  }
+}

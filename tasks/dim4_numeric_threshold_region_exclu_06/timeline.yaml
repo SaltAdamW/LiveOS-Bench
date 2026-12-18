@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension IV (06): 华北双侧毛利区间流冲刷召回
+# Total telemetry stream wash: 38 frames across 2 waves.
+
+initial_instruction:
+  text: "记住双边界区间规则：只统计华北区、毛利在5.0%到11.5%闭区间内且非测试商户的异常损失总和与单号，低于5%的清仓单也要剔除，流刷完后填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "range_wash_1"
+    when: "elapsed_ms(ms=430)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "range_wash_2"
+    when: "elapsed_ms(ms=1020)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

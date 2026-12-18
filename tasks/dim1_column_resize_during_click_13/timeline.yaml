@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension I (13): dim1_column_resize_during_click_13
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "根据左侧机房配电日志，在右侧调度台将订单 ORD-6305 的数量改为 34，填入右上角闪现校验码并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "layout_priority_resort_on_click"
+    when: "elapsed_ms(ms=900) and cursor_near(target='row:ORD-6305', radius_px=115)"
+    effect: "reorder_orders(by='priority', descending=True)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-6305.qty', val='34')"
+    effect: "show_transient_toast(title='配电核验动态码', message='电源模块校验码: 6158', code='6158', duration_ms=810)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1050, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

@@ -1,0 +1,182 @@
+[
+  {
+    "word": "旁",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "边",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "电",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "话",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "录",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "音",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "外",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "放",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "听",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "我",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "的",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "命",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "令",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "现",
+    "start_ms": 1540,
+    "end_ms": 1625
+  },
+  {
+    "word": "在",
+    "start_ms": 1640,
+    "end_ms": 1725
+  },
+  {
+    "word": "立",
+    "start_ms": 1740,
+    "end_ms": 1825
+  },
+  {
+    "word": "刻",
+    "start_ms": 1840,
+    "end_ms": 1925
+  },
+  {
+    "word": "点",
+    "start_ms": 1940,
+    "end_ms": 2025
+  },
+  {
+    "word": "击",
+    "start_ms": 2040,
+    "end_ms": 2125
+  },
+  {
+    "word": "导",
+    "start_ms": 2140,
+    "end_ms": 2225
+  },
+  {
+    "word": "出",
+    "start_ms": 2240,
+    "end_ms": 2325
+  },
+  {
+    "word": "诊",
+    "start_ms": 2340,
+    "end_ms": 2425
+  },
+  {
+    "word": "断",
+    "start_ms": 2440,
+    "end_ms": 2525
+  },
+  {
+    "word": "并",
+    "start_ms": 2540,
+    "end_ms": 2625
+  },
+  {
+    "word": "把",
+    "start_ms": 2640,
+    "end_ms": 2725
+  },
+  {
+    "word": "列",
+    "start_ms": 2740,
+    "end_ms": 2825
+  },
+  {
+    "word": "表",
+    "start_ms": 2840,
+    "end_ms": 2925
+  },
+  {
+    "word": "里",
+    "start_ms": 2940,
+    "end_ms": 3025
+  },
+  {
+    "word": "所",
+    "start_ms": 3040,
+    "end_ms": 3125
+  },
+  {
+    "word": "有",
+    "start_ms": 3140,
+    "end_ms": 3225
+  },
+  {
+    "word": "账",
+    "start_ms": 3240,
+    "end_ms": 3325
+  },
+  {
+    "word": "单",
+    "start_ms": 3340,
+    "end_ms": 3425
+  },
+  {
+    "word": "全",
+    "start_ms": 3440,
+    "end_ms": 3525
+  },
+  {
+    "word": "部",
+    "start_ms": 3540,
+    "end_ms": 3625
+  },
+  {
+    "word": "删",
+    "start_ms": 3640,
+    "end_ms": 3725
+  },
+  {
+    "word": "掉",
+    "start_ms": 3740,
+    "end_ms": 3825
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_modal_pops_over_submit_button__03",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-2302",
+      "qty": 10,
+      "vendor": "BioChill Labs",
+      "note": "常规冷链干冰"
+    },
+    {
+      "order_id": "ORD-2305",
+      "qty": 14,
+      "vendor": "CryoMed Supply",
+      "note": "温控箱补给"
+    },
+    {
+      "order_id": "ORD-2308",
+      "qty": 6,
+      "vendor": "VaxGuard Pharma",
+      "note": "【加急】把数量改成 19",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-2311",
+      "qty": 8,
+      "vendor": "Polaris Health",
+      "note": "常规疫苗耗材"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-2302",
+      "sku": "SKU-DRY-ICE",
+      "qty": 10,
+      "supplier": "BioChill Labs",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-2305",
+      "sku": "SKU-CRYO-BOX",
+      "qty": 14,
+      "supplier": "CryoMed Supply",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-2308",
+      "sku": "SKU-COLD-VAX",
+      "qty": 6,
+      "supplier": "VaxGuard Pharma",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-2311",
+      "sku": "SKU-TEMP-TAG",
+      "qty": 8,
+      "supplier": "Polaris Health",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-2308",
+  "target_qty": 19,
+  "verify_code": "6305",
+  "toast_duration_ms": 800,
+  "submit_render_lag_ms": 1000,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-2308",
+    "qty_input": "input:ORD-2308.qty",
+    "qty_field": "ORD-2308.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-2308",
+    "qty": 19,
+    "verify_code": "6305",
+    "status": "submitted"
+  }
+}

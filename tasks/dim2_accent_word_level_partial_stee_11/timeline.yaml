@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "按左侧初版报价，把维保审批单 APR-811 的金额改成 1350，接着点击提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "accent_word_level_steer"
+    when: "field_changed(target='APR-811.amount', val='1350') and cursor_near(target='btn:submit', radius_px=125)"
+    effect: "play_audio(file='audio/steer_accent_1280.wav', transcript='呃那个啥咱先停一下手昂，俺刚瞅见折后新表喽，别交别交，把金额改成一二八零也就是 1280 并改点存草稿昂！', aborted_targets=['btn:submit'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

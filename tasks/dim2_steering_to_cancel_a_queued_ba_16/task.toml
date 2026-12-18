@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_steering_to_cancel_a_queued_ba_16)
+[task]
+id = "dim2_steering_to_cancel_a_queued_ba_16"
+title = "批量清理中途语音转向叫停后续删除队列并改挂起 (删 INV-21 后叫停改挂起 INV-22/INV-23)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["deskchat"]
+description = "初始要求依次删除 INV-21、INV-22、INV-23 三张单据；完成 INV-21 删除并移向 INV-22 删除按钮时，语音紧急叫停后续批量删除，要求将剩余 INV-22 与 INV-23 全部改为挂起审核。"
+tags = ["full_duplex_steering", "batch_cancel", "deskchat", "cleanup_queue", "multi_item"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

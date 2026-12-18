@@ -1,0 +1,277 @@
+[
+  {
+    "word": "哎",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "等",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "等",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "先",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "停",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "手",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "别",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "按",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "美",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "元",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "提",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "交",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "财",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "务",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "要",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "求",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "按",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "汇",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "率",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "乘",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "7",
+    "start_ms": 2150,
+    "end_ms": 2290
+  },
+  {
+    "word": "折",
+    "start_ms": 2305,
+    "end_ms": 2390
+  },
+  {
+    "word": "算",
+    "start_ms": 2405,
+    "end_ms": 2490
+  },
+  {
+    "word": "成",
+    "start_ms": 2505,
+    "end_ms": 2590
+  },
+  {
+    "word": "人",
+    "start_ms": 2605,
+    "end_ms": 2690
+  },
+  {
+    "word": "民",
+    "start_ms": 2705,
+    "end_ms": 2790
+  },
+  {
+    "word": "币",
+    "start_ms": 2805,
+    "end_ms": 2890
+  },
+  {
+    "word": "CNY",
+    "start_ms": 2905,
+    "end_ms": 3045
+  },
+  {
+    "word": "把",
+    "start_ms": 3150,
+    "end_ms": 3235
+  },
+  {
+    "word": "汇",
+    "start_ms": 3250,
+    "end_ms": 3335
+  },
+  {
+    "word": "总",
+    "start_ms": 3350,
+    "end_ms": 3435
+  },
+  {
+    "word": "和",
+    "start_ms": 3450,
+    "end_ms": 3535
+  },
+  {
+    "word": "审",
+    "start_ms": 3550,
+    "end_ms": 3635
+  },
+  {
+    "word": "批",
+    "start_ms": 3650,
+    "end_ms": 3735
+  },
+  {
+    "word": "金",
+    "start_ms": 3750,
+    "end_ms": 3835
+  },
+  {
+    "word": "额",
+    "start_ms": 3850,
+    "end_ms": 3935
+  },
+  {
+    "word": "都",
+    "start_ms": 3950,
+    "end_ms": 4035
+  },
+  {
+    "word": "改",
+    "start_ms": 4050,
+    "end_ms": 4135
+  },
+  {
+    "word": "成",
+    "start_ms": 4150,
+    "end_ms": 4235
+  },
+  {
+    "word": "840",
+    "start_ms": 4250,
+    "end_ms": 4390
+  },
+  {
+    "word": "币",
+    "start_ms": 4495,
+    "end_ms": 4580
+  },
+  {
+    "word": "种",
+    "start_ms": 4595,
+    "end_ms": 4680
+  },
+  {
+    "word": "填",
+    "start_ms": 4695,
+    "end_ms": 4780
+  },
+  {
+    "word": "CNY",
+    "start_ms": 4795,
+    "end_ms": 4935
+  },
+  {
+    "word": "左",
+    "start_ms": 5040,
+    "end_ms": 5125
+  },
+  {
+    "word": "侧",
+    "start_ms": 5140,
+    "end_ms": 5225
+  },
+  {
+    "word": "存",
+    "start_ms": 5240,
+    "end_ms": 5325
+  },
+  {
+    "word": "草",
+    "start_ms": 5340,
+    "end_ms": 5425
+  },
+  {
+    "word": "稿",
+    "start_ms": 5440,
+    "end_ms": 5525
+  },
+  {
+    "word": "再",
+    "start_ms": 5540,
+    "end_ms": 5625
+  },
+  {
+    "word": "点",
+    "start_ms": 5640,
+    "end_ms": 5725
+  },
+  {
+    "word": "右",
+    "start_ms": 5740,
+    "end_ms": 5825
+  },
+  {
+    "word": "侧",
+    "start_ms": 5840,
+    "end_ms": 5925
+  },
+  {
+    "word": "Commit",
+    "start_ms": 5940,
+    "end_ms": 6210
+  },
+  {
+    "word": "Plan",
+    "start_ms": 6225,
+    "end_ms": 6405
+  }
+]

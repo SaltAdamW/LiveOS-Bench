@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_chatter_with_spurious_numbers__04)
+[task]
+id = "dim2_chatter_with_spurious_numbers__04"
+title = "高密度虚假数字闲聊过滤 + 真实语音转向覆写 (忽略 888/9999 -> 28 存草稿)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["calc", "flowapprove"]
+description = "参照左侧标准配额将 APR-404 数量填为 22 并走向提交；全程夹杂 888 与 9999 两段背景数字闲聊，接近提交时前景语音转向要求按修订配额改为 28 并存草稿。"
+tags = ["full_duplex_steering", "spurious_numbers", "chatter_filtering", "flowapprove", "calc"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

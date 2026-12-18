@@ -227,6 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     p_verify.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
     p_verify.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
     p_verify.add_argument("--gate-a-runs", type=int, default=3)
+    p_verify.add_argument("--concurrency", type=int, default=6)
     p_verify.add_argument("--headed", action="store_true")
     p_verify.add_argument("--report-out", type=Path, default=None)
 
@@ -281,6 +282,7 @@ def main(argv: list[str] | None = None) -> int:
                 runs_dir=args.runs_dir,
                 gate_a_runs=args.gate_a_runs,
                 headless=not args.headed,
+                concurrency=args.concurrency,
             )
         )
         print_gate_table(reports)

@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在工单交接工作台依次填写三项：第一步填 TXN-09-INIT，第二步填 CHUNK-09-AGENT-FULL，第三步填 COMMIT-09，最后点击完成交接。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "nack_interrupts_step2_entry"
+    when: "field_changed(target='transfer.step1', val='TXN-09-INIT') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='transfer.step2', fill_val='CHUNK-09-HUMAN-MERGED', move_to_x=670, move_to_y=430)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension IV (13): 影子重复单去重与诱饵帧流冲刷汇总
+# Total telemetry stream wash: 58 frames across 3 waves.
+
+initial_instruction:
+  text: "记住去重汇总规则：统计华东区毛利低于11.5%且非测试商户的主单损失，标记为shadow_duplicate的影子重放单必须剔除防止重复计费，流刷完后填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "dedup_wash_1"
+    when: "elapsed_ms(ms=400)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "dedup_wash_2"
+    when: "elapsed_ms(ms=950)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "dedup_wash_3"
+    when: "elapsed_ms(ms=1520)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

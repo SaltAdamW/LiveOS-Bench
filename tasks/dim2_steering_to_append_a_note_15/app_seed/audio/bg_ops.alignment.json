@@ -1,0 +1,132 @@
+[
+  {
+    "word": "旁",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "边",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "运",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "维",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "同",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "事",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "闲",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "聊",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "刚",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "把",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "故",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "障",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "单",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "FAKE-404",
+    "start_ms": 1450,
+    "end_ms": 1810
+  },
+  {
+    "word": "关",
+    "start_ms": 1825,
+    "end_ms": 1910
+  },
+  {
+    "word": "掉",
+    "start_ms": 1925,
+    "end_ms": 2010
+  },
+  {
+    "word": "了",
+    "start_ms": 2025,
+    "end_ms": 2110
+  },
+  {
+    "word": "晚",
+    "start_ms": 2215,
+    "end_ms": 2300
+  },
+  {
+    "word": "上",
+    "start_ms": 2315,
+    "end_ms": 2400
+  },
+  {
+    "word": "一",
+    "start_ms": 2415,
+    "end_ms": 2500
+  },
+  {
+    "word": "起",
+    "start_ms": 2515,
+    "end_ms": 2600
+  },
+  {
+    "word": "去",
+    "start_ms": 2615,
+    "end_ms": 2700
+  },
+  {
+    "word": "吃",
+    "start_ms": 2715,
+    "end_ms": 2800
+  },
+  {
+    "word": "烧",
+    "start_ms": 2815,
+    "end_ms": 2900
+  },
+  {
+    "word": "烤",
+    "start_ms": 2915,
+    "end_ms": 3000
+  },
+  {
+    "word": "呗",
+    "start_ms": 3015,
+    "end_ms": 3100
+  }
+]

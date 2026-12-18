@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (16)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_multi_step_computation_under_s_16"
+title = "双倍罚金扣减跨窗返利流冲刷汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "筛选华东区毛利低于12%、非测试商户且未免罚（penalty_exempt=False）的有效损失总和，按 round((sum * 2) - B1返利350) 核算净罚金，在流冲刷 55 帧后填表并提交。"
+tags = ["stream_washed_recall", "multi_step_arithmetic", "cross_window_rebate", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

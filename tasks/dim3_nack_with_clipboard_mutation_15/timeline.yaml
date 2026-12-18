@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请先在左侧核算表把筛选单号填为 APR-515，再按单元格 B2 的数量和 C2 单价 200 同步右侧审批单 APR-515 数量与左侧汇总总额，最后提交表格与审批。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_mutates_calc_b2_and_apr515_qty"
+    when: "field_changed(target='calc.filtered_ids', val='APR-515') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='cell:B2', fill_val='42', extra_fills={'APR-515.qty': '42'}, move_to_x=340, move_to_y=260)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

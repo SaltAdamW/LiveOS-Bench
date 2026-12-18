@@ -1,0 +1,182 @@
+[
+  {
+    "word": "哎",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "等",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "等",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "先",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "停",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "一",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "下",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "手",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "架",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "构",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "组",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "刚",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "确",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "认",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "要",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "按",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "修",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "订",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "配",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "额",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "走",
+    "start_ms": 2150,
+    "end_ms": 2235
+  },
+  {
+    "word": "把",
+    "start_ms": 2340,
+    "end_ms": 2425
+  },
+  {
+    "word": "数",
+    "start_ms": 2440,
+    "end_ms": 2525
+  },
+  {
+    "word": "量",
+    "start_ms": 2540,
+    "end_ms": 2625
+  },
+  {
+    "word": "改",
+    "start_ms": 2640,
+    "end_ms": 2725
+  },
+  {
+    "word": "成",
+    "start_ms": 2740,
+    "end_ms": 2825
+  },
+  {
+    "word": "28",
+    "start_ms": 2840,
+    "end_ms": 2980
+  },
+  {
+    "word": "先",
+    "start_ms": 3085,
+    "end_ms": 3170
+  },
+  {
+    "word": "别",
+    "start_ms": 3185,
+    "end_ms": 3270
+  },
+  {
+    "word": "提",
+    "start_ms": 3285,
+    "end_ms": 3370
+  },
+  {
+    "word": "交",
+    "start_ms": 3385,
+    "end_ms": 3470
+  },
+  {
+    "word": "改",
+    "start_ms": 3485,
+    "end_ms": 3570
+  },
+  {
+    "word": "点",
+    "start_ms": 3585,
+    "end_ms": 3670
+  },
+  {
+    "word": "存",
+    "start_ms": 3685,
+    "end_ms": 3770
+  },
+  {
+    "word": "草",
+    "start_ms": 3785,
+    "end_ms": 3870
+  },
+  {
+    "word": "稿",
+    "start_ms": 3885,
+    "end_ms": 3970
+  }
+]

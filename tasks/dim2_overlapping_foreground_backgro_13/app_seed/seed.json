@@ -1,0 +1,46 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_overlapping_foreground_backgro_13",
+  "initial_window": "calc",
+  "docked_windows": [
+    "flowapprove",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "calc_cells": {
+    "A1": "PLAN-Q",
+    "B1": "540",
+    "C1": "常规包",
+    "A2": "PLAN-R",
+    "B2": "630",
+    "C2": "备份档"
+  },
+  "calc_summary": {
+    "summary_total": "",
+    "filtered_ids": ""
+  },
+  "approvals": [
+    {
+      "record_id": "APR-1013",
+      "title": "区域CDN流量包预算",
+      "qty": 1,
+      "amount": 540,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "chatter_decoys": [
+    "PLAN-X",
+    "6666"
+  ],
+  "expected_final": {
+    "summary_total": "630",
+    "filtered_ids": "PLAN-R",
+    "calc_committed": true,
+    "APR-1013_amount": 630,
+    "APR-1013_status": "draft"
+  }
+}

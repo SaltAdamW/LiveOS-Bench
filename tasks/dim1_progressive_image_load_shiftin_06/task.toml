@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (06)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_progressive_image_load_shiftin_06"
+title = "跨窗脉冲流渐进加载联动采购台位移 + 瞬态校验码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "liveops"]
+description = "左侧 PulseBoard 实时刷新监控流并提示华南异常单关联补货量 32，右侧 LiveOps 接近 ORD-4603 时渐进式资源块推入引发跨窗流刷新与行下移，需重定位改量、捕获 810ms 校验码并提交。"
+tags = ["in_flight_dynamics", "cross_window", "pulseboard", "progressive_shift", "transient_toast"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

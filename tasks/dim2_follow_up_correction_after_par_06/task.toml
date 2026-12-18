@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_follow_up_correction_after_par_06)
+[task]
+id = "dim2_follow_up_correction_after_par_06"
+title = "口误后续追补语音纠正 (数量 25 追补改为 32 并存草稿)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["flowapprove"]
+description = "说话人先给出 APR-506 数量填 25 并提交的指令；当光标填完 25 移向提交按钮时，说话人立即追补口误更正，要求改成 32 并暂存草稿。"
+tags = ["full_duplex_steering", "self_correction", "followup_utterance", "flowapprove", "save_draft"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

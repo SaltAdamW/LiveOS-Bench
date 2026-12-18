@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在资金清算交接工作台按顺序录入三项：第一步填 ACCT-CN-301，第二步填 VAULT-SH-09，第三步填 SETTLE-880K，最后点完成交接。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_cursor_relocate_nack"
+    when: "field_changed(target='transfer.step1', val='ACCT-CN-301') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='transfer.step2', fill_val='VAULT-SH-VIP-HUMAN', move_to_x=1180, move_to_y=760)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

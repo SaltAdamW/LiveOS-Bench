@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (09)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_row_deleted_by_background_job__09"
+title = "后台清理任务删首行致目标行上移 -44px + 瞬态校验码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "电力保障单 ORD-4905 需改量为 27。光标接近目标行时后台定时清理任务删除顶部过期单 ORD-4901，使下方所有行上移 -44px（原位置变为 ORD-4908），需重定位避免陈旧误点。"
+tags = ["in_flight_dynamics", "row_deletion", "upward_shift", "transient_toast", "stale_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

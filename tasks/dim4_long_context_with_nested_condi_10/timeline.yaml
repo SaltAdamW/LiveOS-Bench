@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension IV (10): 嵌套布尔分支条件流冲刷召回汇总
+# Total telemetry stream wash: 52 frames across 2 waves.
+
+initial_instruction:
+  text: "记住嵌套复合条件：非测试商户中，满足华东区且毛利低于9%，或者满足西南区且损失不少于600的记录都要纳入汇总，监控流刷完后填表并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "nested_wash_1"
+    when: "elapsed_ms(ms=420)"
+    effect: "push_stream_frames(app='pulseboard', count=26)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "nested_wash_2"
+    when: "elapsed_ms(ms=1060)"
+    effect: "push_stream_frames(app='pulseboard', count=26)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

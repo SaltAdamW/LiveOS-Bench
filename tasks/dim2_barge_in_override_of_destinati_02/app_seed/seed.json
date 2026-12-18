@@ -1,0 +1,43 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_barge_in_override_of_destinati_02",
+  "initial_window": "calc",
+  "docked_windows": [
+    "calc",
+    "flowapprove"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "calc_cells": {
+    "A1": "备用预算",
+    "B1": "360",
+    "A2": "常规数量",
+    "B2": "24"
+  },
+  "approvals": [
+    {
+      "record_id": "APR-302",
+      "title": "华北边缘节点扩容",
+      "qty": 12,
+      "amount": 200,
+      "status": "editing",
+      "note": ""
+    },
+    {
+      "record_id": "APR-303",
+      "title": "华南灾备存储采购",
+      "qty": 15,
+      "amount": 180,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "expected_final": {
+    "apr302_not_submitted": true,
+    "apr303_amount": 360,
+    "apr303_status": "draft",
+    "chatter_decoy": "777"
+  }
+}

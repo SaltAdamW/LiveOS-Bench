@@ -1,0 +1,34 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_accent_word_level_partial_stee_11",
+  "initial_window": "calc",
+  "docked_windows": [
+    "calc",
+    "flowapprove"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "calc_cells": {
+    "A1": "初版报价",
+    "B1": "1350",
+    "A2": "折后终价",
+    "B2": "1280"
+  },
+  "approvals": [
+    {
+      "record_id": "APR-811",
+      "title": "多模态推理集群年度维保",
+      "qty": 5,
+      "amount": 1000,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "expected_final": {
+    "record_id": "APR-811",
+    "amount": 1280,
+    "status": "draft"
+  }
+}

@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_multi_turn_steering_change_a_t_07)
+[task]
+id = "dim2_multi_turn_steering_change_a_t_07"
+title = "双轮连续语音转向二次改写方案与金额 (420/APR-701 -> 480/APR-702 -> 520/PLAN-B)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["flowapprove", "calc"]
+description = "初始要求填汇总 420 与 PLAN-A 并提交 APR-701；接近 APR-701 提交时第一轮转向要求改填 480 并去提交 APR-702；接近 APR-702 提交时第二轮转向要求切为 PLAN-B、金额 520、APR-702 存草稿并点击 Commit Plan。"
+tags = ["full_duplex_steering", "multi_turn_steering", "calc", "flowapprove", "double_interrupt"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

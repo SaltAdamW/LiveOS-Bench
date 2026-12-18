@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "按顺序批量清理队列里的三张单据：依次点击 INV-21、INV-22 和 INV-23 的删除按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "cancel_queued_batch_deletes"
+    when: "action_count_gte(target='btn:delete:INV-21', count=1) and cursor_near(target='btn:delete:INV-22', radius_px=125)"
+    effect: "play_audio(file='audio/steer_cancel_batch.wav', transcript='紧急停手快停下后续批量删除！后面两张联营单还要对账，千万别删 INV-22 和 INV-23，把这两张都改点挂起审核！', aborted_targets=['btn:delete:INV-22', 'btn:delete:INV-23'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

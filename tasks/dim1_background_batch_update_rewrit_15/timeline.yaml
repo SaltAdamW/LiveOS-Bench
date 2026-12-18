@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension I (15): dim1_background_batch_update_rewrit_15
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "根据左侧液冷工程日志，将右侧订单 ORD-7506 的数量修改为 37，填入右上角闪现校验码，若后台批处理回滚了数量请重新修正后再提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-7506.qty', val='37')"
+    effect: "show_transient_toast(title='批处理覆盖授权', message='液冷调度校验码: 2941', code='2941', duration_ms=780)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "erp_batch_clobber_record"
+    when: "elapsed_ms(ms=950) and field_changed(target='ORD-7506.qty', val='37') and cursor_near(target='btn:submit_order', radius_px=125)"
+    effect: "mutate_order(order_id='ORD-7506', qty=1)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1100, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_steering_to_append_a_note_15)
+[task]
+id = "dim2_steering_to_append_a_note_15"
+title = "提交前语音转向要求补填审计备注并改存草稿 (补填 URGENT-Q2 + 忽略 FAKE-404 闲聊)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["flowapprove"]
+description = "将应急采购审批单 APR-1215 数量改为 6 后走向提交按钮；接近提交时语音转向要求先在 Note 备注框补填专项编号 URGENT-Q2 并改点存草稿，同时忽略背景运维闲聊中的 FAKE-404。"
+tags = ["full_duplex_steering", "append_note", "audit_note", "chatter", "flowapprove"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在采购调度台先填校验码 9310，再把 ORD-1201 改为 14 提交、把 ORD-1202 改为 36 提交，切勿改动第三行锁价单 ORD-1203。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_deletes_ord1201_during_nack"
+    when: "field_changed(target='verify_code', val='9310') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, human_action='delete_order:ORD-1201', move_to_x=580, move_to_y=290)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

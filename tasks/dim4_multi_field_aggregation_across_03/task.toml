@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (03)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_multi_field_aggregation_across_03"
+title = "跨窗口基线预算叠加流冲刷汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "先读取右侧 Calc 表格 B1 的基础预算（500），再加上西南区毛利低于11%且非测试商户的异常损失，在监控流冲刷 42 帧后填入命中单号与叠加总额并提交。"
+tags = ["stream_washed_recall", "cross_window_offset", "calc_cells_read", "multi_field_aggregation"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

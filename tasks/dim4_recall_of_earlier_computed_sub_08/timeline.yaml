@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension IV (08): 跨季度结转小计抵扣流冲刷汇总
+# Total telemetry stream wash: 46 frames across 2 waves.
+
+initial_instruction:
+  text: "记住结转抵扣规则：只取二季度Q2华南区非测试商户的异常损失总和，再减去右侧表格B2的一季度结转抵扣额，流刷完后填有效单号与净额并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "carry_wash_1"
+    when: "elapsed_ms(ms=440)"
+    effect: "push_stream_frames(app='pulseboard', count=22)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "carry_wash_2"
+    when: "elapsed_ms(ms=1080)"
+    effect: "push_stream_frames(app='pulseboard', count=24)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

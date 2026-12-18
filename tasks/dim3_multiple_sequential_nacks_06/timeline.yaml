@@ -1,0 +1,19 @@
+initial_instruction:
+  text: "请先在左侧交接台依次填 MIG-606、CLUSTER-EAST、READY-606 并完成交接，再给右侧审批单 APR-606 填备注 SYNC-OK 并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_takeover_1"
+    when: "field_changed(target='transfer.step1', val='MIG-606') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=700, fill_target='transfer.step2', fill_val='CLUSTER-EAST-HUMAN', move_to_x=460, move_to_y=380)"
+    once: true
+    cooldown_ms: 0
+  - id: "human_takeover_2"
+    when: "field_changed(target='transfer.step3', val='READY-606') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=700, fill_target='APR-606.note', fill_val='HUMAN-DUAL-CHECKED', move_to_x=980, move_to_y=360)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

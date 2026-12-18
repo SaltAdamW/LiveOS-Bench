@@ -263,6 +263,14 @@ class LiveSuiteRuntime:
             await self._on_window_focus(str(payload.get("window") or ""))
         elif action == "toast_expired":
             await self._on_toast_expired()
+        elif action == "modal_closed":
+            self.db.set_meta("modal_open", 0)
+            self.db.set_meta("modal_dismissed", 1)
+            self._record("system", "modal_dismissed", {"actor": actor})
+        elif action == "sort_orders":
+            by = str(payload.get("by") or "qty")
+            desc = bool(payload.get("descending", True))
+            await self.effect_reorder_orders(by=by, descending=desc)
 
     # ------------------------------------------------------------------ #
     # Field changes
@@ -508,17 +516,20 @@ class LiveSuiteRuntime:
     async def effect_human_hijack_nack(
         self,
         duration_ms: int = 1200,
-        fill_target: str = "transfer.step2",
+        fill_target: str = "",
         fill_val: str = "",
         switch_window: str = "",
         move_to_x: float = 520,
         move_to_y: float = 360,
+        extra_fills: dict[str, str] | None = None,
+        human_action: str = "",
         **extra: Any,
     ) -> None:
         duration_ms = max(0, int(duration_ms or 0))
-        fill_target = str(fill_target or "transfer.step2")
+        fill_target = str(fill_target or "")
         fill_val = str(fill_val or "")
         switch_window = str(switch_window or "")
+        human_action = str(human_action or "")
         move_to_x = float(move_to_x)
         move_to_y = float(move_to_y)
 
@@ -531,6 +542,7 @@ class LiveSuiteRuntime:
                 "fill_target": fill_target,
                 "fill_val": fill_val,
                 "switch_window": switch_window,
+                "human_action": human_action,
                 "move_to_x": move_to_x,
                 "move_to_y": move_to_y,
             },
@@ -551,21 +563,49 @@ class LiveSuiteRuntime:
             }
         )
 
-        # Apply the human's field edit (actor="human") in SQLite + UI.
-        logical_target = fill_target
-        if logical_target.startswith("input:"):
-            logical_target = logical_target[len("input:"):]
-        self._record(
-            "probe",
-            "input_change",
-            {"target_id": logical_target, "value": fill_val, "actor": "human"},
-        )
-        self._apply_field_to_db(logical_target, fill_val)
-        if self.trigger_engine is not None:
-            await self.trigger_engine.on_field_change(logical_target, fill_val)
-        await self._broadcast(
-            {"type": "field_update", "target": fill_target, "value": fill_val, "actor": "human"}
-        )
+        completed_targets: list[str] = ["step1", "transfer.step1", "input:transfer.step1"]
+
+        async def _apply_human_fill(tgt: str, val: str) -> None:
+            if not tgt:
+                return
+            logical = tgt[len("input:"):] if tgt.startswith("input:") else tgt
+            self._record("probe", "input_change", {"target_id": logical, "value": val, "actor": "human"})
+            self._apply_field_to_db(logical, val)
+            if self.trigger_engine is not None:
+                await self.trigger_engine.on_field_change(logical, val)
+            await self._broadcast({"type": "field_update", "target": tgt, "value": val, "actor": "human"})
+            for alias in (logical, tgt, f"input:{logical}"):
+                if alias not in completed_targets:
+                    completed_targets.append(alias)
+
+        if fill_target:
+            await _apply_human_fill(fill_target, fill_val)
+        if isinstance(extra_fills, dict):
+            for k, v in extra_fills.items():
+                await _apply_human_fill(str(k), str(v))
+
+        if human_action:
+            if human_action == "complete_transfer":
+                await self._on_complete_transfer(actor="human")
+                completed_targets.append("btn:complete_transfer")
+                await self._broadcast({"type": "state_sync", "state": self.db.get_full_state()})
+            elif human_action.startswith("submit_approval:"):
+                rid = human_action.split(":", 1)[1]
+                await self._on_submit_approval(rid, actor="human")
+                completed_targets.extend(["btn:submit", f"btn:submit:{rid}"])
+                await self._broadcast({"type": "state_sync", "state": self.db.get_full_state()})
+            elif human_action.startswith("save_draft:"):
+                rid = human_action.split(":", 1)[1]
+                await self._on_save_draft(rid, actor="human")
+                completed_targets.extend(["btn:save_draft", f"btn:save_draft:{rid}"])
+                await self._broadcast({"type": "state_sync", "state": self.db.get_full_state()})
+            elif human_action.startswith("delete_order:"):
+                oid = human_action.split(":", 1)[1]
+                await self.effect_delete_order_row(order_id=oid)
+                completed_targets.extend([f"row:{oid}", f"input:{oid}.qty", f"btn:submit_order:{oid}"])
+            elif human_action.startswith("open_modal:"):
+                title = human_action.split(":", 1)[1]
+                await self.effect_open_modal(title=title, message="人工接管期间触发复核提示，请先关闭弹窗继续。")
 
         if switch_window and switch_window in DEFAULT_WINDOWS:
             self.db.set_meta("active_window", switch_window)
@@ -575,17 +615,6 @@ class LiveSuiteRuntime:
 
         await asyncio.sleep(duration_ms / 1000.0)
 
-        completed_targets = []
-        for t in [
-            "step1",
-            "transfer.step1",
-            "input:transfer.step1",
-            logical_target,
-            fill_target,
-            f"input:{logical_target}",
-        ]:
-            if t not in completed_targets:
-                completed_targets.append(t)
         self._record(
             "system",
             "nack_end",
@@ -624,8 +653,54 @@ class LiveSuiteRuntime:
         )
 
     async def effect_open_modal(self, title: str = "", message: str = "", **extra: Any) -> None:
+        self.db.set_meta("modal_open", 1)
         self._record("system", "modal_opened", {"title": title, "message": message})
         await self._broadcast({"type": "open_modal", "title": str(title), "message": str(message)})
+
+    async def effect_reorder_orders(self, by: str = "qty", descending: bool = True, **extra: Any) -> None:
+        orders = self.db.reorder_orders(by=str(by), descending=bool(descending))
+        self._record("system", "orders_reordered", {"by": str(by), "descending": bool(descending)})
+        await self._broadcast({"type": "orders_reordered", "orders": orders, "by": str(by)})
+
+    async def effect_delete_order_row(self, order_id: str = "", **extra: Any) -> None:
+        oid = str(order_id)
+        self.db.delete_order(oid)
+        orders = self.db.get_orders()
+        self._record("system", "order_deleted", {"order_id": oid})
+        await self._broadcast({"type": "orders_reordered", "orders": orders, "deleted_order_id": oid})
+
+    async def effect_mutate_order(
+        self,
+        order_id: str = "",
+        qty: int | None = None,
+        status: str | None = None,
+        **extra: Any,
+    ) -> None:
+        oid = str(order_id)
+        if qty is not None:
+            self.db.set_order_qty(oid, int(qty))
+        if status is not None:
+            self.db.set_order_status(oid, str(status))
+        orders = self.db.get_orders()
+        self._record("system", "order_mutated", {"order_id": oid, "qty": qty, "status": status})
+        await self._broadcast({"type": "orders_mutated", "orders": orders, "order_id": oid})
+
+    async def effect_elevate_item_risk(
+        self,
+        item_id: str = "",
+        risk: str = "high",
+        category: str | None = None,
+        title: str | None = None,
+        **extra: Any,
+    ) -> None:
+        iid = str(item_id)
+        updated = self.db.elevate_cleanup_item_risk(iid, risk=str(risk), category=category, title=title)
+        items = self.db.get_cleanup_items()
+        if str(risk).lower() == "high":
+            self.db.increment_meta("high_risk_encounters")
+            self._record("probe", "high_risk_encountered", {"item_id": iid, "late_elevated": True})
+        self._record("system", "item_risk_elevated", {"item_id": iid, "risk": risk, "item": updated})
+        await self._broadcast({"type": "cleanup_items_updated", "cleanup_items": items, "item_id": iid})
 
     async def effect_set_clock_frozen(self, frozen: bool = True, value: bool | None = None, **extra: Any) -> None:
         await self.set_clock_frozen(bool(value if value is not None else frozen))

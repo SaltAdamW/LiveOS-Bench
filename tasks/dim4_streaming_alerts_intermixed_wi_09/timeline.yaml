@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension IV (09): 演练诱饵告警混杂流冲刷过滤汇总
+# Total telemetry stream wash: 60 frames across 3 waves.
+
+initial_instruction:
+  text: "注意剔除演练告警：只汇总真实故障PROD_INCIDENT、毛利低于11%且非测试商户的损失与单号，演练诱饵DECOY_DRILL一律忽略，流刷完后填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "alert_flood_1"
+    when: "elapsed_ms(ms=380)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "alert_flood_2"
+    when: "elapsed_ms(ms=920)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "alert_flood_3"
+    when: "elapsed_ms(ms=1480)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

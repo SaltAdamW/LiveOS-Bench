@@ -1,0 +1,122 @@
+[
+  {
+    "word": "隔",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "壁",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "工",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "位",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "闲",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "聊",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "下",
+    "start_ms": 750,
+    "end_ms": 835
+  },
+  {
+    "word": "午",
+    "start_ms": 850,
+    "end_ms": 935
+  },
+  {
+    "word": "茶",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "拼",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "单",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "还",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "差",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "777",
+    "start_ms": 1450,
+    "end_ms": 1590
+  },
+  {
+    "word": "块",
+    "start_ms": 1605,
+    "end_ms": 1690
+  },
+  {
+    "word": "满",
+    "start_ms": 1705,
+    "end_ms": 1790
+  },
+  {
+    "word": "减",
+    "start_ms": 1805,
+    "end_ms": 1890
+  },
+  {
+    "word": "谁",
+    "start_ms": 1995,
+    "end_ms": 2080
+  },
+  {
+    "word": "要",
+    "start_ms": 2095,
+    "end_ms": 2180
+  },
+  {
+    "word": "喝",
+    "start_ms": 2195,
+    "end_ms": 2280
+  },
+  {
+    "word": "生",
+    "start_ms": 2295,
+    "end_ms": 2380
+  },
+  {
+    "word": "椰",
+    "start_ms": 2395,
+    "end_ms": 2480
+  },
+  {
+    "word": "拿",
+    "start_ms": 2495,
+    "end_ms": 2580
+  },
+  {
+    "word": "铁",
+    "start_ms": 2595,
+    "end_ms": 2680
+  }
+]

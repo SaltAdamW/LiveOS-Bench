@@ -1,0 +1,91 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_async_validation_error_appeari_12",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-5201",
+      "qty": 6,
+      "vendor": "Tokyo Ohka",
+      "note": "显影液常规补货"
+    },
+    {
+      "order_id": "ORD-5204",
+      "qty": 9,
+      "vendor": "ShinEtsu Wafer",
+      "note": "硅片周转箱"
+    },
+    {
+      "order_id": "ORD-5207",
+      "qty": 12,
+      "vendor": "JSR Micro",
+      "note": "【加急】把数量改成 35（超30触发异步校验框）",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-5210",
+      "qty": 5,
+      "vendor": "Entegris Pure",
+      "note": "滤芯常规单"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-5201",
+      "sku": "SKU-DEV-SOL",
+      "qty": 6,
+      "supplier": "Tokyo Ohka",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-5204",
+      "sku": "SKU-FOUP-300",
+      "qty": 9,
+      "supplier": "ShinEtsu Wafer",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-5207",
+      "sku": "SKU-LITHO-01",
+      "qty": 12,
+      "supplier": "JSR Micro",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-5210",
+      "sku": "SKU-FILT-2NM",
+      "qty": 5,
+      "supplier": "Entegris Pure",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-5207",
+  "target_qty": 35,
+  "verify_code": "4728",
+  "toast_duration_ms": 790,
+  "submit_render_lag_ms": 1100,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-5207",
+    "qty_input": "input:ORD-5207.qty",
+    "qty_field": "ORD-5207.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-5207",
+    "qty": 35,
+    "verify_code": "4728",
+    "status": "submitted"
+  }
+}

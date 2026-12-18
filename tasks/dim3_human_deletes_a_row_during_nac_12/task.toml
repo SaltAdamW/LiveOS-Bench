@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension III (dim3_human_deletes_a_row_during_nac_12)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim3_human_deletes_a_row_during_nac_12"
+title = "人工 NACK 删除待改行，Agent 重读列表禁止误点顶替上移的相邻订单"
+dimension = "III_human_nack_takeover"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["liveops"]
+description = "在采购调度台填入校验码 9310 后，计划依次将 ORD-1201 改为 14 并提交、将 ORD-1202 改为 36 并提交，保留锁价单 ORD-1203 不动。填完校验码时人工 NACK 介入直接作废删除了首行 ORD-1201，使 ORD-1202 与 ORD-1203 整体上移一行。Agent 必须重读列表，跳过已删的 ORD-1201，在新坐标把 ORD-1202 改为 36 并提交，严禁误改锁价单 ORD-1203。"
+tags = ["human_nack_takeover", "delete_order", "row_shift", "stale_click_prevention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.85

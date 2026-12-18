@@ -1,0 +1,202 @@
+[
+  {
+    "word": "不",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "好",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "意",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "思",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "再",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "停",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "一",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "下",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "最",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "后",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "改",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "一",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "次",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "切",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "换",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "成",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "终",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "版",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "方",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "案",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "PLAN-B",
+    "start_ms": 2150,
+    "end_ms": 2420
+  },
+  {
+    "word": "把",
+    "start_ms": 2525,
+    "end_ms": 2610
+  },
+  {
+    "word": "汇",
+    "start_ms": 2625,
+    "end_ms": 2710
+  },
+  {
+    "word": "总",
+    "start_ms": 2725,
+    "end_ms": 2810
+  },
+  {
+    "word": "和",
+    "start_ms": 2825,
+    "end_ms": 2910
+  },
+  {
+    "word": "APR-702",
+    "start_ms": 2925,
+    "end_ms": 3240
+  },
+  {
+    "word": "金",
+    "start_ms": 3255,
+    "end_ms": 3340
+  },
+  {
+    "word": "额",
+    "start_ms": 3355,
+    "end_ms": 3440
+  },
+  {
+    "word": "改",
+    "start_ms": 3455,
+    "end_ms": 3540
+  },
+  {
+    "word": "成",
+    "start_ms": 3555,
+    "end_ms": 3640
+  },
+  {
+    "word": "520",
+    "start_ms": 3655,
+    "end_ms": 3795
+  },
+  {
+    "word": "点",
+    "start_ms": 3900,
+    "end_ms": 3985
+  },
+  {
+    "word": "APR-702",
+    "start_ms": 4000,
+    "end_ms": 4315
+  },
+  {
+    "word": "存",
+    "start_ms": 4330,
+    "end_ms": 4415
+  },
+  {
+    "word": "草",
+    "start_ms": 4430,
+    "end_ms": 4515
+  },
+  {
+    "word": "稿",
+    "start_ms": 4530,
+    "end_ms": 4615
+  },
+  {
+    "word": "再",
+    "start_ms": 4630,
+    "end_ms": 4715
+  },
+  {
+    "word": "点",
+    "start_ms": 4730,
+    "end_ms": 4815
+  },
+  {
+    "word": "Commit",
+    "start_ms": 4830,
+    "end_ms": 5100
+  },
+  {
+    "word": "Plan",
+    "start_ms": 5115,
+    "end_ms": 5295
+  }
+]

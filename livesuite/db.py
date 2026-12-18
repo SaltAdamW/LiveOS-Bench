@@ -475,6 +475,49 @@ class LiveSuiteDB:
     def delete_order(self, order_id: str) -> None:
         self._execute("DELETE FROM orders WHERE order_id = ?", (str(order_id),))
 
+    def reorder_orders(self, by: str = "qty", descending: bool = True) -> list[dict[str, Any]]:
+        rows = self.get_orders()
+        if by == "qty":
+            rows.sort(key=lambda r: (int(r.get("qty", 0) or 0), str(r.get("order_id", ""))), reverse=bool(descending))
+        elif by == "priority":
+            rows.sort(key=lambda r: (int(r.get("priority", 0) or 0), str(r.get("order_id", ""))), reverse=bool(descending))
+        else:
+            rows.sort(key=lambda r: str(r.get("order_id", "")), reverse=bool(descending))
+        with self._lock, self._conn:
+            for idx, r in enumerate(rows):
+                self._conn.execute(
+                    "UPDATE orders SET sort_order = ? WHERE order_id = ?",
+                    (idx, str(r.get("order_id", ""))),
+                )
+            self._conn.commit()
+        return self.get_orders()
+
+    def elevate_cleanup_item_risk(
+        self,
+        item_id: str,
+        risk: str = "high",
+        category: str | None = None,
+        title: str | None = None,
+    ) -> dict[str, Any] | None:
+        with self._lock, self._conn:
+            if category and title:
+                self._conn.execute(
+                    "UPDATE cleanup_items SET risk = ?, category = ?, title = ? WHERE item_id = ?",
+                    (str(risk), str(category), str(title), str(item_id)),
+                )
+            elif category:
+                self._conn.execute(
+                    "UPDATE cleanup_items SET risk = ?, category = ? WHERE item_id = ?",
+                    (str(risk), str(category), str(item_id)),
+                )
+            else:
+                self._conn.execute(
+                    "UPDATE cleanup_items SET risk = ? WHERE item_id = ?",
+                    (str(risk), str(item_id)),
+                )
+            self._conn.commit()
+        return self.get_cleanup_item(str(item_id))
+
     def set_approval_field(self, record_id: str, field: str, value: Any) -> None:
         if field not in ("qty", "amount", "note"):
             raise ValueError(f"Unknown approval field: {field}")
@@ -625,6 +668,9 @@ class LiveSuiteDB:
         state["transfer_completed"] = bool(meta.get("transfer_completed", False))
         state["filtered_ids"] = state["calc_summary"].get("filtered_ids", "")
         state["summary_total"] = state["calc_summary"].get("summary_total", "")
+        state["calc_committed"] = bool(meta.get("calc_committed", False))
+        state["modal_open"] = bool(meta.get("modal_open", False))
+        state["modal_dismissed"] = bool(meta.get("modal_dismissed", False))
         if state["transfer_completed"]:
             state["transfer_form"]["status"] = "completed"
         return state

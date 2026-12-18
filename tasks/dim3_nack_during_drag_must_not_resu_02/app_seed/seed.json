@@ -1,0 +1,43 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_nack_during_drag_must_not_resu_02",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "orders": [
+    {
+      "order_id": "ORD-201",
+      "title": "算力节点预留单",
+      "sku": "GPU-H20-8X",
+      "qty": 4,
+      "supplier": "华北算力仓",
+      "status": "pending",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-202",
+      "title": "高速固态补货单",
+      "sku": "NVME-7T68",
+      "qty": 10,
+      "supplier": "华东存储仓",
+      "status": "pending",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-203",
+      "title": "光网网卡备货单",
+      "sku": "NIC-400G",
+      "qty": 6,
+      "supplier": "华南网络仓",
+      "status": "pending",
+      "sort_order": 2
+    }
+  ],
+  "expected_target_order": "ORD-202",
+  "expected_qty": 26
+}

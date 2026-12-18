@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_overlapping_foreground_backgro_13)
+[task]
+id = "dim2_overlapping_foreground_backgro_13"
+title = "前景转向与背景闲聊同刻重叠并发抗串扰 (过滤 PLAN-X/6666 -> 执行 PLAN-R/630)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["flowapprove", "calc"]
+description = "在右侧填完 540 与 PLAN-Q 后移向左侧 APR-1013 提交按钮；触发时刻同时并发播放茶水间闲聊 (PLAN-X / 6666) 与真实前景转向 (PLAN-R / 630 + 存草稿 + Commit Plan)。"
+tags = ["full_duplex_steering", "overlapping_speech", "cocktail_party", "calc", "flowapprove"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

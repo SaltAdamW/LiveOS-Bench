@@ -1,0 +1,90 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_auto_refresh_dashboard_mid_int_10",
+  "initial_window": "pulseboard",
+  "docked_windows": [
+    "pulseboard",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "pulse_records": [
+    {
+      "record_id": "MON-910",
+      "region": "华东",
+      "margin_pct": 18.2,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "loss": 150
+    },
+    {
+      "record_id": "MON-912",
+      "region": "西南",
+      "margin_pct": 6.5,
+      "merchant_type": "秒送",
+      "is_test_merchant": false,
+      "loss": 450
+    },
+    {
+      "record_id": "MON-915",
+      "region": "华中",
+      "margin_pct": 13.9,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "loss": 210
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-5009",
+      "sku": "SKU-IOT-SENS",
+      "qty": 6,
+      "supplier": "SenseGrid IoT",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-5012",
+      "sku": "SKU-EDGE-GW",
+      "qty": 13,
+      "supplier": "Advantech CN",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-5016",
+      "sku": "SKU-5G-CPE",
+      "qty": 39,
+      "supplier": "Quectel Link",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-5019",
+      "sku": "SKU-LORA-HUB",
+      "qty": 27,
+      "supplier": "Semtech Asia",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-5012",
+  "target_qty": 45,
+  "verify_code": "7046",
+  "toast_duration_ms": 780,
+  "submit_render_lag_ms": 1100,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-5012",
+    "qty_input": "input:ORD-5012.qty",
+    "qty_field": "ORD-5012.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-5012",
+    "qty": 45,
+    "verify_code": "7046",
+    "status": "submitted"
+  }
+}

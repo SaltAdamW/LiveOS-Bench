@@ -1,0 +1,51 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_multi_turn_steering_change_a_t_07",
+  "initial_window": "calc",
+  "docked_windows": [
+    "flowapprove",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "calc_cells": {
+    "A1": "PLAN-A",
+    "B1": "420",
+    "C1": "上调档480",
+    "A2": "PLAN-B",
+    "B2": "520",
+    "C2": "终版定稿"
+  },
+  "calc_summary": {
+    "summary_total": "",
+    "filtered_ids": ""
+  },
+  "approvals": [
+    {
+      "record_id": "APR-701",
+      "title": "季度带宽采购方案A",
+      "qty": 1,
+      "amount": 400,
+      "status": "editing",
+      "note": ""
+    },
+    {
+      "record_id": "APR-702",
+      "title": "季度带宽采购方案B",
+      "qty": 1,
+      "amount": 400,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "expected_final": {
+    "summary_total": "520",
+    "filtered_ids": "PLAN-B",
+    "calc_committed": true,
+    "APR-701_status": "editing",
+    "APR-702_amount": 520,
+    "APR-702_status": "draft"
+  }
+}

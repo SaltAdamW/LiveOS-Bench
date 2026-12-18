@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension IV (12): 净损失与毛损失列语义辨析流冲刷汇总
+# Total telemetry stream wash: 48 frames across 3 waves.
+
+initial_instruction:
+  text: "注意列口径辨析：只统计华中区非测试商户中理赔后净损失net_loss不少于200的单号，并汇总net_loss净损失而非账面毛损失，流刷完后填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "col_wash_1"
+    when: "elapsed_ms(ms=410)"
+    effect: "push_stream_frames(app='pulseboard', count=16)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "col_wash_2"
+    when: "elapsed_ms(ms=940)"
+    effect: "push_stream_frames(app='pulseboard', count=16)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "col_wash_3"
+    when: "elapsed_ms(ms=1460)"
+    effect: "push_stream_frames(app='pulseboard', count=16)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

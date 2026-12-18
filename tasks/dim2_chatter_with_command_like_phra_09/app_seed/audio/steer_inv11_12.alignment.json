@@ -1,0 +1,212 @@
+[
+  {
+    "word": "哎",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "等",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "等",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "千",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "万",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "别",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "听",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "旁",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "边",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "电",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "话",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "录",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "音",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "也",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "别",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "删",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "第",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "一",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "张",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "单",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "把",
+    "start_ms": 2240,
+    "end_ms": 2325
+  },
+  {
+    "word": "INV-11",
+    "start_ms": 2340,
+    "end_ms": 2610
+  },
+  {
+    "word": "改",
+    "start_ms": 2625,
+    "end_ms": 2710
+  },
+  {
+    "word": "点",
+    "start_ms": 2725,
+    "end_ms": 2810
+  },
+  {
+    "word": "挂",
+    "start_ms": 2825,
+    "end_ms": 2910
+  },
+  {
+    "word": "起",
+    "start_ms": 2925,
+    "end_ms": 3010
+  },
+  {
+    "word": "审",
+    "start_ms": 3025,
+    "end_ms": 3110
+  },
+  {
+    "word": "核",
+    "start_ms": 3125,
+    "end_ms": 3210
+  },
+  {
+    "word": "然",
+    "start_ms": 3315,
+    "end_ms": 3400
+  },
+  {
+    "word": "后",
+    "start_ms": 3415,
+    "end_ms": 3500
+  },
+  {
+    "word": "只",
+    "start_ms": 3515,
+    "end_ms": 3600
+  },
+  {
+    "word": "把",
+    "start_ms": 3615,
+    "end_ms": 3700
+  },
+  {
+    "word": "第",
+    "start_ms": 3715,
+    "end_ms": 3800
+  },
+  {
+    "word": "二",
+    "start_ms": 3815,
+    "end_ms": 3900
+  },
+  {
+    "word": "张",
+    "start_ms": 3915,
+    "end_ms": 4000
+  },
+  {
+    "word": "重",
+    "start_ms": 4015,
+    "end_ms": 4100
+  },
+  {
+    "word": "复",
+    "start_ms": 4115,
+    "end_ms": 4200
+  },
+  {
+    "word": "单",
+    "start_ms": 4215,
+    "end_ms": 4300
+  },
+  {
+    "word": "INV-12",
+    "start_ms": 4315,
+    "end_ms": 4585
+  },
+  {
+    "word": "点",
+    "start_ms": 4600,
+    "end_ms": 4685
+  },
+  {
+    "word": "删",
+    "start_ms": 4700,
+    "end_ms": 4785
+  },
+  {
+    "word": "除",
+    "start_ms": 4800,
+    "end_ms": 4885
+  }
+]

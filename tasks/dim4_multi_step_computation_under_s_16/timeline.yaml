@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension IV (16): 双倍罚金扣减跨窗返利流冲刷汇总
+# Total telemetry stream wash: 55 frames across 3 waves.
+
+initial_instruction:
+  text: "记住多步罚金公式：取华东区毛利低于12%、非测试商户且未免罚penalty_exempt为假的损失总和，先乘以2再减去右侧表格B1的返利额，流刷完后填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "rebate_wash_1"
+    when: "elapsed_ms(ms=390)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "rebate_wash_2"
+    when: "elapsed_ms(ms=930)"
+    effect: "push_stream_frames(app='pulseboard', count=19)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "rebate_wash_3"
+    when: "elapsed_ms(ms=1470)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

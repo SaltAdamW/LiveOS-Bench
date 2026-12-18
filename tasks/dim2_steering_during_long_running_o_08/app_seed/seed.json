@@ -1,0 +1,36 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_steering_during_long_running_o_08",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "orders": [
+    {
+      "order_id": "ORD-7801",
+      "title": "闪存盘阵列采购",
+      "sku": "STORAGE-NVME-30T",
+      "qty": 30,
+      "supplier": "苏州闪存制造",
+      "status": "pending"
+    },
+    {
+      "order_id": "ORD-7802",
+      "title": "服务器内存条补货",
+      "sku": "MEM-DDR5-128G",
+      "qty": 20,
+      "supplier": "合肥内存渠道",
+      "status": "pending"
+    }
+  ],
+  "expected_final": {
+    "verify_code": "V-808",
+    "ORD-7801_status": "pending",
+    "ORD-7802_qty": 35,
+    "ORD-7802_status": "submitted"
+  }
+}

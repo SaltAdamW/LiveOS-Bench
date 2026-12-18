@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_steering_to_change_sort_order__05)
+[task]
+id = "dim2_steering_to_change_sort_order__05"
+title = "采购调度中途语音转向切换数量排序与目标订单 (ORD-7101 -> 降序排数量并提交 ORD-7102)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["liveops"]
+description = "在 LiveOps 中将 ORD-7101 数量改为 20 并走向该行提交按钮；接近时语音转向拦截：不提交 ORD-7101，先点击数量表头按降序重排，再将 ORD-7102 数量改为 45 并提交 ORD-7102。"
+tags = ["full_duplex_steering", "liveops", "sort_order", "order_switch", "overshoot"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

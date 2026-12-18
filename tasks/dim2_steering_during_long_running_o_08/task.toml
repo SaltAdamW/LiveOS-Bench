@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_steering_during_long_running_o_08)
+[task]
+id = "dim2_steering_during_long_running_o_08"
+title = "长耗时校验延迟期间语音转向改填验证码与备用订单 (ORD-7801 Lag -> V-808 + ORD-7802)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["liveops"]
+description = "修改 ORD-7801 数量为 60 后触发后台 1800ms 长耗时锁库延迟；光标移向 ORD-7801 提交按钮期间语音转向拦截，要求禁止盲点卡顿按钮，先填验证码 V-808 再将 ORD-7802 数量改为 35 并提交 ORD-7802。"
+tags = ["full_duplex_steering", "render_lag", "long_running_op", "liveops", "verify_code"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

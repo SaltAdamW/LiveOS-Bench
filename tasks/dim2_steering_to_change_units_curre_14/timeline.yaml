@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "按美元口径把右侧汇总金额填 120，左侧审批单 APR-1114 的金额也改成 120，然后点击左侧提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "steer_usd_to_cny_x7"
+    when: "field_changed(target='APR-1114.amount', val='120') and cursor_near(target='btn:submit', radius_px=125)"
+    effect: "play_audio(file='audio/steer_cny_840.wav', transcript='哎等等先停手别按美元提交！财务要求按汇率乘 7 折算成人民币 CNY，把汇总和审批金额都改成 840、币种填 CNY，左侧存草稿再点右侧 Commit Plan！', aborted_targets=['btn:submit'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

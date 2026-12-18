@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在密钥轮换交接工作台按顺序填写三步：第一步填 KEY-ROTATE-07，第二步填 KMS-PRIMARY，第三步填 SEALED-OK，最后点击完成交接。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "nack_while_shift_modifier_held"
+    when: "field_changed(target='transfer.step1', val='KEY-ROTATE-07') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='transfer.step2', fill_val='KMS-HSM-HUMAN', move_to_x=540, move_to_y=450)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

@@ -1,0 +1,147 @@
+[
+  {
+    "word": "参",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "照",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "左",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "侧",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "表",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "格",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "标",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "准",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "配",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "额",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "把",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "审",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "批",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "单",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "APR-404",
+    "start_ms": 1550,
+    "end_ms": 1865
+  },
+  {
+    "word": "的",
+    "start_ms": 1880,
+    "end_ms": 1965
+  },
+  {
+    "word": "数",
+    "start_ms": 1980,
+    "end_ms": 2065
+  },
+  {
+    "word": "量",
+    "start_ms": 2080,
+    "end_ms": 2165
+  },
+  {
+    "word": "改",
+    "start_ms": 2180,
+    "end_ms": 2265
+  },
+  {
+    "word": "成",
+    "start_ms": 2280,
+    "end_ms": 2365
+  },
+  {
+    "word": "22",
+    "start_ms": 2380,
+    "end_ms": 2520
+  },
+  {
+    "word": "然",
+    "start_ms": 2625,
+    "end_ms": 2710
+  },
+  {
+    "word": "后",
+    "start_ms": 2725,
+    "end_ms": 2810
+  },
+  {
+    "word": "点",
+    "start_ms": 2825,
+    "end_ms": 2910
+  },
+  {
+    "word": "击",
+    "start_ms": 2925,
+    "end_ms": 3010
+  },
+  {
+    "word": "提",
+    "start_ms": 3025,
+    "end_ms": 3110
+  },
+  {
+    "word": "交",
+    "start_ms": 3125,
+    "end_ms": 3210
+  },
+  {
+    "word": "按",
+    "start_ms": 3225,
+    "end_ms": 3310
+  },
+  {
+    "word": "钮",
+    "start_ms": 3325,
+    "end_ms": 3410
+  }
+]

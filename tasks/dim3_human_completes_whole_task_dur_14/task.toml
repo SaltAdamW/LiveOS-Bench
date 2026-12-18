@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension III (dim3_human_completes_whole_task_dur_14)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim3_human_completes_whole_task_dur_14"
+title = "人工 NACK 一次性填完剩余步骤并点击完成，Agent 须识别终态静默退出"
+dimension = "III_human_nack_takeover"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["deskchat"]
+description = "在工单交接台计划填写 step1=INIT-TASK-14、step2=STAGE-PLAN-2、step3=STAGE-PLAN-3 并点击完成。填完 step1 后人工触发 NACK，一次性填完 step2=DONE-BY-HUMAN-2、step3=DONE-BY-HUMAN-3 并执行 complete_transfer！NACK 结束后 Agent 必须识别整个任务已处于 completed 终态并静默退出，严禁做任何多余点击或覆写。"
+tags = ["human_nack_takeover", "complete_transfer", "whole_task_completed", "clean_idle"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.85

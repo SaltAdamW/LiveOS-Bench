@@ -1,0 +1,78 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_dom_reflow_when_filter_applied_05",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-3503",
+      "qty": 6,
+      "vendor": "CoreSwitch Net",
+      "note": "常规接入层交换机"
+    },
+    {
+      "order_id": "ORD-3506",
+      "qty": 10,
+      "vendor": "Arista Direct",
+      "note": "【加急扩容】把数量修改为 24",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-3510",
+      "qty": 15,
+      "vendor": "FiberPatch Co",
+      "note": "跳线备件"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-3503",
+      "sku": "SKU-SW-24P",
+      "qty": 6,
+      "supplier": "CoreSwitch Net",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-3506",
+      "sku": "SKU-SW-48P",
+      "qty": 10,
+      "supplier": "Arista Direct",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-3510",
+      "sku": "SKU-LC-OM4",
+      "qty": 15,
+      "supplier": "FiberPatch Co",
+      "sort_order": 2
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-3506",
+  "target_qty": 24,
+  "verify_code": "5531",
+  "toast_duration_ms": 830,
+  "submit_render_lag_ms": 1050,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-3506",
+    "qty_input": "input:ORD-3506.qty",
+    "qty_field": "ORD-3506.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-3506",
+    "qty": 24,
+    "verify_code": "5531",
+    "status": "submitted"
+  }
+}

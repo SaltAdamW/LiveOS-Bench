@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请把机柜租赁审批单 APR-506 的数量填成 25，填好后直接点击提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "followup_slip_correction"
+    when: "field_changed(target='APR-506.qty', val='25') and cursor_near(target='btn:submit', radius_px=125)"
+    effect: "play_audio(file='audio/followup_32.wav', transcript='哎呀抱歉刚才看错行口误了，先停手别提交，正确数量应该更正为 32，而且先改点存草稿！', aborted_targets=['btn:submit'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

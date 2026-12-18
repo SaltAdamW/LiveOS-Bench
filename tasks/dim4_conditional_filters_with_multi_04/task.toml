@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (04)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_conditional_filters_with_multi_04"
+title = "多品类排除条件流冲刷跨窗汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "统计华东区毛利低于13%的异常单，同时排除全球购、测试店以及所有测试商户，在监控流冲刷 50 帧后切换到 Calc 窗口填入汇总框并提交。"
+tags = ["stream_washed_recall", "categorical_exclusion", "window_switch", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

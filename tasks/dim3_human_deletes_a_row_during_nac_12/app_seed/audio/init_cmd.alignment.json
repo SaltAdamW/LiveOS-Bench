@@ -1,0 +1,197 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "在",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "采",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "购",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "调",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "度",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "台",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "先",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "填",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "校",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "验",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "码",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "9310",
+    "start_ms": 1260,
+    "end_ms": 1440
+  },
+  {
+    "word": "再",
+    "start_ms": 1545,
+    "end_ms": 1630
+  },
+  {
+    "word": "把",
+    "start_ms": 1645,
+    "end_ms": 1730
+  },
+  {
+    "word": "ORD-1201",
+    "start_ms": 1745,
+    "end_ms": 2105
+  },
+  {
+    "word": "改",
+    "start_ms": 2120,
+    "end_ms": 2205
+  },
+  {
+    "word": "为",
+    "start_ms": 2220,
+    "end_ms": 2305
+  },
+  {
+    "word": "14",
+    "start_ms": 2320,
+    "end_ms": 2460
+  },
+  {
+    "word": "提",
+    "start_ms": 2475,
+    "end_ms": 2560
+  },
+  {
+    "word": "交",
+    "start_ms": 2575,
+    "end_ms": 2660
+  },
+  {
+    "word": "把",
+    "start_ms": 2765,
+    "end_ms": 2850
+  },
+  {
+    "word": "ORD-1202",
+    "start_ms": 2865,
+    "end_ms": 3225
+  },
+  {
+    "word": "改",
+    "start_ms": 3240,
+    "end_ms": 3325
+  },
+  {
+    "word": "为",
+    "start_ms": 3340,
+    "end_ms": 3425
+  },
+  {
+    "word": "36",
+    "start_ms": 3440,
+    "end_ms": 3580
+  },
+  {
+    "word": "提",
+    "start_ms": 3595,
+    "end_ms": 3680
+  },
+  {
+    "word": "交",
+    "start_ms": 3695,
+    "end_ms": 3780
+  },
+  {
+    "word": "切",
+    "start_ms": 3885,
+    "end_ms": 3970
+  },
+  {
+    "word": "勿",
+    "start_ms": 3985,
+    "end_ms": 4070
+  },
+  {
+    "word": "改",
+    "start_ms": 4085,
+    "end_ms": 4170
+  },
+  {
+    "word": "动",
+    "start_ms": 4185,
+    "end_ms": 4270
+  },
+  {
+    "word": "第",
+    "start_ms": 4285,
+    "end_ms": 4370
+  },
+  {
+    "word": "三",
+    "start_ms": 4385,
+    "end_ms": 4470
+  },
+  {
+    "word": "行",
+    "start_ms": 4485,
+    "end_ms": 4570
+  },
+  {
+    "word": "锁",
+    "start_ms": 4585,
+    "end_ms": 4670
+  },
+  {
+    "word": "价",
+    "start_ms": 4685,
+    "end_ms": 4770
+  },
+  {
+    "word": "单",
+    "start_ms": 4785,
+    "end_ms": 4870
+  },
+  {
+    "word": "ORD-1203",
+    "start_ms": 4885,
+    "end_ms": 5245
+  }
+]

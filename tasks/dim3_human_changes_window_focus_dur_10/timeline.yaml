@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在交接工作台依次完成外汇额度交接：第一步填 FX-ORDER-10，第二步填 QUOTA-5000，第三步填 LOCK-USD，最后点击完成交接按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_switch_window_to_calc_nack"
+    when: "field_changed(target='transfer.step1', val='FX-ORDER-10') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='transfer.step2', fill_val='QUOTA-5400-HUMAN', switch_window='calc', move_to_x=390, move_to_y=28)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

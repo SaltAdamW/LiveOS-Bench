@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension I (12): dim1_async_validation_error_appeari_12
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "按左侧晶圆厂终端指令，把右侧订单 ORD-5207 的数量改成 35，填入右上角闪现校验码，遇到异步库存校验弹窗请先关闭再提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-5207.qty', val='35')"
+    effect: "show_transient_toast(title='洁净室核验码', message='光刻批次授权码: 4728', code='4728', duration_ms=790)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "async_validation_modal"
+    when: "elapsed_ms(ms=900) and field_changed(target='ORD-5207.qty', val='35') and cursor_near(target='btn:submit_order', radius_px=120)"
+    effect: "open_modal(title='异步库存校验告警', message='改量超过单批阈值 30，后台锁库复核已自动备案，请关闭此弹窗后继续提交。')"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1100, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

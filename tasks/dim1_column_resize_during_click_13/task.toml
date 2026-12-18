@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (13)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_column_resize_during_click_13"
+title = "点击途中列宽与优先级自适应重排 + 瞬态校验码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "电源模块单 ORD-6305 需将数量改为 34。接近输入框时表格触发自适应优先级重排（reorder_orders by priority），使目标单元格下移 +44px，需二次校准坐标并捕获 810ms 校验码提交。"
+tags = ["in_flight_dynamics", "column_layout_shift", "priority_resort", "transient_toast", "stale_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

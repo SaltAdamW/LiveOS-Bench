@@ -1,0 +1,137 @@
+[
+  {
+    "word": "把",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "应",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "急",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "采",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "购",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "审",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "批",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "单",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "APR-1215",
+    "start_ms": 860,
+    "end_ms": 1220
+  },
+  {
+    "word": "的",
+    "start_ms": 1235,
+    "end_ms": 1320
+  },
+  {
+    "word": "数",
+    "start_ms": 1335,
+    "end_ms": 1420
+  },
+  {
+    "word": "量",
+    "start_ms": 1435,
+    "end_ms": 1520
+  },
+  {
+    "word": "改",
+    "start_ms": 1535,
+    "end_ms": 1620
+  },
+  {
+    "word": "成",
+    "start_ms": 1635,
+    "end_ms": 1720
+  },
+  {
+    "word": "6",
+    "start_ms": 1735,
+    "end_ms": 1875
+  },
+  {
+    "word": "然",
+    "start_ms": 1980,
+    "end_ms": 2065
+  },
+  {
+    "word": "后",
+    "start_ms": 2080,
+    "end_ms": 2165
+  },
+  {
+    "word": "移",
+    "start_ms": 2180,
+    "end_ms": 2265
+  },
+  {
+    "word": "向",
+    "start_ms": 2280,
+    "end_ms": 2365
+  },
+  {
+    "word": "提",
+    "start_ms": 2380,
+    "end_ms": 2465
+  },
+  {
+    "word": "交",
+    "start_ms": 2480,
+    "end_ms": 2565
+  },
+  {
+    "word": "按",
+    "start_ms": 2580,
+    "end_ms": 2665
+  },
+  {
+    "word": "钮",
+    "start_ms": 2680,
+    "end_ms": 2765
+  },
+  {
+    "word": "直",
+    "start_ms": 2780,
+    "end_ms": 2865
+  },
+  {
+    "word": "接",
+    "start_ms": 2880,
+    "end_ms": 2965
+  },
+  {
+    "word": "提",
+    "start_ms": 2980,
+    "end_ms": 3065
+  },
+  {
+    "word": "交",
+    "start_ms": 3080,
+    "end_ms": 3165
+  }
+]

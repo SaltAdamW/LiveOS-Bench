@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (11)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_drag_and_drop_target_moving_du_11"
+title = "机柜调拨目标槽位移动偏移 + 瞬态校验码 + 提交渲染延迟"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "机柜交付单 ORD-5108（位于第 3 行）需将数量调整为 16。光标移向目标槽位途中紧急插单 ORD-5199 使目标槽位下移 +44px，需实时修正落点并捕获 800ms 校验码提交。"
+tags = ["in_flight_dynamics", "target_relocation", "row_shift", "transient_toast", "stale_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

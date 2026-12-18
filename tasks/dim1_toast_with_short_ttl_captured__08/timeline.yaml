@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension I (08): dim1_toast_with_short_ttl_captured__08
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "看左侧安全终端指令，把右侧调度台订单 ORD-4803 数量改成 29，立即抓取右上角极短时间闪现的动态令牌填入并单次提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "ultra_short_ttl_toast"
+    when: "field_changed(target='ORD-4803.qty', val='29')"
+    effect: "show_transient_toast(title='极短效动态令牌', message='一次性硬件令牌: 8514', code='8514', duration_ms=700)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1150, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

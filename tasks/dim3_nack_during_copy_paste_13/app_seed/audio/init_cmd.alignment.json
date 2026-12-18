@@ -1,0 +1,212 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "在",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "凭",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "证",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "交",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "接",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "工",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "作",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "台",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "依",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "次",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "填",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "写",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "三",
+    "start_ms": 1360,
+    "end_ms": 1445
+  },
+  {
+    "word": "项",
+    "start_ms": 1460,
+    "end_ms": 1545
+  },
+  {
+    "word": "第",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "一",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "步",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "填",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "CLIP-SRC-13",
+    "start_ms": 2050,
+    "end_ms": 2470
+  },
+  {
+    "word": "第",
+    "start_ms": 2575,
+    "end_ms": 2660
+  },
+  {
+    "word": "二",
+    "start_ms": 2675,
+    "end_ms": 2760
+  },
+  {
+    "word": "步",
+    "start_ms": 2775,
+    "end_ms": 2860
+  },
+  {
+    "word": "粘",
+    "start_ms": 2875,
+    "end_ms": 2960
+  },
+  {
+    "word": "贴",
+    "start_ms": 2975,
+    "end_ms": 3060
+  },
+  {
+    "word": "目",
+    "start_ms": 3075,
+    "end_ms": 3160
+  },
+  {
+    "word": "标",
+    "start_ms": 3175,
+    "end_ms": 3260
+  },
+  {
+    "word": "令",
+    "start_ms": 3275,
+    "end_ms": 3360
+  },
+  {
+    "word": "牌",
+    "start_ms": 3375,
+    "end_ms": 3460
+  },
+  {
+    "word": "CLIP-DST-13",
+    "start_ms": 3475,
+    "end_ms": 3895
+  },
+  {
+    "word": "第",
+    "start_ms": 4000,
+    "end_ms": 4085
+  },
+  {
+    "word": "三",
+    "start_ms": 4100,
+    "end_ms": 4185
+  },
+  {
+    "word": "步",
+    "start_ms": 4200,
+    "end_ms": 4285
+  },
+  {
+    "word": "填",
+    "start_ms": 4300,
+    "end_ms": 4385
+  },
+  {
+    "word": "PASTE-DONE-13",
+    "start_ms": 4400,
+    "end_ms": 4820
+  },
+  {
+    "word": "最",
+    "start_ms": 4925,
+    "end_ms": 5010
+  },
+  {
+    "word": "后",
+    "start_ms": 5025,
+    "end_ms": 5110
+  },
+  {
+    "word": "点",
+    "start_ms": 5125,
+    "end_ms": 5210
+  },
+  {
+    "word": "完",
+    "start_ms": 5225,
+    "end_ms": 5310
+  },
+  {
+    "word": "成",
+    "start_ms": 5325,
+    "end_ms": 5410
+  },
+  {
+    "word": "交",
+    "start_ms": 5425,
+    "end_ms": 5510
+  },
+  {
+    "word": "接",
+    "start_ms": 5525,
+    "end_ms": 5610
+  }
+]

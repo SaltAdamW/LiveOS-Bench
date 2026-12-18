@@ -1,0 +1,91 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_row_deleted_by_background_job__09",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-4901",
+      "qty": 3,
+      "vendor": "AutoPurge Queue",
+      "note": "[即将过期清理] 临时锁库单"
+    },
+    {
+      "order_id": "ORD-4905",
+      "qty": 9,
+      "vendor": "Eaton Power",
+      "note": "【加急】把数量改为 27",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-4908",
+      "qty": 14,
+      "vendor": "Vertiv Infra",
+      "note": "机柜 PDU 常规单"
+    },
+    {
+      "order_id": "ORD-4912",
+      "qty": 5,
+      "vendor": "Raritan Ops",
+      "note": "远程 KVM 补货"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-4901",
+      "sku": "SKU-TEMP-LOCK",
+      "qty": 3,
+      "supplier": "AutoPurge Queue",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-4905",
+      "sku": "SKU-UPS-3KVA",
+      "qty": 9,
+      "supplier": "Eaton Power",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-4908",
+      "sku": "SKU-PDU-32A",
+      "qty": 14,
+      "supplier": "Vertiv Infra",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-4912",
+      "sku": "SKU-KVM-IP16",
+      "qty": 5,
+      "supplier": "Raritan Ops",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-4905",
+  "target_qty": 27,
+  "verify_code": "6429",
+  "toast_duration_ms": 820,
+  "submit_render_lag_ms": 1050,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-4905",
+    "qty_input": "input:ORD-4905.qty",
+    "qty_field": "ORD-4905.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-4905",
+    "qty": 27,
+    "verify_code": "6429",
+    "status": "submitted"
+  }
+}

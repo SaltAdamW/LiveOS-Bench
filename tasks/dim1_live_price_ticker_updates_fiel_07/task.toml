@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (07)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_live_price_ticker_updates_fiel_07"
+title = "大宗行情流中途覆写编辑字段 + 二次核验重填 + 瞬态校验码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "铜材订单 ORD-4702 需改量为 23 并捕获 800ms 锁价校验码。接近提交按钮时后台实时行情流将 ORD-4702 数量覆写为 99，智能体必须在提交前检测覆写并重申目标值 23。"
+tags = ["in_flight_dynamics", "field_overwrite", "live_ticker", "transient_toast", "render_lag"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

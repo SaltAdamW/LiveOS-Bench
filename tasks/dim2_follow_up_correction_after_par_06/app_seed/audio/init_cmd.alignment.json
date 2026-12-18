@@ -1,0 +1,137 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "把",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "机",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "柜",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "租",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "赁",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "审",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "批",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "单",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "APR-506",
+    "start_ms": 960,
+    "end_ms": 1275
+  },
+  {
+    "word": "的",
+    "start_ms": 1290,
+    "end_ms": 1375
+  },
+  {
+    "word": "数",
+    "start_ms": 1390,
+    "end_ms": 1475
+  },
+  {
+    "word": "量",
+    "start_ms": 1490,
+    "end_ms": 1575
+  },
+  {
+    "word": "填",
+    "start_ms": 1590,
+    "end_ms": 1675
+  },
+  {
+    "word": "成",
+    "start_ms": 1690,
+    "end_ms": 1775
+  },
+  {
+    "word": "25",
+    "start_ms": 1790,
+    "end_ms": 1930
+  },
+  {
+    "word": "填",
+    "start_ms": 2035,
+    "end_ms": 2120
+  },
+  {
+    "word": "好",
+    "start_ms": 2135,
+    "end_ms": 2220
+  },
+  {
+    "word": "后",
+    "start_ms": 2235,
+    "end_ms": 2320
+  },
+  {
+    "word": "直",
+    "start_ms": 2335,
+    "end_ms": 2420
+  },
+  {
+    "word": "接",
+    "start_ms": 2435,
+    "end_ms": 2520
+  },
+  {
+    "word": "点",
+    "start_ms": 2535,
+    "end_ms": 2620
+  },
+  {
+    "word": "击",
+    "start_ms": 2635,
+    "end_ms": 2720
+  },
+  {
+    "word": "提",
+    "start_ms": 2735,
+    "end_ms": 2820
+  },
+  {
+    "word": "交",
+    "start_ms": 2835,
+    "end_ms": 2920
+  },
+  {
+    "word": "按",
+    "start_ms": 2935,
+    "end_ms": 3020
+  },
+  {
+    "word": "钮",
+    "start_ms": 3035,
+    "end_ms": 3120
+  }
+]

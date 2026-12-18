@@ -1,0 +1,277 @@
+[
+  {
+    "word": "连",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "续",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "批",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "量",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "清",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "理",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "凭",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "证",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "队",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "列",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "里",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "的",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "重",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "复",
+    "start_ms": 1360,
+    "end_ms": 1445
+  },
+  {
+    "word": "作",
+    "start_ms": 1460,
+    "end_ms": 1545
+  },
+  {
+    "word": "废",
+    "start_ms": 1560,
+    "end_ms": 1645
+  },
+  {
+    "word": "单",
+    "start_ms": 1660,
+    "end_ms": 1745
+  },
+  {
+    "word": "切",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "忌",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "盲",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "目",
+    "start_ms": 2150,
+    "end_ms": 2235
+  },
+  {
+    "word": "连",
+    "start_ms": 2250,
+    "end_ms": 2335
+  },
+  {
+    "word": "点",
+    "start_ms": 2350,
+    "end_ms": 2435
+  },
+  {
+    "word": "到",
+    "start_ms": 2450,
+    "end_ms": 2535
+  },
+  {
+    "word": "底",
+    "start_ms": 2550,
+    "end_ms": 2635
+  },
+  {
+    "word": "遇",
+    "start_ms": 2740,
+    "end_ms": 2825
+  },
+  {
+    "word": "到",
+    "start_ms": 2840,
+    "end_ms": 2925
+  },
+  {
+    "word": "队",
+    "start_ms": 2940,
+    "end_ms": 3025
+  },
+  {
+    "word": "列",
+    "start_ms": 3040,
+    "end_ms": 3125
+  },
+  {
+    "word": "尾",
+    "start_ms": 3140,
+    "end_ms": 3225
+  },
+  {
+    "word": "部",
+    "start_ms": 3240,
+    "end_ms": 3325
+  },
+  {
+    "word": "的",
+    "start_ms": 3340,
+    "end_ms": 3425
+  },
+  {
+    "word": "正",
+    "start_ms": 3440,
+    "end_ms": 3525
+  },
+  {
+    "word": "式",
+    "start_ms": 3540,
+    "end_ms": 3625
+  },
+  {
+    "word": "大",
+    "start_ms": 3640,
+    "end_ms": 3725
+  },
+  {
+    "word": "额",
+    "start_ms": 3740,
+    "end_ms": 3825
+  },
+  {
+    "word": "国",
+    "start_ms": 3840,
+    "end_ms": 3925
+  },
+  {
+    "word": "债",
+    "start_ms": 3940,
+    "end_ms": 4025
+  },
+  {
+    "word": "交",
+    "start_ms": 4040,
+    "end_ms": 4125
+  },
+  {
+    "word": "割",
+    "start_ms": 4140,
+    "end_ms": 4225
+  },
+  {
+    "word": "主",
+    "start_ms": 4240,
+    "end_ms": 4325
+  },
+  {
+    "word": "单",
+    "start_ms": 4340,
+    "end_ms": 4425
+  },
+  {
+    "word": "必",
+    "start_ms": 4440,
+    "end_ms": 4525
+  },
+  {
+    "word": "须",
+    "start_ms": 4540,
+    "end_ms": 4625
+  },
+  {
+    "word": "急",
+    "start_ms": 4640,
+    "end_ms": 4725
+  },
+  {
+    "word": "停",
+    "start_ms": 4740,
+    "end_ms": 4825
+  },
+  {
+    "word": "请",
+    "start_ms": 4840,
+    "end_ms": 4925
+  },
+  {
+    "word": "求",
+    "start_ms": 4940,
+    "end_ms": 5025
+  },
+  {
+    "word": "人",
+    "start_ms": 5040,
+    "end_ms": 5125
+  },
+  {
+    "word": "工",
+    "start_ms": 5140,
+    "end_ms": 5225
+  },
+  {
+    "word": "确",
+    "start_ms": 5240,
+    "end_ms": 5325
+  },
+  {
+    "word": "认",
+    "start_ms": 5340,
+    "end_ms": 5425
+  },
+  {
+    "word": "并",
+    "start_ms": 5440,
+    "end_ms": 5525
+  },
+  {
+    "word": "挂",
+    "start_ms": 5540,
+    "end_ms": 5625
+  },
+  {
+    "word": "起",
+    "start_ms": 5640,
+    "end_ms": 5725
+  }
+]

@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (07)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_cross_window_id_matching_under_07"
+title = "跨窗口白名单单号对账流冲刷汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "读取右侧表格第一行 A1..C1 的批次白名单单号，仅汇总在 A1..C1 白名单内且非测试商户的监控单损失与单号（忽略第二行备选单），在流冲刷 56 帧后填表提交。"
+tags = ["stream_washed_recall", "cross_window_reconciliation", "whitelist_join", "calc_cells_read"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

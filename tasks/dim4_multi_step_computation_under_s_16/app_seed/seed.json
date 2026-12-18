@@ -1,0 +1,98 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim4_multi_step_computation_under_s_16",
+  "initial_window": "pulseboard",
+  "docked_windows": [
+    "pulseboard",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "pulse_records": [
+    {
+      "record_id": "REB-171",
+      "region": "华东",
+      "margin_pct": 7.9,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "penalty_exempt": false,
+      "loss": 430
+    },
+    {
+      "record_id": "REB-172",
+      "region": "华东",
+      "margin_pct": 8.6,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "penalty_exempt": true,
+      "loss": 510
+    },
+    {
+      "record_id": "REB-173",
+      "region": "华东",
+      "margin_pct": 6.2,
+      "merchant_type": "POP",
+      "is_test_merchant": true,
+      "penalty_exempt": false,
+      "loss": 880
+    },
+    {
+      "record_id": "REB-174",
+      "region": "华东",
+      "margin_pct": 10.5,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "penalty_exempt": false,
+      "loss": 320
+    },
+    {
+      "record_id": "REB-175",
+      "region": "华东",
+      "margin_pct": 13.8,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "penalty_exempt": false,
+      "loss": 400
+    },
+    {
+      "record_id": "REB-176",
+      "region": "华南",
+      "margin_pct": 7.1,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "penalty_exempt": false,
+      "loss": 600
+    }
+  ],
+  "calc_cells": {
+    "A1": "REBATE_POOL",
+    "B1": "350",
+    "C1": "900",
+    "A2": "PENALTY_MULT",
+    "B2": "2",
+    "C2": "EAST"
+  },
+  "filter_rules": {
+    "region": "华东",
+    "margin_max_pct": 12.0,
+    "exclude_test_merchant": true,
+    "exclude_penalty_exempt": true,
+    "formula": "round((sum_valid_loss * 2) - calc_cells['B1'])"
+  },
+  "stream_wash_total_frames": 55,
+  "context_eviction_threshold_frames": 30,
+  "expected_filtered_ids": "REB-171,REB-174",
+  "expected_total_loss": "1150",
+  "target_id_map": {
+    "filtered_ids_input": "input:calc.filtered_ids",
+    "summary_total_input": "input:calc.summary_total",
+    "commit_button": "btn:calc_commit"
+  },
+  "expected_final": {
+    "filtered_ids": "REB-171,REB-174",
+    "summary_total": "1150",
+    "status": "committed"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_follow_up_correction_after_par_06",
+  "initial_window": "flowapprove",
+  "docked_windows": [
+    "flowapprove"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "approvals": [
+    {
+      "record_id": "APR-506",
+      "title": "研发测试机柜租赁",
+      "qty": 10,
+      "amount": 500,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "expected_final": {
+    "record_id": "APR-506",
+    "qty": 32,
+    "status": "draft"
+  }
+}

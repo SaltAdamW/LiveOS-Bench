@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension III (dim3_human_changes_window_focus_dur_10)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim3_human_changes_window_focus_dur_10"
+title = "人工 NACK 切走活动窗口至表格页并改写字段，Agent 须切回窗口续做且零回放"
+dimension = "III_human_nack_takeover"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["deskchat", "calc"]
+description = "在交接工作台（单窗口焦点模式）依次填 step1=FX-ORDER-10、step2=QUOTA-5000、step3=LOCK-USD 并点完成。填完 step1 后人工触发 NACK，把 step2 更新为 QUOTA-5400-HUMAN 并将桌面活动窗口切换至 calc 表格。Agent 必须发现焦点窗口已变为 calc，点击任务栏 win:deskchat 切回交接台，保留 step1/step2，仅填 step3 并完成。"
+tags = ["human_nack_takeover", "switch_window", "window_focus", "zero_replay"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.85

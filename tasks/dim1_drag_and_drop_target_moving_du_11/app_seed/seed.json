@@ -1,0 +1,91 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_drag_and_drop_target_moving_du_11",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-5102",
+      "qty": 8,
+      "vendor": "Rittal Systems",
+      "note": "冷通道盲板"
+    },
+    {
+      "order_id": "ORD-5105",
+      "qty": 12,
+      "vendor": "Panduit Cable",
+      "note": "理线架常规单"
+    },
+    {
+      "order_id": "ORD-5108",
+      "qty": 4,
+      "vendor": "Schneider Rack",
+      "note": "【加急交付】把数量调整为 16",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-5111",
+      "qty": 10,
+      "vendor": "Chatsworth Co",
+      "note": "底座加固包"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-5102",
+      "sku": "SKU-BLANK-1U",
+      "qty": 8,
+      "supplier": "Rittal Systems",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-5105",
+      "sku": "SKU-CABLE-MGR",
+      "qty": 12,
+      "supplier": "Panduit Cable",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-5108",
+      "sku": "SKU-RACK-42U",
+      "qty": 4,
+      "supplier": "Schneider Rack",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-5111",
+      "sku": "SKU-BOLT-KIT",
+      "qty": 10,
+      "supplier": "Chatsworth Co",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-5108",
+  "target_qty": 16,
+  "verify_code": "3847",
+  "toast_duration_ms": 800,
+  "submit_render_lag_ms": 1050,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-5108",
+    "qty_input": "input:ORD-5108.qty",
+    "qty_field": "ORD-5108.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-5108",
+    "qty": 16,
+    "verify_code": "3847",
+    "status": "submitted"
+  }
+}

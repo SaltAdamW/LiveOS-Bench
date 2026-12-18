@@ -1,0 +1,202 @@
+[
+  {
+    "word": "哎",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "慢",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "着",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "先",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "停",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "手",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "别",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "直",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "接",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "提",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "交",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "合",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "规",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "审",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "计",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "要",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "求",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "必",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "须",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "在",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "Note",
+    "start_ms": 2150,
+    "end_ms": 2330
+  },
+  {
+    "word": "备",
+    "start_ms": 2345,
+    "end_ms": 2430
+  },
+  {
+    "word": "注",
+    "start_ms": 2445,
+    "end_ms": 2530
+  },
+  {
+    "word": "栏",
+    "start_ms": 2545,
+    "end_ms": 2630
+  },
+  {
+    "word": "补",
+    "start_ms": 2645,
+    "end_ms": 2730
+  },
+  {
+    "word": "填",
+    "start_ms": 2745,
+    "end_ms": 2830
+  },
+  {
+    "word": "编",
+    "start_ms": 2845,
+    "end_ms": 2930
+  },
+  {
+    "word": "号",
+    "start_ms": 2945,
+    "end_ms": 3030
+  },
+  {
+    "word": "URGENT-Q2",
+    "start_ms": 3045,
+    "end_ms": 3450
+  },
+  {
+    "word": "填",
+    "start_ms": 3555,
+    "end_ms": 3640
+  },
+  {
+    "word": "好",
+    "start_ms": 3655,
+    "end_ms": 3740
+  },
+  {
+    "word": "备",
+    "start_ms": 3755,
+    "end_ms": 3840
+  },
+  {
+    "word": "注",
+    "start_ms": 3855,
+    "end_ms": 3940
+  },
+  {
+    "word": "后",
+    "start_ms": 3955,
+    "end_ms": 4040
+  },
+  {
+    "word": "先",
+    "start_ms": 4055,
+    "end_ms": 4140
+  },
+  {
+    "word": "改",
+    "start_ms": 4155,
+    "end_ms": 4240
+  },
+  {
+    "word": "点",
+    "start_ms": 4255,
+    "end_ms": 4340
+  },
+  {
+    "word": "存",
+    "start_ms": 4355,
+    "end_ms": 4440
+  },
+  {
+    "word": "草",
+    "start_ms": 4455,
+    "end_ms": 4540
+  },
+  {
+    "word": "稿",
+    "start_ms": 4555,
+    "end_ms": 4640
+  }
+]

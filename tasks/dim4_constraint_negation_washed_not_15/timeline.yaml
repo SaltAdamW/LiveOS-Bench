@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension IV (15): 多重否定豁免排除流冲刷召回汇总
+# Total telemetry stream wash: 40 frames across 2 waves.
+
+initial_instruction:
+  text: "注意三重否定排除规则：统计除东北区以外、非测试商户、且处置状态不是waived已豁免、毛利低于12%的所有记录损失与单号，流刷完后填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "negation_wash_1"
+    when: "elapsed_ms(ms=420)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "negation_wash_2"
+    when: "elapsed_ms(ms=1000)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

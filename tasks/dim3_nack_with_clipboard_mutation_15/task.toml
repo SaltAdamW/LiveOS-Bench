@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension III (dim3_nack_with_clipboard_mutation_15)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim3_nack_with_clipboard_mutation_15"
+title = "跨表核算中途人工 NACK 修订单元格与审批数量，禁止粘贴陈旧数值"
+dimension = "III_human_nack_takeover"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["calc", "flowapprove"]
+description = "双窗并排（calc + flowapprove）：在左侧核算表填筛选单号 APR-515，读取单元格 B2 数量（初始 35，单价 C2=200）填入右侧审批单 APR-515.qty，并在左侧填写汇总总额后分别点击 Commit Plan 与 Submit。填完筛选单号后人工触发 NACK，将 cell:B2 与 APR-515.qty 同步修订为 42。Agent 必须重读最新值（42 * 200 = 8400），不得把陈旧数值 35/7000 粘贴回 APR-515.qty 与汇总栏。"
+tags = ["human_nack_takeover", "calc_flowapprove", "clipboard_mutation", "zero_replay"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.85

@@ -1,0 +1,78 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_toast_with_short_ttl_captured__08",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-4801",
+      "qty": 4,
+      "vendor": "Thales Sec",
+      "note": "常规密钥卡"
+    },
+    {
+      "order_id": "ORD-4803",
+      "qty": 7,
+      "vendor": "Utimaco HSM",
+      "note": "【高密加急】把数量改成 29，极短效令牌必抓",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-4806",
+      "qty": 12,
+      "vendor": "YubiEnterprise",
+      "note": "硬件令牌补货"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-4801",
+      "sku": "SKU-SMART-CARD",
+      "qty": 4,
+      "supplier": "Thales Sec",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-4803",
+      "sku": "SKU-HSM-KEY",
+      "qty": 7,
+      "supplier": "Utimaco HSM",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-4806",
+      "sku": "SKU-FIDO-USB",
+      "qty": 12,
+      "supplier": "YubiEnterprise",
+      "sort_order": 2
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-4803",
+  "target_qty": 29,
+  "verify_code": "8514",
+  "toast_duration_ms": 700,
+  "submit_render_lag_ms": 1150,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-4803",
+    "qty_input": "input:ORD-4803.qty",
+    "qty_field": "ORD-4803.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-4803",
+    "qty": 29,
+    "verify_code": "8514",
+    "status": "submitted"
+  }
+}

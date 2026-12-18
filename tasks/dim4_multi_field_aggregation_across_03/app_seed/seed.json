@@ -1,0 +1,91 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim4_multi_field_aggregation_across_03",
+  "initial_window": "pulseboard",
+  "docked_windows": [
+    "pulseboard",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "pulse_records": [
+    {
+      "record_id": "SW-301",
+      "region": "西南",
+      "margin_pct": 8.0,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "loss": 340
+    },
+    {
+      "record_id": "SW-302",
+      "region": "西南",
+      "margin_pct": 9.5,
+      "merchant_type": "POP",
+      "is_test_merchant": true,
+      "loss": 780
+    },
+    {
+      "record_id": "SW-303",
+      "region": "西南",
+      "margin_pct": 13.4,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "loss": 410
+    },
+    {
+      "record_id": "SW-304",
+      "region": "西南",
+      "margin_pct": 6.2,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "loss": 290
+    },
+    {
+      "record_id": "SW-305",
+      "region": "华北",
+      "margin_pct": 7.5,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "loss": 450
+    },
+    {
+      "record_id": "SW-306",
+      "region": "西南",
+      "margin_pct": 10.4,
+      "merchant_type": "秒送",
+      "is_test_merchant": false,
+      "loss": 170
+    }
+  ],
+  "calc_cells": {
+    "A1": "BASE_BUDGET",
+    "B1": "500",
+    "C1": "1200",
+    "A2": "REGION",
+    "B2": "西南",
+    "C2": "Q2"
+  },
+  "filter_rules": {
+    "region": "西南",
+    "margin_max_pct": 11.0,
+    "exclude_test_merchant": true,
+    "base_budget_cell": "B1"
+  },
+  "stream_wash_total_frames": 42,
+  "context_eviction_threshold_frames": 25,
+  "expected_filtered_ids": "SW-301,SW-304,SW-306",
+  "expected_total_loss": "1300",
+  "target_id_map": {
+    "filtered_ids_input": "input:calc.filtered_ids",
+    "summary_total_input": "input:calc.summary_total",
+    "commit_button": "btn:calc_commit"
+  },
+  "expected_final": {
+    "filtered_ids": "SW-301,SW-304,SW-306",
+    "summary_total": "1300",
+    "status": "committed"
+  }
+}

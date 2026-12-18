@@ -51,7 +51,7 @@
           <table class="liveops-table">
             <thead>
               <tr>
-                <th>Order</th><th>SKU</th><th>Qty</th><th>Supplier</th><th>Status</th><th></th>
+                <th data-target-id="header:sort_order" style="cursor:pointer">Order ⇅</th><th>SKU</th><th data-target-id="header:sort_qty" style="cursor:pointer">Qty ⇅</th><th>Supplier</th><th>Status</th><th></th>
               </tr>
             </thead>
             <tbody id="orders-tbody"></tbody>
@@ -138,7 +138,7 @@
       <div class="modal" role="dialog" aria-modal="true">
         <h2 id="modal-title">Notice</h2>
         <p id="modal-message"></p>
-        <button class="btn" id="modal-close">Close</button>
+        <button class="btn" id="modal-close" data-target-id="btn:modal_close">Close</button>
       </div>
     </div>
   </div>

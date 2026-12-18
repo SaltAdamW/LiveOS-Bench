@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (16)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_nested_hover_menu_with_expandi_16"
+title = "悬停联动升序展开重排 + 瞬态校验码 + 提交渲染延迟"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "存储阵列单 ORD-7604 需将数量由 38 下调为 22。光标掠过表头/目标区时触发按数量升序重排（descending=False），目标行由第 2 行下移至第 3 行，需二次校准坐标并抓取 800ms 校验码提交。"
+tags = ["in_flight_dynamics", "hover_resort_asc", "row_shift", "transient_toast", "stale_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

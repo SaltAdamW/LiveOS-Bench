@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_steering_to_change_units_curre_14)
+[task]
+id = "dim2_steering_to_change_units_curre_14"
+title = "语音转向要求币种汇率折算 (USD -> CNY ×7: 120 折算为 840 存草稿+提交表格)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["flowapprove", "calc"]
+description = "初始按美元口径将汇总与 APR-1114 金额填为 120 并走向提交；接近提交时语音转向要求按表格汇率 ×7 统一折算为人民币 CNY (840)，更新币种标识为 CNY，存草稿并点击 Commit Plan。"
+tags = ["full_duplex_steering", "currency_conversion", "unit_change", "calc", "flowapprove"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

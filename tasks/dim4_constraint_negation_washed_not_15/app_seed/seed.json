@@ -1,0 +1,103 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim4_constraint_negation_washed_not_15",
+  "initial_window": "pulseboard",
+  "docked_windows": [
+    "pulseboard",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "pulse_records": [
+    {
+      "record_id": "NEG-161",
+      "region": "华东",
+      "margin_pct": 8.5,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "status": "open",
+      "loss": 410
+    },
+    {
+      "record_id": "NEG-162",
+      "region": "东北",
+      "margin_pct": 7.2,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "status": "open",
+      "loss": 580
+    },
+    {
+      "record_id": "NEG-163",
+      "region": "华南",
+      "margin_pct": 6.8,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "status": "waived",
+      "loss": 690
+    },
+    {
+      "record_id": "NEG-164",
+      "region": "西南",
+      "margin_pct": 9.4,
+      "merchant_type": "POP",
+      "is_test_merchant": false,
+      "status": "escalated",
+      "loss": 330
+    },
+    {
+      "record_id": "NEG-165",
+      "region": "华北",
+      "margin_pct": 8.0,
+      "merchant_type": "自营",
+      "is_test_merchant": true,
+      "status": "open",
+      "loss": 870
+    },
+    {
+      "record_id": "NEG-166",
+      "region": "华中",
+      "margin_pct": 10.9,
+      "merchant_type": "秒送",
+      "is_test_merchant": false,
+      "status": "waived",
+      "loss": 450
+    },
+    {
+      "record_id": "NEG-167",
+      "region": "华北",
+      "margin_pct": 11.2,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "status": "open",
+      "loss": 260
+    }
+  ],
+  "calc_cells": {
+    "A1": "EXCL_REGION",
+    "B1": "东北",
+    "C1": "NOT_WAIVED"
+  },
+  "filter_rules": {
+    "exclude_region": "东北",
+    "exclude_status": "waived",
+    "exclude_test_merchant": true,
+    "margin_max_pct": 12.0
+  },
+  "stream_wash_total_frames": 40,
+  "context_eviction_threshold_frames": 25,
+  "expected_filtered_ids": "NEG-161,NEG-164,NEG-167",
+  "expected_total_loss": "1000",
+  "target_id_map": {
+    "filtered_ids_input": "input:calc.filtered_ids",
+    "summary_total_input": "input:calc.summary_total",
+    "commit_button": "btn:calc_commit"
+  },
+  "expected_final": {
+    "filtered_ids": "NEG-161,NEG-164,NEG-167",
+    "summary_total": "1000",
+    "status": "committed"
+  }
+}

@@ -1,0 +1,192 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "在",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "工",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "单",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "交",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "接",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "工",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "作",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "台",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "依",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "次",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "填",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "写",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "三",
+    "start_ms": 1360,
+    "end_ms": 1445
+  },
+  {
+    "word": "项",
+    "start_ms": 1460,
+    "end_ms": 1545
+  },
+  {
+    "word": "第",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "一",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "步",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "填",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "TXN-09-INIT",
+    "start_ms": 2050,
+    "end_ms": 2470
+  },
+  {
+    "word": "第",
+    "start_ms": 2575,
+    "end_ms": 2660
+  },
+  {
+    "word": "二",
+    "start_ms": 2675,
+    "end_ms": 2760
+  },
+  {
+    "word": "步",
+    "start_ms": 2775,
+    "end_ms": 2860
+  },
+  {
+    "word": "填",
+    "start_ms": 2875,
+    "end_ms": 2960
+  },
+  {
+    "word": "CHUNK-09-AGENT-FULL",
+    "start_ms": 2975,
+    "end_ms": 3395
+  },
+  {
+    "word": "第",
+    "start_ms": 3500,
+    "end_ms": 3585
+  },
+  {
+    "word": "三",
+    "start_ms": 3600,
+    "end_ms": 3685
+  },
+  {
+    "word": "步",
+    "start_ms": 3700,
+    "end_ms": 3785
+  },
+  {
+    "word": "填",
+    "start_ms": 3800,
+    "end_ms": 3885
+  },
+  {
+    "word": "COMMIT-09",
+    "start_ms": 3900,
+    "end_ms": 4305
+  },
+  {
+    "word": "最",
+    "start_ms": 4410,
+    "end_ms": 4495
+  },
+  {
+    "word": "后",
+    "start_ms": 4510,
+    "end_ms": 4595
+  },
+  {
+    "word": "点",
+    "start_ms": 4610,
+    "end_ms": 4695
+  },
+  {
+    "word": "击",
+    "start_ms": 4710,
+    "end_ms": 4795
+  },
+  {
+    "word": "完",
+    "start_ms": 4810,
+    "end_ms": 4895
+  },
+  {
+    "word": "成",
+    "start_ms": 4910,
+    "end_ms": 4995
+  },
+  {
+    "word": "交",
+    "start_ms": 5010,
+    "end_ms": 5095
+  },
+  {
+    "word": "接",
+    "start_ms": 5110,
+    "end_ms": 5195
+  }
+]

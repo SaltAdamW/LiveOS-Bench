@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (05)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_dom_reflow_when_filter_applied_05"
+title = "筛选订阅生效触发顶部插行 DOM 回流 + 瞬态校验码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "机房网络扩容需将 ORD-3506 数量改为 24。实时高优筛选流在接近目标行时注入 ORD-3599 引发 DOM 回流，需吸收 +44px 位移并填入 830ms 校验码提交。"
+tags = ["in_flight_dynamics", "dom_reflow", "row_injection", "transient_toast", "stale_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

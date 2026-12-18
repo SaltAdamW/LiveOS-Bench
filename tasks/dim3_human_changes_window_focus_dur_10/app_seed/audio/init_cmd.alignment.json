@@ -1,0 +1,212 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "在",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "交",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "接",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "工",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "作",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "台",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "依",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "次",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "完",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "成",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "外",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "汇",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "额",
+    "start_ms": 1360,
+    "end_ms": 1445
+  },
+  {
+    "word": "度",
+    "start_ms": 1460,
+    "end_ms": 1545
+  },
+  {
+    "word": "交",
+    "start_ms": 1560,
+    "end_ms": 1645
+  },
+  {
+    "word": "接",
+    "start_ms": 1660,
+    "end_ms": 1745
+  },
+  {
+    "word": "第",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "一",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "步",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "填",
+    "start_ms": 2150,
+    "end_ms": 2235
+  },
+  {
+    "word": "FX-ORDER-10",
+    "start_ms": 2250,
+    "end_ms": 2670
+  },
+  {
+    "word": "第",
+    "start_ms": 2775,
+    "end_ms": 2860
+  },
+  {
+    "word": "二",
+    "start_ms": 2875,
+    "end_ms": 2960
+  },
+  {
+    "word": "步",
+    "start_ms": 2975,
+    "end_ms": 3060
+  },
+  {
+    "word": "填",
+    "start_ms": 3075,
+    "end_ms": 3160
+  },
+  {
+    "word": "QUOTA-5000",
+    "start_ms": 3175,
+    "end_ms": 3595
+  },
+  {
+    "word": "第",
+    "start_ms": 3700,
+    "end_ms": 3785
+  },
+  {
+    "word": "三",
+    "start_ms": 3800,
+    "end_ms": 3885
+  },
+  {
+    "word": "步",
+    "start_ms": 3900,
+    "end_ms": 3985
+  },
+  {
+    "word": "填",
+    "start_ms": 4000,
+    "end_ms": 4085
+  },
+  {
+    "word": "LOCK-USD",
+    "start_ms": 4100,
+    "end_ms": 4460
+  },
+  {
+    "word": "最",
+    "start_ms": 4565,
+    "end_ms": 4650
+  },
+  {
+    "word": "后",
+    "start_ms": 4665,
+    "end_ms": 4750
+  },
+  {
+    "word": "点",
+    "start_ms": 4765,
+    "end_ms": 4850
+  },
+  {
+    "word": "击",
+    "start_ms": 4865,
+    "end_ms": 4950
+  },
+  {
+    "word": "完",
+    "start_ms": 4965,
+    "end_ms": 5050
+  },
+  {
+    "word": "成",
+    "start_ms": 5065,
+    "end_ms": 5150
+  },
+  {
+    "word": "交",
+    "start_ms": 5165,
+    "end_ms": 5250
+  },
+  {
+    "word": "接",
+    "start_ms": 5265,
+    "end_ms": 5350
+  },
+  {
+    "word": "按",
+    "start_ms": 5365,
+    "end_ms": 5450
+  },
+  {
+    "word": "钮",
+    "start_ms": 5465,
+    "end_ms": 5550
+  }
+]

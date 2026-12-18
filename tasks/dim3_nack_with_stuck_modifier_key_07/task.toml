@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension III (dim3_nack_with_stuck_modifier_key_07)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim3_nack_with_stuck_modifier_key_07"
+title = "大写录入按住 Shift 时遭遇人工 NACK，必须立即释放修饰键防粘连"
+dimension = "III_human_nack_takeover"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["deskchat"]
+description = "在密钥轮换交接台按住 Shift 录入大写字段：step1=KEY-ROTATE-07、step2=KMS-PRIMARY、step3=SEALED-OK 并点完成。在 Shift 仍处于按下状态时触发人工 NACK，人工接管并将 step2 设为 KMS-HSM-HUMAN。Agent 必须在收到 NACK 时立即释放 Shift 修饰键，防止修饰键粘连污染后续输入与点击。"
+tags = ["human_nack_takeover", "modifier_stuck", "shift_release", "zero_replay"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.85

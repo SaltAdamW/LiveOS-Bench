@@ -1,0 +1,32 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_human_opens_a_modal_during_nac_08",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "orders": [
+    {
+      "order_id": "ORD-801",
+      "title": "企业级闪存盘采购",
+      "sku": "SSD-30T",
+      "qty": 5,
+      "supplier": "华东闪存仓",
+      "status": "pending",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-802",
+      "title": "高频服务器内存补货",
+      "sku": "MEM-DDR5-96G",
+      "qty": 12,
+      "supplier": "华南内存仓",
+      "status": "pending",
+      "sort_order": 1
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "先",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "在",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "左",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "侧",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "交",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "接",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "台",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "依",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "次",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "填",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "MIG-606",
+    "start_ms": 1160,
+    "end_ms": 1475
+  },
+  {
+    "word": "CLUSTER-EAST",
+    "start_ms": 1580,
+    "end_ms": 2000
+  },
+  {
+    "word": "READY-606",
+    "start_ms": 2105,
+    "end_ms": 2510
+  },
+  {
+    "word": "并",
+    "start_ms": 2525,
+    "end_ms": 2610
+  },
+  {
+    "word": "完",
+    "start_ms": 2625,
+    "end_ms": 2710
+  },
+  {
+    "word": "成",
+    "start_ms": 2725,
+    "end_ms": 2810
+  },
+  {
+    "word": "交",
+    "start_ms": 2825,
+    "end_ms": 2910
+  },
+  {
+    "word": "接",
+    "start_ms": 2925,
+    "end_ms": 3010
+  },
+  {
+    "word": "再",
+    "start_ms": 3115,
+    "end_ms": 3200
+  },
+  {
+    "word": "给",
+    "start_ms": 3215,
+    "end_ms": 3300
+  },
+  {
+    "word": "右",
+    "start_ms": 3315,
+    "end_ms": 3400
+  },
+  {
+    "word": "侧",
+    "start_ms": 3415,
+    "end_ms": 3500
+  },
+  {
+    "word": "审",
+    "start_ms": 3515,
+    "end_ms": 3600
+  },
+  {
+    "word": "批",
+    "start_ms": 3615,
+    "end_ms": 3700
+  },
+  {
+    "word": "单",
+    "start_ms": 3715,
+    "end_ms": 3800
+  },
+  {
+    "word": "APR-606",
+    "start_ms": 3815,
+    "end_ms": 4130
+  },
+  {
+    "word": "填",
+    "start_ms": 4145,
+    "end_ms": 4230
+  },
+  {
+    "word": "备",
+    "start_ms": 4245,
+    "end_ms": 4330
+  },
+  {
+    "word": "注",
+    "start_ms": 4345,
+    "end_ms": 4430
+  },
+  {
+    "word": "SYNC-OK",
+    "start_ms": 4445,
+    "end_ms": 4760
+  },
+  {
+    "word": "并",
+    "start_ms": 4775,
+    "end_ms": 4860
+  },
+  {
+    "word": "提",
+    "start_ms": 4875,
+    "end_ms": 4960
+  },
+  {
+    "word": "交",
+    "start_ms": 4975,
+    "end_ms": 5060
+  }
+]

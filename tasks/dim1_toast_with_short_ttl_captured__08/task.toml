@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (08)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_toast_with_short_ttl_captured__08"
+title = "700ms 极短效动态令牌瞬时捕获 + 1150ms 提交渲染延迟"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "硬件加密机订单 ORD-4803 改量为 29 后仅闪现 700ms 极短效安全令牌（8514），随后提交按钮有 1150ms 渲染延迟，要求毫秒级流式捕获令牌并耐心单次提交。"
+tags = ["in_flight_dynamics", "short_ttl_toast", "render_lag", "ghost_click", "streaming_reaction"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

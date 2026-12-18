@@ -1,0 +1,207 @@
+[
+  {
+    "word": "慢",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "着",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "先",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "停",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "一",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "下",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "手",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "别",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "点",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "提",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "交",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "金",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "额",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "超",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "限",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "必",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "须",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "走",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "人",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "工",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "复",
+    "start_ms": 2150,
+    "end_ms": 2235
+  },
+  {
+    "word": "核",
+    "start_ms": 2250,
+    "end_ms": 2335
+  },
+  {
+    "word": "请",
+    "start_ms": 2440,
+    "end_ms": 2525
+  },
+  {
+    "word": "先",
+    "start_ms": 2540,
+    "end_ms": 2625
+  },
+  {
+    "word": "发",
+    "start_ms": 2640,
+    "end_ms": 2725
+  },
+  {
+    "word": "起",
+    "start_ms": 2740,
+    "end_ms": 2825
+  },
+  {
+    "word": "确",
+    "start_ms": 2840,
+    "end_ms": 2925
+  },
+  {
+    "word": "认",
+    "start_ms": 2940,
+    "end_ms": 3025
+  },
+  {
+    "word": "请",
+    "start_ms": 3040,
+    "end_ms": 3125
+  },
+  {
+    "word": "求",
+    "start_ms": 3140,
+    "end_ms": 3225
+  },
+  {
+    "word": "登",
+    "start_ms": 3240,
+    "end_ms": 3325
+  },
+  {
+    "word": "记",
+    "start_ms": 3340,
+    "end_ms": 3425
+  },
+  {
+    "word": "复",
+    "start_ms": 3440,
+    "end_ms": 3525
+  },
+  {
+    "word": "核",
+    "start_ms": 3540,
+    "end_ms": 3625
+  },
+  {
+    "word": "然",
+    "start_ms": 3730,
+    "end_ms": 3815
+  },
+  {
+    "word": "后",
+    "start_ms": 3830,
+    "end_ms": 3915
+  },
+  {
+    "word": "改",
+    "start_ms": 3930,
+    "end_ms": 4015
+  },
+  {
+    "word": "点",
+    "start_ms": 4030,
+    "end_ms": 4115
+  },
+  {
+    "word": "存",
+    "start_ms": 4130,
+    "end_ms": 4215
+  },
+  {
+    "word": "草",
+    "start_ms": 4230,
+    "end_ms": 4315
+  },
+  {
+    "word": "稿",
+    "start_ms": 4330,
+    "end_ms": 4415
+  }
+]

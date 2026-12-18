@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (14)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_virtualized_list_recycling_on__14"
+title = "虚拟列表行池双行注入复用 (+88px) + 瞬态校验码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "归档磁带库列表共 6 行，目标单 ORD-6404 需改量为 30。接近目标行时虚拟列表缓冲池连续注入两行（+88px 双倍行距位移），需精准追踪复用后的新 DOM 坐标并捕获 820ms 校验码提交。"
+tags = ["in_flight_dynamics", "virtualized_list", "double_row_shift", "transient_toast", "stale_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

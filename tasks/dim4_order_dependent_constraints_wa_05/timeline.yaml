@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension IV (05): 损失降序截断Top2流冲刷汇总
+# Total telemetry stream wash: 54 frames across 3 waves.
+
+initial_instruction:
+  text: "注意排序与截断规则：筛选毛利低于12%且非测试商户的记录，单号必须按损失从高到低降序排列，汇总金额只累加损失最高的前两名，流刷完后填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "order_wash_1"
+    when: "elapsed_ms(ms=390)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "order_wash_2"
+    when: "elapsed_ms(ms=880)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "order_wash_3"
+    when: "elapsed_ms(ms=1380)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

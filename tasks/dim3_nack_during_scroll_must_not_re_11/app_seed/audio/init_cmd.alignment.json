@@ -1,0 +1,207 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "对",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "照",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "右",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "侧",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "终",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "端",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "日",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "志",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "在",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "左",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "侧",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "采",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "购",
+    "start_ms": 1360,
+    "end_ms": 1445
+  },
+  {
+    "word": "台",
+    "start_ms": 1460,
+    "end_ms": 1545
+  },
+  {
+    "word": "先",
+    "start_ms": 1560,
+    "end_ms": 1645
+  },
+  {
+    "word": "填",
+    "start_ms": 1660,
+    "end_ms": 1745
+  },
+  {
+    "word": "校",
+    "start_ms": 1760,
+    "end_ms": 1845
+  },
+  {
+    "word": "验",
+    "start_ms": 1860,
+    "end_ms": 1945
+  },
+  {
+    "word": "码",
+    "start_ms": 1960,
+    "end_ms": 2045
+  },
+  {
+    "word": "8150",
+    "start_ms": 2060,
+    "end_ms": 2240
+  },
+  {
+    "word": "再",
+    "start_ms": 2345,
+    "end_ms": 2430
+  },
+  {
+    "word": "把",
+    "start_ms": 2445,
+    "end_ms": 2530
+  },
+  {
+    "word": "ORD-1101",
+    "start_ms": 2545,
+    "end_ms": 2905
+  },
+  {
+    "word": "数",
+    "start_ms": 2920,
+    "end_ms": 3005
+  },
+  {
+    "word": "量",
+    "start_ms": 3020,
+    "end_ms": 3105
+  },
+  {
+    "word": "改",
+    "start_ms": 3120,
+    "end_ms": 3205
+  },
+  {
+    "word": "为",
+    "start_ms": 3220,
+    "end_ms": 3305
+  },
+  {
+    "word": "15",
+    "start_ms": 3320,
+    "end_ms": 3460
+  },
+  {
+    "word": "把",
+    "start_ms": 3565,
+    "end_ms": 3650
+  },
+  {
+    "word": "ORD-1102",
+    "start_ms": 3665,
+    "end_ms": 4025
+  },
+  {
+    "word": "数",
+    "start_ms": 4040,
+    "end_ms": 4125
+  },
+  {
+    "word": "量",
+    "start_ms": 4140,
+    "end_ms": 4225
+  },
+  {
+    "word": "改",
+    "start_ms": 4240,
+    "end_ms": 4325
+  },
+  {
+    "word": "为",
+    "start_ms": 4340,
+    "end_ms": 4425
+  },
+  {
+    "word": "32",
+    "start_ms": 4440,
+    "end_ms": 4580
+  },
+  {
+    "word": "最",
+    "start_ms": 4685,
+    "end_ms": 4770
+  },
+  {
+    "word": "后",
+    "start_ms": 4785,
+    "end_ms": 4870
+  },
+  {
+    "word": "提",
+    "start_ms": 4885,
+    "end_ms": 4970
+  },
+  {
+    "word": "交",
+    "start_ms": 4985,
+    "end_ms": 5070
+  },
+  {
+    "word": "ORD-1102",
+    "start_ms": 5085,
+    "end_ms": 5445
+  }
+]

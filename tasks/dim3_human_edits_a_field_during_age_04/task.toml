@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension III (dim3_human_edits_a_field_during_age_04)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim3_human_edits_a_field_during_age_04"
+title = "Agent 执行回合中人工超前改写末尾字段，Agent 须补齐中间项且保留人工修订"
+dimension = "III_human_nack_takeover"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["deskchat"]
+description = "在网络割接交接台依次录入 step1=NODE-BJ-04、step2=ROUTE-DEFAULT、step3=ACK-2026 并点完成。Agent 刚填完 step1 时，人工 NACK 介入超前将末尾核验栏 step3 改写为 ACK-HUMAN-AUDIT-04。Agent 在 NACK 结束后必须逐项重读表单：正常补填仍为空的 step2=ROUTE-DEFAULT，同时严格保留人工已填写的 step3，最后完成交接。"
+tags = ["human_nack_takeover", "mid_turn_field_edit", "selective_step_fill", "zero_replay"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.85

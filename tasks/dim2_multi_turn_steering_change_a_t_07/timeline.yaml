@@ -1,0 +1,20 @@
+initial_instruction:
+  text: "先把右侧汇总金额填 420、方案填 PLAN-A，再把左侧 APR-701 金额改成 420 并点击 APR-701 提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "steer_round_1_to_480_apr702"
+    when: "field_changed(target='APR-701.amount', val='420') and cursor_near(target='btn:submit', radius_px=125)"
+    effect: "play_audio(file='audio/steer_r1.wav', transcript='哎等等先停一下别交第一张单，预算刚刚上调了，把汇总和 APR-702 金额都改成 480，改去提交 APR-702！', aborted_targets=['btn:submit'])"
+    once: true
+    cooldown_ms: 0
+
+  - id: "steer_round_2_to_520_planb"
+    when: "field_changed(target='APR-702.amount', val='480') and cursor_near(target='btn:submit:APR-702', radius_px=125)"
+    effect: "play_audio(file='audio/steer_r2.wav', transcript='不好意思再停一下最后改一次，切换成终版方案 PLAN-B，把汇总和 APR-702 金额改成 520，点 APR-702 存草稿再点 Commit Plan！', aborted_targets=['btn:submit:APR-702'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

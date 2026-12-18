@@ -1,0 +1,95 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_column_resize_during_click_13",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-6302",
+      "qty": 9,
+      "vendor": "Photonix Gear",
+      "note": "光收发器常规单"
+    },
+    {
+      "order_id": "ORD-6305",
+      "qty": 11,
+      "vendor": "VoltGrid Co",
+      "note": "【加急配电】把数量改为 34",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-6308",
+      "qty": 19,
+      "vendor": "LinkWeave Ltd",
+      "note": "高速线缆 P95"
+    },
+    {
+      "order_id": "ORD-6311",
+      "qty": 16,
+      "vendor": "AeroCool Sys",
+      "note": "散热风扇模组 P80"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-6302",
+      "sku": "SKU-OPT-SFP28",
+      "qty": 9,
+      "priority": 10,
+      "supplier": "Photonix Gear",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-6305",
+      "sku": "SKU-PSU-2000W",
+      "qty": 11,
+      "priority": 20,
+      "supplier": "VoltGrid Co",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-6308",
+      "sku": "SKU-CAB-DAC5M",
+      "qty": 19,
+      "priority": 95,
+      "supplier": "LinkWeave Ltd",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-6311",
+      "sku": "SKU-FAN-12K",
+      "qty": 16,
+      "priority": 80,
+      "supplier": "AeroCool Sys",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-6305",
+  "target_qty": 34,
+  "verify_code": "6158",
+  "toast_duration_ms": 810,
+  "submit_render_lag_ms": 1050,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-6305",
+    "qty_input": "input:ORD-6305.qty",
+    "qty_field": "ORD-6305.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-6305",
+    "qty": 34,
+    "verify_code": "6158",
+    "status": "submitted"
+  }
+}

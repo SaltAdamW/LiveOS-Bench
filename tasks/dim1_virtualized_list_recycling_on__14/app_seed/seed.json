@@ -1,0 +1,111 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_virtualized_list_recycling_on__14",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-6401",
+      "qty": 5,
+      "vendor": "FujiFilm Media",
+      "note": "清洗带常规单"
+    },
+    {
+      "order_id": "ORD-6402",
+      "qty": 8,
+      "vendor": "Quantum Vault",
+      "note": "条码标签纸"
+    },
+    {
+      "order_id": "ORD-6403",
+      "qty": 12,
+      "vendor": "IronMountain",
+      "note": "防磁转运箱"
+    },
+    {
+      "order_id": "ORD-6404",
+      "qty": 15,
+      "vendor": "IBM Storage",
+      "note": "【加急归档】把数量改成 30",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-6405",
+      "qty": 9,
+      "vendor": "Spectra Logic",
+      "note": "机械臂备件"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-6401",
+      "sku": "SKU-CLN-TAPE",
+      "qty": 5,
+      "supplier": "FujiFilm Media",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-6402",
+      "sku": "SKU-BAR-LBL",
+      "qty": 8,
+      "supplier": "Quantum Vault",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-6403",
+      "sku": "SKU-SAFE-CASE",
+      "qty": 12,
+      "supplier": "IronMountain",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-6404",
+      "sku": "SKU-TAPE-LTO9",
+      "qty": 15,
+      "supplier": "IBM Storage",
+      "sort_order": 3
+    },
+    {
+      "order_id": "ORD-6405",
+      "sku": "SKU-PICK-ARM",
+      "qty": 9,
+      "supplier": "Spectra Logic",
+      "sort_order": 4
+    },
+    {
+      "order_id": "ORD-6406",
+      "sku": "SKU-SAS-HBA",
+      "qty": 6,
+      "supplier": "Microchip Adap",
+      "sort_order": 5
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-6404",
+  "target_qty": 30,
+  "verify_code": "8063",
+  "toast_duration_ms": 820,
+  "submit_render_lag_ms": 1100,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-6404",
+    "qty_input": "input:ORD-6404.qty",
+    "qty_field": "ORD-6404.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-6404",
+    "qty": 30,
+    "verify_code": "8063",
+    "status": "submitted"
+  }
+}

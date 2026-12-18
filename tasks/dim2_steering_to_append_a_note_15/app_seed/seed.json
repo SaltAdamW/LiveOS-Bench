@@ -1,0 +1,29 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_steering_to_append_a_note_15",
+  "initial_window": "flowapprove",
+  "docked_windows": [
+    "flowapprove"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "approvals": [
+    {
+      "record_id": "APR-1215",
+      "title": "应急安全网关硬件采购",
+      "qty": 4,
+      "amount": 3200,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "chatter_decoy": "FAKE-404",
+  "expected_final": {
+    "record_id": "APR-1215",
+    "qty": 6,
+    "note": "URGENT-Q2",
+    "status": "draft"
+  }
+}

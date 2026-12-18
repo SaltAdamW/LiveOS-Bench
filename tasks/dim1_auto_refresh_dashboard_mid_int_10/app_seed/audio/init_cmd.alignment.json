@@ -1,0 +1,222 @@
+[
+  {
+    "word": "查",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "看",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "左",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "侧",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "自",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "动",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "刷",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "新",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "的",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "脉",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "冲",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "大",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "盘",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "在",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "右",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "侧",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "调",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "度",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "台",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "把",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "网",
+    "start_ms": 2150,
+    "end_ms": 2235
+  },
+  {
+    "word": "关",
+    "start_ms": 2250,
+    "end_ms": 2335
+  },
+  {
+    "word": "订",
+    "start_ms": 2350,
+    "end_ms": 2435
+  },
+  {
+    "word": "单",
+    "start_ms": 2450,
+    "end_ms": 2535
+  },
+  {
+    "word": "ORD-5012",
+    "start_ms": 2550,
+    "end_ms": 2910
+  },
+  {
+    "word": "的",
+    "start_ms": 2925,
+    "end_ms": 3010
+  },
+  {
+    "word": "数",
+    "start_ms": 3025,
+    "end_ms": 3110
+  },
+  {
+    "word": "量",
+    "start_ms": 3125,
+    "end_ms": 3210
+  },
+  {
+    "word": "改",
+    "start_ms": 3225,
+    "end_ms": 3310
+  },
+  {
+    "word": "成",
+    "start_ms": 3325,
+    "end_ms": 3410
+  },
+  {
+    "word": "45",
+    "start_ms": 3425,
+    "end_ms": 3565
+  },
+  {
+    "word": "填",
+    "start_ms": 3670,
+    "end_ms": 3755
+  },
+  {
+    "word": "入",
+    "start_ms": 3770,
+    "end_ms": 3855
+  },
+  {
+    "word": "右",
+    "start_ms": 3870,
+    "end_ms": 3955
+  },
+  {
+    "word": "上",
+    "start_ms": 3970,
+    "end_ms": 4055
+  },
+  {
+    "word": "角",
+    "start_ms": 4070,
+    "end_ms": 4155
+  },
+  {
+    "word": "闪",
+    "start_ms": 4170,
+    "end_ms": 4255
+  },
+  {
+    "word": "现",
+    "start_ms": 4270,
+    "end_ms": 4355
+  },
+  {
+    "word": "校",
+    "start_ms": 4370,
+    "end_ms": 4455
+  },
+  {
+    "word": "验",
+    "start_ms": 4470,
+    "end_ms": 4555
+  },
+  {
+    "word": "码",
+    "start_ms": 4570,
+    "end_ms": 4655
+  },
+  {
+    "word": "并",
+    "start_ms": 4670,
+    "end_ms": 4755
+  },
+  {
+    "word": "提",
+    "start_ms": 4770,
+    "end_ms": 4855
+  },
+  {
+    "word": "交",
+    "start_ms": 4870,
+    "end_ms": 4955
+  }
+]

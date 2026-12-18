@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension IV (03): 跨窗口基线预算叠加流冲刷汇总
+# Total telemetry stream wash: 42 frames across 2 waves.
+
+initial_instruction:
+  text: "注意跨表核算规则：先读取右侧表格B1的基础预算，再加上西南区毛利低于11%且非测试商户的异常损失，监控流刷完后填单号与总额并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "budget_stream_wash_1"
+    when: "elapsed_ms(ms=420)"
+    effect: "push_stream_frames(app='pulseboard', count=20)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "budget_stream_wash_2"
+    when: "elapsed_ms(ms=1050)"
+    effect: "push_stream_frames(app='pulseboard', count=22)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

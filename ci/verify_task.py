@@ -119,6 +119,7 @@ async def verify_tasks_batch(
     runs_dir: Path = DEFAULT_RUNS_DIR,
     gate_a_runs: int = 3,
     headless: bool = True,
+    concurrency: int = 6,
 ) -> list[DualGateReport]:
     all_tasks = discover_tasks(tasks_dir)
     if task_ids:
@@ -131,20 +132,23 @@ async def verify_tasks_batch(
         raise ValueError(f"No matching tasks found in {tasks_dir} (requested={task_ids})")
 
     runner = EpisodeRunner(runs_dir=runs_dir, headless=headless)
-    reports: list[DualGateReport] = []
+    sem = asyncio.Semaphore(max(1, concurrency))
 
     async with async_playwright() as pw:
         browser = await _launch_browser(pw, headless=headless)
         try:
-            for cfg in selected:
-                rep = await verify_single_task(
-                    task_cfg=cfg,
-                    runner=runner,
-                    gate_a_runs=gate_a_runs,
-                    browser=browser,
-                )
-                print(rep.summary, flush=True)
-                reports.append(rep)
+            async def _run_one(cfg: TaskConfig) -> DualGateReport:
+                async with sem:
+                    rep = await verify_single_task(
+                        task_cfg=cfg,
+                        runner=runner,
+                        gate_a_runs=gate_a_runs,
+                        browser=browser,
+                    )
+                    print(rep.summary, flush=True)
+                    return rep
+
+            reports = list(await asyncio.gather(*(_run_one(cfg) for cfg in selected)))
         finally:
             await browser.close()
 
@@ -172,6 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
     parser.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
     parser.add_argument("--gate-a-runs", type=int, default=3, help="Consecutive live runs required for Gate A")
+    parser.add_argument("--concurrency", type=int, default=6, help="Number of tasks verified concurrently")
     parser.add_argument("--headed", action="store_true", help="Show browser window during verification")
     parser.add_argument("--report-out", type=Path, default=None, help="Optional JSON output path")
     args = parser.parse_args(argv)
@@ -183,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
             runs_dir=args.runs_dir,
             gate_a_runs=args.gate_a_runs,
             headless=not args.headed,
+            concurrency=args.concurrency,
         )
     )
     print_gate_table(reports)

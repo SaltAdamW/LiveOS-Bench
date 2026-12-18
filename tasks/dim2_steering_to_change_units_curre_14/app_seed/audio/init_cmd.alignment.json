@@ -1,0 +1,187 @@
+[
+  {
+    "word": "按",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "美",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "元",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "口",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "径",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "把",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "右",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "侧",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "汇",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "总",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "金",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "额",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "填",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "120",
+    "start_ms": 1360,
+    "end_ms": 1500
+  },
+  {
+    "word": "左",
+    "start_ms": 1605,
+    "end_ms": 1690
+  },
+  {
+    "word": "侧",
+    "start_ms": 1705,
+    "end_ms": 1790
+  },
+  {
+    "word": "审",
+    "start_ms": 1805,
+    "end_ms": 1890
+  },
+  {
+    "word": "批",
+    "start_ms": 1905,
+    "end_ms": 1990
+  },
+  {
+    "word": "单",
+    "start_ms": 2005,
+    "end_ms": 2090
+  },
+  {
+    "word": "APR-1114",
+    "start_ms": 2105,
+    "end_ms": 2465
+  },
+  {
+    "word": "的",
+    "start_ms": 2480,
+    "end_ms": 2565
+  },
+  {
+    "word": "金",
+    "start_ms": 2580,
+    "end_ms": 2665
+  },
+  {
+    "word": "额",
+    "start_ms": 2680,
+    "end_ms": 2765
+  },
+  {
+    "word": "也",
+    "start_ms": 2780,
+    "end_ms": 2865
+  },
+  {
+    "word": "改",
+    "start_ms": 2880,
+    "end_ms": 2965
+  },
+  {
+    "word": "成",
+    "start_ms": 2980,
+    "end_ms": 3065
+  },
+  {
+    "word": "120",
+    "start_ms": 3080,
+    "end_ms": 3220
+  },
+  {
+    "word": "然",
+    "start_ms": 3325,
+    "end_ms": 3410
+  },
+  {
+    "word": "后",
+    "start_ms": 3425,
+    "end_ms": 3510
+  },
+  {
+    "word": "点",
+    "start_ms": 3525,
+    "end_ms": 3610
+  },
+  {
+    "word": "击",
+    "start_ms": 3625,
+    "end_ms": 3710
+  },
+  {
+    "word": "左",
+    "start_ms": 3725,
+    "end_ms": 3810
+  },
+  {
+    "word": "侧",
+    "start_ms": 3825,
+    "end_ms": 3910
+  },
+  {
+    "word": "提",
+    "start_ms": 3925,
+    "end_ms": 4010
+  },
+  {
+    "word": "交",
+    "start_ms": 4025,
+    "end_ms": 4110
+  },
+  {
+    "word": "按",
+    "start_ms": 4125,
+    "end_ms": 4210
+  },
+  {
+    "word": "钮",
+    "start_ms": 4225,
+    "end_ms": 4310
+  }
+]

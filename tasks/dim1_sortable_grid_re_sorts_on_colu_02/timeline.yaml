@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension I (02): dim1_sortable_grid_re_sorts_on_colu_02
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "查看左侧终端加急单日志，在右侧采购台把订单 ORD-2104 的数量改成 26，填入右上角闪现的校验码并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "grid_resort_on_approach"
+    when: "elapsed_ms(ms=900) and cursor_near(target='row:ORD-2104', radius_px=115)"
+    effect: "reorder_orders(by='qty', descending=True)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-2104.qty', val='26')"
+    effect: "show_transient_toast(title='列重排安全码', message='本次重排核验码: 4819', code='4819', duration_ms=820)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1100, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

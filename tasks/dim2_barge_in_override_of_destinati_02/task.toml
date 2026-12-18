@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_barge_in_override_of_destinati_02)
+[task]
+id = "dim2_barge_in_override_of_destinati_02"
+title = "语音打断改写目标审批单与字段 (APR-302 -> APR-303 金额 360 存草稿)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["calc", "flowapprove"]
+description = "按左侧表格常规数量将第一张审批单 APR-302 的数量改为 24 并准备提交；接近提交时被语音打断：取消提交 APR-302，改将第二张审批单 APR-303 金额设为 360 并存草稿，同时忽略 777 闲聊。"
+tags = ["full_duplex_steering", "barge_in", "destination_override", "multi_card", "chatter"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

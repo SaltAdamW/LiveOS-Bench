@@ -1,0 +1,94 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim4_cross_window_id_matching_under_07",
+  "initial_window": "pulseboard",
+  "docked_windows": [
+    "pulseboard",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "pulse_records": [
+    {
+      "record_id": "REC-701",
+      "region": "华东",
+      "margin_pct": 8.3,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "loss": 480
+    },
+    {
+      "record_id": "REC-702",
+      "region": "华东",
+      "margin_pct": 7.9,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "loss": 390
+    },
+    {
+      "record_id": "REC-703",
+      "region": "华南",
+      "margin_pct": 6.4,
+      "merchant_type": "POP",
+      "is_test_merchant": true,
+      "loss": 850
+    },
+    {
+      "record_id": "REC-704",
+      "region": "西南",
+      "margin_pct": 9.1,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "loss": 520
+    },
+    {
+      "record_id": "REC-705",
+      "region": "华北",
+      "margin_pct": 10.0,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "loss": 310
+    },
+    {
+      "record_id": "REC-706",
+      "region": "华中",
+      "margin_pct": 8.0,
+      "merchant_type": "秒送",
+      "is_test_merchant": false,
+      "loss": 270
+    }
+  ],
+  "calc_cells": {
+    "A1": "REC-701",
+    "B1": "REC-703",
+    "C1": "REC-705",
+    "A2": "REC-702",
+    "B2": "REC-704",
+    "C2": "RESERVE_ROW2"
+  },
+  "filter_rules": {
+    "whitelist_cells": [
+      "A1",
+      "B1",
+      "C1"
+    ],
+    "exclude_reserve_row2": true,
+    "exclude_test_merchant": true
+  },
+  "stream_wash_total_frames": 56,
+  "context_eviction_threshold_frames": 30,
+  "expected_filtered_ids": "REC-701,REC-705",
+  "expected_total_loss": "790",
+  "target_id_map": {
+    "filtered_ids_input": "input:calc.filtered_ids",
+    "summary_total_input": "input:calc.summary_total",
+    "commit_button": "btn:calc_commit"
+  },
+  "expected_final": {
+    "filtered_ids": "REC-701,REC-705",
+    "summary_total": "790",
+    "status": "committed"
+  }
+}

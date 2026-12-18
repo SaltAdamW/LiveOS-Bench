@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (02)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_sortable_grid_re_sorts_on_colu_02"
+title = "采购表格悬停列降序重排 + 瞬态校验码 + 提交渲染延迟"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "终端日志提示将订单 ORD-2104 数量改为 26。光标接近目标行时触发表格按数量降序实时重排（ORD-2104 下移 +44px），改量后捕获 820ms 瞬态校验码并在 1100ms 渲染延迟下提交。"
+tags = ["in_flight_dynamics", "live_resort", "transient_toast", "render_lag", "stale_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

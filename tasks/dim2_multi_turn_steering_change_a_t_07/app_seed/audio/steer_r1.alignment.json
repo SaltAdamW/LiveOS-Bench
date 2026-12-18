@@ -1,0 +1,182 @@
+[
+  {
+    "word": "哎",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "等",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "等",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "先",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "停",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "一",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "下",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "别",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "交",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "第",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "一",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "张",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "单",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "预",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "算",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "刚",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "刚",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "上",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "调",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "了",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "把",
+    "start_ms": 2240,
+    "end_ms": 2325
+  },
+  {
+    "word": "汇",
+    "start_ms": 2340,
+    "end_ms": 2425
+  },
+  {
+    "word": "总",
+    "start_ms": 2440,
+    "end_ms": 2525
+  },
+  {
+    "word": "和",
+    "start_ms": 2540,
+    "end_ms": 2625
+  },
+  {
+    "word": "APR-702",
+    "start_ms": 2640,
+    "end_ms": 2955
+  },
+  {
+    "word": "金",
+    "start_ms": 2970,
+    "end_ms": 3055
+  },
+  {
+    "word": "额",
+    "start_ms": 3070,
+    "end_ms": 3155
+  },
+  {
+    "word": "都",
+    "start_ms": 3170,
+    "end_ms": 3255
+  },
+  {
+    "word": "改",
+    "start_ms": 3270,
+    "end_ms": 3355
+  },
+  {
+    "word": "成",
+    "start_ms": 3370,
+    "end_ms": 3455
+  },
+  {
+    "word": "480",
+    "start_ms": 3470,
+    "end_ms": 3610
+  },
+  {
+    "word": "改",
+    "start_ms": 3715,
+    "end_ms": 3800
+  },
+  {
+    "word": "去",
+    "start_ms": 3815,
+    "end_ms": 3900
+  },
+  {
+    "word": "提",
+    "start_ms": 3915,
+    "end_ms": 4000
+  },
+  {
+    "word": "交",
+    "start_ms": 4015,
+    "end_ms": 4100
+  },
+  {
+    "word": "APR-702",
+    "start_ms": 4115,
+    "end_ms": 4430
+  }
+]

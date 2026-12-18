@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (10)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_long_context_with_nested_condi_10"
+title = "嵌套布尔分支条件流冲刷召回汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "对非测试商户按嵌套布尔条件汇总：满足（华东区且毛利<9.0%）或（西南区且损失>=600）的记录均纳入，在监控流冲刷 52 帧后填入右侧表格汇总框并提交。"
+tags = ["stream_washed_recall", "nested_boolean_logic", "disjunctive_filter", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

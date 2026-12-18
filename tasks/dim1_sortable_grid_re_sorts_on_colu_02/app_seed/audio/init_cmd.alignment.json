@@ -1,0 +1,207 @@
+[
+  {
+    "word": "查",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "看",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "左",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "侧",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "终",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "端",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "加",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "急",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "单",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "日",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "志",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "在",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "右",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "侧",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "采",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "购",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "台",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "把",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "订",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "单",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "ORD-2104",
+    "start_ms": 2150,
+    "end_ms": 2510
+  },
+  {
+    "word": "的",
+    "start_ms": 2525,
+    "end_ms": 2610
+  },
+  {
+    "word": "数",
+    "start_ms": 2625,
+    "end_ms": 2710
+  },
+  {
+    "word": "量",
+    "start_ms": 2725,
+    "end_ms": 2810
+  },
+  {
+    "word": "改",
+    "start_ms": 2825,
+    "end_ms": 2910
+  },
+  {
+    "word": "成",
+    "start_ms": 2925,
+    "end_ms": 3010
+  },
+  {
+    "word": "26",
+    "start_ms": 3025,
+    "end_ms": 3165
+  },
+  {
+    "word": "填",
+    "start_ms": 3270,
+    "end_ms": 3355
+  },
+  {
+    "word": "入",
+    "start_ms": 3370,
+    "end_ms": 3455
+  },
+  {
+    "word": "右",
+    "start_ms": 3470,
+    "end_ms": 3555
+  },
+  {
+    "word": "上",
+    "start_ms": 3570,
+    "end_ms": 3655
+  },
+  {
+    "word": "角",
+    "start_ms": 3670,
+    "end_ms": 3755
+  },
+  {
+    "word": "闪",
+    "start_ms": 3770,
+    "end_ms": 3855
+  },
+  {
+    "word": "现",
+    "start_ms": 3870,
+    "end_ms": 3955
+  },
+  {
+    "word": "的",
+    "start_ms": 3970,
+    "end_ms": 4055
+  },
+  {
+    "word": "校",
+    "start_ms": 4070,
+    "end_ms": 4155
+  },
+  {
+    "word": "验",
+    "start_ms": 4170,
+    "end_ms": 4255
+  },
+  {
+    "word": "码",
+    "start_ms": 4270,
+    "end_ms": 4355
+  },
+  {
+    "word": "并",
+    "start_ms": 4370,
+    "end_ms": 4455
+  },
+  {
+    "word": "提",
+    "start_ms": 4470,
+    "end_ms": 4555
+  },
+  {
+    "word": "交",
+    "start_ms": 4570,
+    "end_ms": 4655
+  }
+]

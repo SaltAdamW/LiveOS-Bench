@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension I (09): dim1_row_deleted_by_background_job__09
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "查看左侧电力运维终端，将右侧调度台订单 ORD-4905 的数量改为 27，填入右上角闪现校验码并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "bg_purge_top_row"
+    when: "elapsed_ms(ms=900) and cursor_near(target='row:ORD-4905', radius_px=115)"
+    effect: "delete_order_row(order_id='ORD-4901')"
+    once: true
+    cooldown_ms: 0
+
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-4905.qty', val='27')"
+    effect: "show_transient_toast(title='电力调度校验', message='UPS 保障动态码: 6429', code='6429', duration_ms=820)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1050, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

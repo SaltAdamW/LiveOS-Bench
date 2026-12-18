@@ -1,0 +1,18 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_nack_with_stuck_modifier_key_07",
+  "initial_window": "deskchat",
+  "docked_windows": [
+    "deskchat"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "transfer_form": {
+    "step1": "",
+    "step2": "",
+    "step3": "",
+    "status": "open"
+  }
+}

@@ -1,0 +1,217 @@
+[
+  {
+    "word": "哎",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "等",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "等",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "先",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "停",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "一",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "下",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "手",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "刚",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "刚",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "总",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "监",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "临",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "时",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "改",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "主",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "意",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "了",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "别",
+    "start_ms": 2040,
+    "end_ms": 2125
+  },
+  {
+    "word": "提",
+    "start_ms": 2140,
+    "end_ms": 2225
+  },
+  {
+    "word": "交",
+    "start_ms": 2240,
+    "end_ms": 2325
+  },
+  {
+    "word": "第",
+    "start_ms": 2340,
+    "end_ms": 2425
+  },
+  {
+    "word": "一",
+    "start_ms": 2440,
+    "end_ms": 2525
+  },
+  {
+    "word": "张",
+    "start_ms": 2540,
+    "end_ms": 2625
+  },
+  {
+    "word": "单",
+    "start_ms": 2640,
+    "end_ms": 2725
+  },
+  {
+    "word": "改",
+    "start_ms": 2830,
+    "end_ms": 2915
+  },
+  {
+    "word": "去",
+    "start_ms": 2930,
+    "end_ms": 3015
+  },
+  {
+    "word": "把",
+    "start_ms": 3030,
+    "end_ms": 3115
+  },
+  {
+    "word": "第",
+    "start_ms": 3130,
+    "end_ms": 3215
+  },
+  {
+    "word": "二",
+    "start_ms": 3230,
+    "end_ms": 3315
+  },
+  {
+    "word": "张",
+    "start_ms": 3330,
+    "end_ms": 3415
+  },
+  {
+    "word": "APR-303",
+    "start_ms": 3430,
+    "end_ms": 3745
+  },
+  {
+    "word": "的",
+    "start_ms": 3760,
+    "end_ms": 3845
+  },
+  {
+    "word": "金",
+    "start_ms": 3860,
+    "end_ms": 3945
+  },
+  {
+    "word": "额",
+    "start_ms": 3960,
+    "end_ms": 4045
+  },
+  {
+    "word": "改",
+    "start_ms": 4060,
+    "end_ms": 4145
+  },
+  {
+    "word": "成",
+    "start_ms": 4160,
+    "end_ms": 4245
+  },
+  {
+    "word": "360",
+    "start_ms": 4260,
+    "end_ms": 4400
+  },
+  {
+    "word": "并",
+    "start_ms": 4415,
+    "end_ms": 4500
+  },
+  {
+    "word": "点",
+    "start_ms": 4515,
+    "end_ms": 4600
+  },
+  {
+    "word": "存",
+    "start_ms": 4615,
+    "end_ms": 4700
+  },
+  {
+    "word": "草",
+    "start_ms": 4715,
+    "end_ms": 4800
+  },
+  {
+    "word": "稿",
+    "start_ms": 4815,
+    "end_ms": 4900
+  }
+]

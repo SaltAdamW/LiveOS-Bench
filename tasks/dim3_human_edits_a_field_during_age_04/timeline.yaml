@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在网络割接交接工作台依次录入：第一步填 NODE-BJ-04，第二步填 ROUTE-DEFAULT，第三步填 ACK-2026，最后点击完成交接。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_edits_step3_mid_turn"
+    when: "field_changed(target='transfer.step1', val='NODE-BJ-04') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='transfer.step3', fill_val='ACK-HUMAN-AUDIT-04', move_to_x=610, move_to_y=470)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

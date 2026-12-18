@@ -1,0 +1,91 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_sortable_grid_re_sorts_on_colu_02",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-2101",
+      "qty": 8,
+      "vendor": "Silicon Ridge",
+      "note": "常规算力备货"
+    },
+    {
+      "order_id": "ORD-2104",
+      "qty": 15,
+      "vendor": "FlashCore Tech",
+      "note": "【加急】把数量改成 26",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-2107",
+      "qty": 44,
+      "vendor": "MemVault Inc",
+      "note": "季度框架单"
+    },
+    {
+      "order_id": "ORD-2109",
+      "qty": 31,
+      "vendor": "OptiLink Corp",
+      "note": "光模块补货"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-2101",
+      "sku": "SKU-GPU-A10",
+      "qty": 8,
+      "supplier": "Silicon Ridge",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-2104",
+      "sku": "SKU-SSD-4TB",
+      "qty": 15,
+      "supplier": "FlashCore Tech",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-2107",
+      "sku": "SKU-RAM-128G",
+      "qty": 44,
+      "supplier": "MemVault Inc",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-2109",
+      "sku": "SKU-NIC-100G",
+      "qty": 31,
+      "supplier": "OptiLink Corp",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-2104",
+  "target_qty": 26,
+  "verify_code": "4819",
+  "toast_duration_ms": 820,
+  "submit_render_lag_ms": 1100,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-2104",
+    "qty_input": "input:ORD-2104.qty",
+    "qty_field": "ORD-2104.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-2104",
+    "qty": 26,
+    "verify_code": "4819",
+    "status": "submitted"
+  }
+}

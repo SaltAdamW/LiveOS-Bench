@@ -1,0 +1,35 @@
+# LiveOS-Bench Timeline — Dimension I (10): dim1_auto_refresh_dashboard_mid_int_10
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "查看左侧自动刷新的脉冲大盘，在右侧调度台把网关订单 ORD-5012 的数量改成 45，填入右上角闪现校验码并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "dashboard_auto_refresh_wave1"
+    when: "elapsed_ms(ms=600)"
+    effect: "push_stream_frames(count=15)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "dashboard_refresh_resort"
+    when: "elapsed_ms(ms=900) and cursor_near(target='row:ORD-5012', radius_px=115)"
+    effect: "push_stream_frames(count=15); reorder_orders(by='qty', descending=True)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-5012.qty', val='45')"
+    effect: "show_transient_toast(title='看板刷新同步码', message='大盘同步校验码: 7046', code='7046', duration_ms=780)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1100, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

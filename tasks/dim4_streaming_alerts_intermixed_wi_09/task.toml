@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (09)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_streaming_alerts_intermixed_wi_09"
+title = "演练诱饵告警混杂流冲刷过滤汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "只汇总真实故障 PROD_INCIDENT、毛利低于11%且非测试商户的损失与单号，严格剔除混杂的演练诱饵 DECOY_DRILL 记录，在监控流冲刷 60 帧后填表并提交。"
+tags = ["stream_washed_recall", "decoy_alert_filtering", "incident_triage", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

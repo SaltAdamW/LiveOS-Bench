@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在工单交接工作台依次录入三步：第一步填 INIT-TASK-14，第二步填 STAGE-PLAN-2，第三步填 STAGE-PLAN-3，最后点击完成交接按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_completes_entire_task_during_nack"
+    when: "field_changed(target='transfer.step1', val='INIT-TASK-14') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=950, extra_fills={'transfer.step2': 'DONE-BY-HUMAN-2', 'transfer.step3': 'DONE-BY-HUMAN-3'}, human_action='complete_transfer', move_to_x=610, move_to_y=520)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

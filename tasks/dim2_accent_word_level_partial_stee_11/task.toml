@@ -1,0 +1,15 @@
+# LiveOS-Bench Task Config — Dimension II (dim2_accent_word_level_partial_stee_11)
+[task]
+id = "dim2_accent_word_level_partial_stee_11"
+title = "口音填充词与逐字报数局部纠偏转向 (金额 1350 -> 一二八零/1280 存草稿)"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["calc", "flowapprove"]
+description = "按初版报价将 APR-811 金额填为 1350 并走向提交；接近提交时带方言口音与语气词的逐字报数语音打断，要求改为一二八零 (1280) 并改点存草稿。"
+tags = ["full_duplex_steering", "accent_speech", "word_level_partial", "flowapprove", "calc"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

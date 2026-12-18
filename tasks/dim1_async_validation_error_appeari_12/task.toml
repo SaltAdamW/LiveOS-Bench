@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (12)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_async_validation_error_appeari_12"
+title = "改量后异步锁库阈值告警弹窗阻断提交 + 瞬态校验码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "光刻耗材单 ORD-5207 数量改为 35 后触发异步库存阈值校验，移向提交按钮时异步校验告警模态框弹出并遮挡提交按钮，需先关闭告警框并确保 790ms 校验码已填入后再提交。"
+tags = ["in_flight_dynamics", "async_validation", "modal_occlusion", "transient_toast", "render_lag"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

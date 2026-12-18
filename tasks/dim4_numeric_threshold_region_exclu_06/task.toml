@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (06)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_numeric_threshold_region_exclu_06"
+title = "华北双侧毛利区间流冲刷召回"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "只统计华北区、毛利在 5.0% 到 11.5% 闭区间内且非测试商户的异常单（剔除低于5%的极端清仓单），在监控流冲刷 38 帧后填入右侧汇总框并提交。"
+tags = ["stream_washed_recall", "numeric_range_window", "boundary_filter", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

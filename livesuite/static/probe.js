@@ -337,6 +337,10 @@
     var msgEl = document.getElementById("toast-message");
     var codeEl = document.getElementById("toast-code");
     var toastVisible = toastEl ? !toastEl.hidden : false;
+    var modalOverlay = document.getElementById("modal-overlay");
+    var modalTitle = document.getElementById("modal-title");
+    var modalMsg = document.getElementById("modal-message");
+    var modalVisible = modalOverlay ? !modalOverlay.hidden : false;
     return {
       active_window: s.active_window || null,
       visible_windows: s.visible_windows || [],
@@ -346,14 +350,23 @@
         message: (toastVisible && msgEl) ? msgEl.textContent : "",
         code: (toastVisible && codeEl) ? codeEl.textContent : "",
       },
+      modal: {
+        visible: modalVisible,
+        title: (modalVisible && modalTitle) ? modalTitle.textContent : "",
+        message: (modalVisible && modalMsg) ? modalMsg.textContent : "",
+      },
       orders_visible: !!s.orders_visible,
+      orders: s.orders || [],
       approvals_visible: !!s.approvals_visible,
+      approvals: s.approvals || [],
+      terminal_logs: s.terminal_logs || [],
       transfer_form: s.transfer_form || {},
       cleanup_items: s.cleanup_items || [],
       pulse_records: s.pulse_records || [],
       stream_frames: s.stream_frames || [],
       stream_frames_washed: s.stream_frames_washed || 0,
       calc_cells: s.calc_cells || {},
+      calc_summary: s.calc_summary || {},
       nack_active: !!s.nack_active,
     };
   };

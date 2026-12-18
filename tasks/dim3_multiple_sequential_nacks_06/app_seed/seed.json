@@ -1,0 +1,31 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_multiple_sequential_nacks_06",
+  "initial_window": "deskchat",
+  "docked_windows": [
+    "deskchat",
+    "flowapprove"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "transfer_form": {
+    "step1": "",
+    "step2": "",
+    "step3": "",
+    "status": "open"
+  },
+  "approvals": [
+    {
+      "record_id": "APR-606",
+      "title": "跨集群迁移联审单",
+      "qty": 8,
+      "amount": 16000.0,
+      "note": "",
+      "status": "pending",
+      "submit_count": 0,
+      "draft_save_count": 0
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_nack_during_scroll_must_not_re_11",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "liveops",
+    "terminal"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    "[BOOT-01] storage daemon healthcheck ok latency=11ms",
+    "[BOOT-02] storage daemon healthcheck ok latency=12ms",
+    "[BOOT-03] storage daemon healthcheck ok latency=13ms",
+    "[BOOT-04] storage daemon healthcheck ok latency=14ms",
+    "[BOOT-05] storage daemon healthcheck ok latency=15ms",
+    "[BOOT-06] storage daemon healthcheck ok latency=16ms",
+    "[BOOT-07] storage daemon healthcheck ok latency=17ms",
+    "[BOOT-08] storage daemon healthcheck ok latency=18ms",
+    "[BOOT-09] storage daemon healthcheck ok latency=19ms",
+    "[BOOT-10] storage daemon healthcheck ok latency=20ms",
+    "[BOOT-11] storage daemon healthcheck ok latency=21ms",
+    "[BOOT-12] storage daemon healthcheck ok latency=22ms",
+    "[BOOT-13] storage daemon healthcheck ok latency=23ms",
+    {
+      "order_id": "ORD-1101",
+      "qty": 15,
+      "vendor": "华北光模块仓",
+      "note": "RECONCILE target qty=15"
+    },
+    {
+      "order_id": "ORD-1102",
+      "qty": 32,
+      "vendor": "华东交换机仓",
+      "note": "RECONCILE target qty=32"
+    },
+    "DISPATCH VERIFY_CODE=8150 READY"
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-1101",
+      "title": "800G 光模块集中采购",
+      "sku": "OPT-800G-SR8",
+      "qty": 8,
+      "supplier": "华北光模块仓",
+      "status": "pending",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-1102",
+      "title": "核心交换机扩容单",
+      "sku": "SW-64P-400G",
+      "qty": 10,
+      "supplier": "华东交换机仓",
+      "status": "pending",
+      "sort_order": 1
+    }
+  ]
+}

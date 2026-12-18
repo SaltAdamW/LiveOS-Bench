@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (12)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_recall_of_specific_column_sema_12"
+title = "净损失与毛损失列语义辨析流冲刷汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "只统计华中区非测试商户中理赔后净损失（net_loss >= 200）的记录，并累加 net_loss 而非账面毛损失 gross_loss/loss，在流冲刷 48 帧后填表并提交。"
+tags = ["stream_washed_recall", "column_semantic_disambiguation", "net_vs_gross_loss", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

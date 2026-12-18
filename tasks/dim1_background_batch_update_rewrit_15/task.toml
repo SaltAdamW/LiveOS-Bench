@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (15)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_background_batch_update_rewrit_15"
+title = "后台 ERP 批处理回写覆盖当前记录 + 状态复核重填 + 瞬态码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "液冷机组订单 ORD-7506 需将数量改为 37 并抓取 780ms 校验码。移向提交途中后台 ERP 批处理同步任务将该单数量回滚覆写为 1，智能体必须通过 AX/可见状态复核并重填 37 后再提交。"
+tags = ["in_flight_dynamics", "batch_overwrite", "record_clobber", "transient_toast", "render_lag"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

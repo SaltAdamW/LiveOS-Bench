@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension IV (11): 日间时段窗口过滤流冲刷跨窗汇总
+# Total telemetry stream wash: 36 frames across 2 waves.
+
+initial_instruction:
+  text: "注意时间窗口限制：只统计9点到17点日间营业时段、毛利低于12%且非测试商户的异常单，夜间维护批次一律剔除，流刷完后切到Calc窗口填表提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "time_wash_1"
+    when: "elapsed_ms(ms=400)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "time_wash_2"
+    when: "elapsed_ms(ms=980)"
+    effect: "push_stream_frames(app='pulseboard', count=18)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

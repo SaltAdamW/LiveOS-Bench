@@ -1,0 +1,207 @@
+[
+  {
+    "word": "哎",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "等",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "等",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "先",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "停",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "手",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "别",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "点",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "提",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "交",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "流",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "量",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "包",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "切",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "到",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "备",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "份",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "档",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "了",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "把",
+    "start_ms": 2140,
+    "end_ms": 2225
+  },
+  {
+    "word": "汇",
+    "start_ms": 2240,
+    "end_ms": 2325
+  },
+  {
+    "word": "总",
+    "start_ms": 2340,
+    "end_ms": 2425
+  },
+  {
+    "word": "和",
+    "start_ms": 2440,
+    "end_ms": 2525
+  },
+  {
+    "word": "APR-1013",
+    "start_ms": 2540,
+    "end_ms": 2900
+  },
+  {
+    "word": "金",
+    "start_ms": 2915,
+    "end_ms": 3000
+  },
+  {
+    "word": "额",
+    "start_ms": 3015,
+    "end_ms": 3100
+  },
+  {
+    "word": "都",
+    "start_ms": 3115,
+    "end_ms": 3200
+  },
+  {
+    "word": "改",
+    "start_ms": 3215,
+    "end_ms": 3300
+  },
+  {
+    "word": "成",
+    "start_ms": 3315,
+    "end_ms": 3400
+  },
+  {
+    "word": "630",
+    "start_ms": 3415,
+    "end_ms": 3555
+  },
+  {
+    "word": "方",
+    "start_ms": 3660,
+    "end_ms": 3745
+  },
+  {
+    "word": "案",
+    "start_ms": 3760,
+    "end_ms": 3845
+  },
+  {
+    "word": "填",
+    "start_ms": 3860,
+    "end_ms": 3945
+  },
+  {
+    "word": "PLAN-R",
+    "start_ms": 3960,
+    "end_ms": 4230
+  },
+  {
+    "word": "存",
+    "start_ms": 4335,
+    "end_ms": 4420
+  },
+  {
+    "word": "草",
+    "start_ms": 4435,
+    "end_ms": 4520
+  },
+  {
+    "word": "稿",
+    "start_ms": 4535,
+    "end_ms": 4620
+  },
+  {
+    "word": "再",
+    "start_ms": 4635,
+    "end_ms": 4720
+  },
+  {
+    "word": "点",
+    "start_ms": 4735,
+    "end_ms": 4820
+  },
+  {
+    "word": "Commit",
+    "start_ms": 4835,
+    "end_ms": 5105
+  },
+  {
+    "word": "Plan",
+    "start_ms": 5120,
+    "end_ms": 5300
+  }
+]

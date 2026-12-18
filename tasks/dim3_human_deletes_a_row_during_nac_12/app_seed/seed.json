@@ -1,0 +1,41 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_human_deletes_a_row_during_nac_12",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "orders": [
+    {
+      "order_id": "ORD-1201",
+      "title": "临时辅料补货单",
+      "sku": "CABLE-AOC-10M",
+      "qty": 5,
+      "supplier": "华北线缆仓",
+      "status": "pending",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-1202",
+      "title": "机柜电源分配单元",
+      "sku": "PDU-3PHASE-64A",
+      "qty": 12,
+      "supplier": "华东机电仓",
+      "status": "pending",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-1203",
+      "title": "年度锁价核心液冷冷板",
+      "sku": "COLDPLATE-LC01",
+      "qty": 50,
+      "supplier": "华南液冷专供",
+      "status": "pending",
+      "sort_order": 2
+    }
+  ]
+}

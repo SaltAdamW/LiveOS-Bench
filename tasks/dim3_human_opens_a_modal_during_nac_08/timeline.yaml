@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在采购调度工作台先把顶部校验码填写为 6420，再将第二笔订单 ORD-802 的数量修改为 40 并点击该订单的提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_nack_open_risk_modal"
+    when: "field_changed(target='verify_code', val='6420') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='ORD-802.qty', fill_val='22', human_action='open_modal:人工风控复核', move_to_x=720, move_to_y=450)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

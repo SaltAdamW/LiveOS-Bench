@@ -1,0 +1,202 @@
+[
+  {
+    "word": "哎",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "等",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "等",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "先",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "停",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "手",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "别",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "点",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "提",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "交",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "仓",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "库",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "要",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "求",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "先",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "点",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "数",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "量",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "表",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "头",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "按",
+    "start_ms": 2150,
+    "end_ms": 2235
+  },
+  {
+    "word": "降",
+    "start_ms": 2250,
+    "end_ms": 2335
+  },
+  {
+    "word": "序",
+    "start_ms": 2350,
+    "end_ms": 2435
+  },
+  {
+    "word": "重",
+    "start_ms": 2450,
+    "end_ms": 2535
+  },
+  {
+    "word": "新",
+    "start_ms": 2550,
+    "end_ms": 2635
+  },
+  {
+    "word": "排",
+    "start_ms": 2650,
+    "end_ms": 2735
+  },
+  {
+    "word": "序",
+    "start_ms": 2750,
+    "end_ms": 2835
+  },
+  {
+    "word": "再",
+    "start_ms": 2940,
+    "end_ms": 3025
+  },
+  {
+    "word": "改",
+    "start_ms": 3040,
+    "end_ms": 3125
+  },
+  {
+    "word": "把",
+    "start_ms": 3140,
+    "end_ms": 3225
+  },
+  {
+    "word": "ORD-7102",
+    "start_ms": 3240,
+    "end_ms": 3600
+  },
+  {
+    "word": "数",
+    "start_ms": 3615,
+    "end_ms": 3700
+  },
+  {
+    "word": "量",
+    "start_ms": 3715,
+    "end_ms": 3800
+  },
+  {
+    "word": "设",
+    "start_ms": 3815,
+    "end_ms": 3900
+  },
+  {
+    "word": "为",
+    "start_ms": 3915,
+    "end_ms": 4000
+  },
+  {
+    "word": "45",
+    "start_ms": 4015,
+    "end_ms": 4155
+  },
+  {
+    "word": "并",
+    "start_ms": 4170,
+    "end_ms": 4255
+  },
+  {
+    "word": "提",
+    "start_ms": 4270,
+    "end_ms": 4355
+  },
+  {
+    "word": "交",
+    "start_ms": 4370,
+    "end_ms": 4455
+  },
+  {
+    "word": "ORD-7102",
+    "start_ms": 4470,
+    "end_ms": 4830
+  }
+]

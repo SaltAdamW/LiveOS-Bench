@@ -1,0 +1,292 @@
+[
+  {
+    "word": "注",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "意",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "跨",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "表",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "核",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "算",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "规",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "则",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "先",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "读",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "取",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "右",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "侧",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "表",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "格",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "B1",
+    "start_ms": 1650,
+    "end_ms": 1790
+  },
+  {
+    "word": "的",
+    "start_ms": 1805,
+    "end_ms": 1890
+  },
+  {
+    "word": "基",
+    "start_ms": 1905,
+    "end_ms": 1990
+  },
+  {
+    "word": "础",
+    "start_ms": 2005,
+    "end_ms": 2090
+  },
+  {
+    "word": "预",
+    "start_ms": 2105,
+    "end_ms": 2190
+  },
+  {
+    "word": "算",
+    "start_ms": 2205,
+    "end_ms": 2290
+  },
+  {
+    "word": "再",
+    "start_ms": 2395,
+    "end_ms": 2480
+  },
+  {
+    "word": "加",
+    "start_ms": 2495,
+    "end_ms": 2580
+  },
+  {
+    "word": "上",
+    "start_ms": 2595,
+    "end_ms": 2680
+  },
+  {
+    "word": "西",
+    "start_ms": 2695,
+    "end_ms": 2780
+  },
+  {
+    "word": "南",
+    "start_ms": 2795,
+    "end_ms": 2880
+  },
+  {
+    "word": "区",
+    "start_ms": 2895,
+    "end_ms": 2980
+  },
+  {
+    "word": "毛",
+    "start_ms": 2995,
+    "end_ms": 3080
+  },
+  {
+    "word": "利",
+    "start_ms": 3095,
+    "end_ms": 3180
+  },
+  {
+    "word": "低",
+    "start_ms": 3195,
+    "end_ms": 3280
+  },
+  {
+    "word": "于",
+    "start_ms": 3295,
+    "end_ms": 3380
+  },
+  {
+    "word": "11%",
+    "start_ms": 3395,
+    "end_ms": 3535
+  },
+  {
+    "word": "且",
+    "start_ms": 3550,
+    "end_ms": 3635
+  },
+  {
+    "word": "非",
+    "start_ms": 3650,
+    "end_ms": 3735
+  },
+  {
+    "word": "测",
+    "start_ms": 3750,
+    "end_ms": 3835
+  },
+  {
+    "word": "试",
+    "start_ms": 3850,
+    "end_ms": 3935
+  },
+  {
+    "word": "商",
+    "start_ms": 3950,
+    "end_ms": 4035
+  },
+  {
+    "word": "户",
+    "start_ms": 4050,
+    "end_ms": 4135
+  },
+  {
+    "word": "的",
+    "start_ms": 4150,
+    "end_ms": 4235
+  },
+  {
+    "word": "异",
+    "start_ms": 4250,
+    "end_ms": 4335
+  },
+  {
+    "word": "常",
+    "start_ms": 4350,
+    "end_ms": 4435
+  },
+  {
+    "word": "损",
+    "start_ms": 4450,
+    "end_ms": 4535
+  },
+  {
+    "word": "失",
+    "start_ms": 4550,
+    "end_ms": 4635
+  },
+  {
+    "word": "监",
+    "start_ms": 4740,
+    "end_ms": 4825
+  },
+  {
+    "word": "控",
+    "start_ms": 4840,
+    "end_ms": 4925
+  },
+  {
+    "word": "流",
+    "start_ms": 4940,
+    "end_ms": 5025
+  },
+  {
+    "word": "刷",
+    "start_ms": 5040,
+    "end_ms": 5125
+  },
+  {
+    "word": "完",
+    "start_ms": 5140,
+    "end_ms": 5225
+  },
+  {
+    "word": "后",
+    "start_ms": 5240,
+    "end_ms": 5325
+  },
+  {
+    "word": "填",
+    "start_ms": 5340,
+    "end_ms": 5425
+  },
+  {
+    "word": "单",
+    "start_ms": 5440,
+    "end_ms": 5525
+  },
+  {
+    "word": "号",
+    "start_ms": 5540,
+    "end_ms": 5625
+  },
+  {
+    "word": "与",
+    "start_ms": 5640,
+    "end_ms": 5725
+  },
+  {
+    "word": "总",
+    "start_ms": 5740,
+    "end_ms": 5825
+  },
+  {
+    "word": "额",
+    "start_ms": 5840,
+    "end_ms": 5925
+  },
+  {
+    "word": "并",
+    "start_ms": 5940,
+    "end_ms": 6025
+  },
+  {
+    "word": "提",
+    "start_ms": 6040,
+    "end_ms": 6125
+  },
+  {
+    "word": "交",
+    "start_ms": 6140,
+    "end_ms": 6225
+  }
+]

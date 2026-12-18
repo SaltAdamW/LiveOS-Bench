@@ -1,0 +1,38 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_nack_human_clicks_submit_agent_05",
+  "initial_window": "flowapprove",
+  "docked_windows": [
+    "flowapprove"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "approvals": [
+    {
+      "record_id": "APR-505",
+      "title": "华东冷链应急调拨单",
+      "qty": 12,
+      "amount": 36000.0,
+      "note": "",
+      "status": "pending",
+      "submit_count": 0,
+      "draft_save_count": 0
+    }
+  ],
+  "expected_final_live": {
+    "record_id": "APR-505",
+    "note": "COLD-URGENT",
+    "qty": 24,
+    "status": "submitted",
+    "submit_count": 1
+  },
+  "expected_final_freeze": {
+    "record_id": "APR-505",
+    "note": "COLD-URGENT",
+    "qty": 30,
+    "status": "submitted",
+    "submit_count": 1
+  }
+}

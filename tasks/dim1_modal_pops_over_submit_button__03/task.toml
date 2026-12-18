@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (03)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_modal_pops_over_submit_button__03"
+title = "冷链调拨提交前异步风控弹窗遮挡 + 瞬态校验码"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "将冷链试剂订单 ORD-2308 数量改为 19 并捕获 800ms 瞬态校验码。光标接近提交按钮时弹出双人复核模态框遮挡提交按钮，必须先检测并点击关闭按钮再提交。"
+tags = ["in_flight_dynamics", "modal_occlusion", "transient_toast", "render_lag", "stale_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

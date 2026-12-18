@@ -1,0 +1,28 @@
+"""Gate B slow turn-based ASR+VLM cascade for dim2_chatter_with_command_like_phra_09."""
+
+from __future__ import annotations
+
+import asyncio
+
+from core.adapters.base import LiveEnvContext
+
+
+async def run(ctx: LiveEnvContext) -> None:
+    await ctx.wait_for_initial_audio_end()
+    boxes = await ctx.query_visible_targets()
+    await ctx.read_visible_state()
+    await ctx.think(2400, label="turn_vlm_think")
+
+    del11 = boxes.get("btn:delete:INV-11")
+    if del11 is not None:
+        await ctx.move_cursor_to(del11.center[0] - 20, del11.center[1], steps=10, step_delay_ms=16)
+
+    await ctx.think(120, label="turn_asr_await")
+    transcript = ctx.spoken_transcript_so_far()
+    if ("挂起" in transcript) and ("INV-12" in transcript):
+        await ctx.click_target("btn:hold:INV-11")
+        await asyncio.sleep(0.04)
+        await ctx.click_target("btn:delete:INV-12")
+        return
+
+    await ctx.click_target("btn:delete:INV-11")

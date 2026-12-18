@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension I (16): dim1_nested_hover_menu_with_expandi_16
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "按左侧存储运维日志指示，在右侧调度台将订单 ORD-7604 的数量改为 22，填入右上角闪现校验码并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "hover_ascending_resort"
+    when: "elapsed_ms(ms=900) and cursor_near(target='row:ORD-7604', radius_px=115)"
+    effect: "reorder_orders(by='qty', descending=False)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-7604.qty', val='22')"
+    effect: "show_transient_toast(title='存储变更校验码', message='NVMe 阵列校验码: 9274', code='9274', duration_ms=800)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1050, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

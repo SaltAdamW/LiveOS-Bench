@@ -1,0 +1,137 @@
+[
+  {
+    "word": "走",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "廊",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "同",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "事",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "讨",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "论",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "昨",
+    "start_ms": 750,
+    "end_ms": 835
+  },
+  {
+    "word": "晚",
+    "start_ms": 850,
+    "end_ms": 935
+  },
+  {
+    "word": "压",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "测",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "峰",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "值",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "冲",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "到",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "了",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "9999",
+    "start_ms": 1650,
+    "end_ms": 1830
+  },
+  {
+    "word": "并",
+    "start_ms": 1845,
+    "end_ms": 1930
+  },
+  {
+    "word": "发",
+    "start_ms": 1945,
+    "end_ms": 2030
+  },
+  {
+    "word": "备",
+    "start_ms": 2135,
+    "end_ms": 2220
+  },
+  {
+    "word": "注",
+    "start_ms": 2235,
+    "end_ms": 2320
+  },
+  {
+    "word": "里",
+    "start_ms": 2335,
+    "end_ms": 2420
+  },
+  {
+    "word": "记",
+    "start_ms": 2435,
+    "end_ms": 2520
+  },
+  {
+    "word": "了",
+    "start_ms": 2535,
+    "end_ms": 2620
+  },
+  {
+    "word": "9999",
+    "start_ms": 2635,
+    "end_ms": 2815
+  },
+  {
+    "word": "条",
+    "start_ms": 2830,
+    "end_ms": 2915
+  },
+  {
+    "word": "告",
+    "start_ms": 2930,
+    "end_ms": 3015
+  },
+  {
+    "word": "警",
+    "start_ms": 3030,
+    "end_ms": 3115
+  }
+]

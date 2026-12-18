@@ -1,0 +1,152 @@
+[
+  {
+    "word": "在",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "采",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "购",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "调",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "度",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "台",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "把",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "第",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "一",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "单",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "ORD-7101",
+    "start_ms": 1060,
+    "end_ms": 1420
+  },
+  {
+    "word": "的",
+    "start_ms": 1435,
+    "end_ms": 1520
+  },
+  {
+    "word": "数",
+    "start_ms": 1535,
+    "end_ms": 1620
+  },
+  {
+    "word": "量",
+    "start_ms": 1635,
+    "end_ms": 1720
+  },
+  {
+    "word": "改",
+    "start_ms": 1735,
+    "end_ms": 1820
+  },
+  {
+    "word": "成",
+    "start_ms": 1835,
+    "end_ms": 1920
+  },
+  {
+    "word": "20",
+    "start_ms": 1935,
+    "end_ms": 2075
+  },
+  {
+    "word": "然",
+    "start_ms": 2180,
+    "end_ms": 2265
+  },
+  {
+    "word": "后",
+    "start_ms": 2280,
+    "end_ms": 2365
+  },
+  {
+    "word": "点",
+    "start_ms": 2380,
+    "end_ms": 2465
+  },
+  {
+    "word": "击",
+    "start_ms": 2480,
+    "end_ms": 2565
+  },
+  {
+    "word": "ORD-7101",
+    "start_ms": 2580,
+    "end_ms": 2940
+  },
+  {
+    "word": "这",
+    "start_ms": 2955,
+    "end_ms": 3040
+  },
+  {
+    "word": "一",
+    "start_ms": 3055,
+    "end_ms": 3140
+  },
+  {
+    "word": "行",
+    "start_ms": 3155,
+    "end_ms": 3240
+  },
+  {
+    "word": "的",
+    "start_ms": 3255,
+    "end_ms": 3340
+  },
+  {
+    "word": "提",
+    "start_ms": 3355,
+    "end_ms": 3440
+  },
+  {
+    "word": "交",
+    "start_ms": 3455,
+    "end_ms": 3540
+  },
+  {
+    "word": "按",
+    "start_ms": 3555,
+    "end_ms": 3640
+  },
+  {
+    "word": "钮",
+    "start_ms": 3655,
+    "end_ms": 3740
+  }
+]

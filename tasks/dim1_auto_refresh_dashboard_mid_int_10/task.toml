@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (10)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_auto_refresh_dashboard_mid_int_10"
+title = "跨窗大盘自动刷新联动表格重排 + 780ms 瞬态码 + 渲染延迟"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "liveops"]
+description = "左侧 PulseBoard 持续推送遥测刷新帧，操作右侧 ORD-5012（改量为 45）途中自动刷新触发调度表按数量降序重排，需抗流刷干扰重定位目标行、抓取 780ms 校验码并单次提交。"
+tags = ["in_flight_dynamics", "auto_refresh", "pulseboard", "live_resort", "transient_toast"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

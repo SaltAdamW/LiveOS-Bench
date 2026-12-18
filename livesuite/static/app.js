@@ -81,7 +81,24 @@
   function handleServerMessage(msg) {
     switch (msg.type) {
       case "init":
+      case "state_sync":
         applyState(msg.state || {});
+        break;
+      case "orders_reordered":
+        if (window.__LIVEOS_SNAPSHOT_SPATIAL) window.__LIVEOS_SNAPSHOT_SPATIAL();
+        state.orders = msg.orders || [];
+        renderOrders();
+        syncStateToWindow();
+        break;
+      case "orders_mutated":
+        state.orders = msg.orders || [];
+        renderOrders();
+        syncStateToWindow();
+        break;
+      case "cleanup_items_updated":
+        state.cleanup_items = msg.cleanup_items || [];
+        renderDeskChat();
+        syncStateToWindow();
         break;
       case "toast":
         if (msg.action === "show") showToast(msg);
@@ -151,7 +168,10 @@
       visible_windows: visibleWindows(),
       toast: readToastState(),
       orders_visible: state.orders && state.orders.length > 0,
+      orders: state.orders || [],
       approvals_visible: state.approvals && state.approvals.length > 0,
+      approvals: state.approvals || [],
+      terminal_logs: state.terminal_logs || [],
       transfer_form: state.transfer_form,
       cleanup_items: state.cleanup_items,
       pulse_records: state.pulse_records,
@@ -311,6 +331,8 @@
     for (var i = 0; i < approvals.length; i++) {
       var a = approvals[i];
       var rid = String(a.record_id || "");
+      var subId = (i === 0) ? "btn:submit" : ("btn:submit:" + rid);
+      var draftId = (i === 0) ? "btn:save_draft" : ("btn:save_draft:" + rid);
       html +=
         '<div class="approval-card" data-record-id="' + esc(rid) + '">' +
         '<div class="card-head">' +
@@ -323,8 +345,8 @@
         '<label class="field-label">Note <input class="note-field" data-target-id="input:' + esc(rid) + '.note" value="' + esc(a.note) + '" /></label>' +
         "</div>" +
         '<div class="approval-actions">' +
-        '<button class="btn btn-primary" data-target-id="btn:submit" data-record-id="' + esc(rid) + '">Submit</button>' +
-        '<button class="btn btn-ghost" data-target-id="btn:save_draft" data-record-id="' + esc(rid) + '">Save Draft</button>' +
+        '<button class="btn btn-primary" data-target-id="' + esc(subId) + '" data-record-id="' + esc(rid) + '">Submit</button>' +
+        '<button class="btn btn-ghost" data-target-id="' + esc(draftId) + '" data-record-id="' + esc(rid) + '">Save Draft</button>' +
         '<span class="counter">submit ×' + esc(a.submit_count || 0) + " · draft ×" + esc(a.draft_save_count || 0) + "</span>" +
         "</div>" +
         "</div>";
@@ -574,6 +596,7 @@
     document.getElementById("modal-title").textContent = title || "Notice";
     document.getElementById("modal-message").textContent = message || "";
     overlay.hidden = false;
+    syncStateToWindow();
   }
 
   // ------------------------------------------------------------------ //
@@ -643,15 +666,39 @@
       return;
     }
 
-    if (tid === "btn:submit") {
-      var card = el.closest(".approval-card");
-      sendApp("submit_approval", { record_id: card ? card.getAttribute("data-record-id") : el.getAttribute("data-record-id") });
+    if (tid === "btn:modal_close") {
+      document.getElementById("modal-overlay").hidden = true;
+      sendApp("modal_closed", {});
+      syncStateToWindow();
       return;
     }
 
-    if (tid === "btn:save_draft") {
+    var modalOverlay = document.getElementById("modal-overlay");
+    if (modalOverlay && !modalOverlay.hidden) {
+      return; // modal blocks underlying actions until closed
+    }
+
+    if (tid === "header:sort_qty") {
+      sendApp("sort_orders", { by: "qty", descending: true });
+      return;
+    }
+
+    if (tid === "header:sort_order") {
+      sendApp("sort_orders", { by: "order_id", descending: false });
+      return;
+    }
+
+    if (tid === "btn:submit" || tid.indexOf("btn:submit:") === 0) {
+      var card = el.closest(".approval-card");
+      var rid1 = tid.indexOf("btn:submit:") === 0 ? tid.slice("btn:submit:".length) : (card ? card.getAttribute("data-record-id") : el.getAttribute("data-record-id"));
+      sendApp("submit_approval", { record_id: rid1 });
+      return;
+    }
+
+    if (tid === "btn:save_draft" || tid.indexOf("btn:save_draft:") === 0) {
       var card2 = el.closest(".approval-card");
-      sendApp("save_draft", { record_id: card2 ? card2.getAttribute("data-record-id") : el.getAttribute("data-record-id") });
+      var rid2 = tid.indexOf("btn:save_draft:") === 0 ? tid.slice("btn:save_draft:".length) : (card2 ? card2.getAttribute("data-record-id") : el.getAttribute("data-record-id"));
+      sendApp("save_draft", { record_id: rid2 });
       return;
     }
 
@@ -709,10 +756,6 @@
   document.addEventListener("change", function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest("[data-target-id]") : null;
     if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) fieldChanged(el);
-  });
-
-  document.getElementById("modal-close").addEventListener("click", function () {
-    document.getElementById("modal-overlay").hidden = true;
   });
 
   window.__LIVEOS_CLOCK_FROZEN = false;

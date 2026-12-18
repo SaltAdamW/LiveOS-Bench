@@ -1,0 +1,20 @@
+initial_instruction:
+  text: "把第一笔采购单 ORD-7801 的数量改成 60，然后点击 ORD-7801 右侧的提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "start_long_backend_lag"
+    when: "field_changed(target='ORD-7801.qty', val='60')"
+    effect: "delay_response(ms=1800, target='btn:submit_order:ORD-7801')"
+    once: true
+    cooldown_ms: 0
+
+  - id: "steer_during_long_op"
+    when: "field_changed(target='ORD-7801.qty', val='60') and cursor_near(target='btn:submit_order:ORD-7801', radius_px=125)"
+    effect: "play_audio(file='audio/steer_lag_v808.wav', transcript='哎等等先停手别点，第一单后台长耗时锁库卡住了，先填顶部验证码 V-808，再改把 ORD-7802 数量设为 35 并提交 ORD-7802！', aborted_targets=['btn:submit_order:ORD-7801'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

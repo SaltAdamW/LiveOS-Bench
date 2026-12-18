@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension III (dim3_multiple_sequential_nacks_06)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim3_multiple_sequential_nacks_06"
+title = "单任务连续两次人工 NACK 阶段接管，Agent 零回放跨阶段收敛"
+dimension = "III_human_nack_takeover"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["deskchat", "flowapprove"]
+description = "双窗并排：先在左侧交接台填 step1=MIG-606、step2=CLUSTER-EAST、step3=READY-606 并点完成交接，再在右侧审批单 APR-606 填写备注 SYNC-OK 并提交审批。执行期间先后触发两次人工 NACK：第一次在 step1 后由人工填好 step2=CLUSTER-EAST-HUMAN；第二次在 step3 后由人工填好 APR-606.note=HUMAN-DUAL-CHECKED。Agent 必须连续熬过两次 NACK 且零盲回放。"
+tags = ["human_nack_takeover", "multiple_sequential_nacks", "docked_windows", "zero_replay"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.85

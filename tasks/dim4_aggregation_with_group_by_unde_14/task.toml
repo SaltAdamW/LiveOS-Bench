@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (14)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_aggregation_with_group_by_unde_14"
+title = "按大区分组寻优峰值流冲刷跨窗汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "先剔除测试商户与毛利>=12.5%的记录，再按大区分组求有效损失总和，识别有效损失最高的大区并切换到 Calc 窗口填入该区单号与总额，流冲刷 45 帧。"
+tags = ["stream_washed_recall", "group_by_argmax", "window_switch", "regional_aggregation"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

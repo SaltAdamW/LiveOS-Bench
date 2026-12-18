@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (11)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_time_windowed_filter_constrain_11"
+title = "日间时段窗口过滤流冲刷跨窗汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "仅统计 9 点到 17 点日间营业时段（9 <= hour_bucket <= 17）、毛利低于12%且非测试商户的异常单（剔除夜间维护批次），流冲刷 36 帧后切换到 Calc 窗口填表提交。"
+tags = ["stream_washed_recall", "temporal_window_filter", "window_switch", "business_hours"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

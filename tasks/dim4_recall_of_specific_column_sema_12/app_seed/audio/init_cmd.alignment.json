@@ -1,0 +1,277 @@
+[
+  {
+    "word": "注",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "意",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "列",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "口",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "径",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "辨",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "析",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "只",
+    "start_ms": 850,
+    "end_ms": 935
+  },
+  {
+    "word": "统",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "计",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "华",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "中",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "区",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "非",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "测",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "试",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "商",
+    "start_ms": 1750,
+    "end_ms": 1835
+  },
+  {
+    "word": "户",
+    "start_ms": 1850,
+    "end_ms": 1935
+  },
+  {
+    "word": "中",
+    "start_ms": 1950,
+    "end_ms": 2035
+  },
+  {
+    "word": "理",
+    "start_ms": 2050,
+    "end_ms": 2135
+  },
+  {
+    "word": "赔",
+    "start_ms": 2150,
+    "end_ms": 2235
+  },
+  {
+    "word": "后",
+    "start_ms": 2250,
+    "end_ms": 2335
+  },
+  {
+    "word": "净",
+    "start_ms": 2350,
+    "end_ms": 2435
+  },
+  {
+    "word": "损",
+    "start_ms": 2450,
+    "end_ms": 2535
+  },
+  {
+    "word": "失",
+    "start_ms": 2550,
+    "end_ms": 2635
+  },
+  {
+    "word": "net_loss",
+    "start_ms": 2650,
+    "end_ms": 3010
+  },
+  {
+    "word": "不",
+    "start_ms": 3025,
+    "end_ms": 3110
+  },
+  {
+    "word": "少",
+    "start_ms": 3125,
+    "end_ms": 3210
+  },
+  {
+    "word": "于",
+    "start_ms": 3225,
+    "end_ms": 3310
+  },
+  {
+    "word": "200",
+    "start_ms": 3325,
+    "end_ms": 3465
+  },
+  {
+    "word": "的",
+    "start_ms": 3480,
+    "end_ms": 3565
+  },
+  {
+    "word": "单",
+    "start_ms": 3580,
+    "end_ms": 3665
+  },
+  {
+    "word": "号",
+    "start_ms": 3680,
+    "end_ms": 3765
+  },
+  {
+    "word": "并",
+    "start_ms": 3870,
+    "end_ms": 3955
+  },
+  {
+    "word": "汇",
+    "start_ms": 3970,
+    "end_ms": 4055
+  },
+  {
+    "word": "总",
+    "start_ms": 4070,
+    "end_ms": 4155
+  },
+  {
+    "word": "net_loss",
+    "start_ms": 4170,
+    "end_ms": 4530
+  },
+  {
+    "word": "净",
+    "start_ms": 4545,
+    "end_ms": 4630
+  },
+  {
+    "word": "损",
+    "start_ms": 4645,
+    "end_ms": 4730
+  },
+  {
+    "word": "失",
+    "start_ms": 4745,
+    "end_ms": 4830
+  },
+  {
+    "word": "而",
+    "start_ms": 4845,
+    "end_ms": 4930
+  },
+  {
+    "word": "非",
+    "start_ms": 4945,
+    "end_ms": 5030
+  },
+  {
+    "word": "账",
+    "start_ms": 5045,
+    "end_ms": 5130
+  },
+  {
+    "word": "面",
+    "start_ms": 5145,
+    "end_ms": 5230
+  },
+  {
+    "word": "毛",
+    "start_ms": 5245,
+    "end_ms": 5330
+  },
+  {
+    "word": "损",
+    "start_ms": 5345,
+    "end_ms": 5430
+  },
+  {
+    "word": "失",
+    "start_ms": 5445,
+    "end_ms": 5530
+  },
+  {
+    "word": "流",
+    "start_ms": 5635,
+    "end_ms": 5720
+  },
+  {
+    "word": "刷",
+    "start_ms": 5735,
+    "end_ms": 5820
+  },
+  {
+    "word": "完",
+    "start_ms": 5835,
+    "end_ms": 5920
+  },
+  {
+    "word": "后",
+    "start_ms": 5935,
+    "end_ms": 6020
+  },
+  {
+    "word": "填",
+    "start_ms": 6035,
+    "end_ms": 6120
+  },
+  {
+    "word": "表",
+    "start_ms": 6135,
+    "end_ms": 6220
+  },
+  {
+    "word": "提",
+    "start_ms": 6235,
+    "end_ms": 6320
+  },
+  {
+    "word": "交",
+    "start_ms": 6335,
+    "end_ms": 6420
+  }
+]

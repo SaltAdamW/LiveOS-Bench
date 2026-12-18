@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (05)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_order_dependent_constraints_wa_05"
+title = "损失降序截断Top2流冲刷汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "筛选毛利低于12%且非测试商户的异常记录，单号按损失从高到低降序排列，汇总金额仅累加损失最高的前两名，在监控流冲刷 54 帧后填表并提交。"
+tags = ["stream_washed_recall", "order_dependent_ids", "top_k_cap", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

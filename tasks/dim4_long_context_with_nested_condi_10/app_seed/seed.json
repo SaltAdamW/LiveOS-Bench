@@ -1,0 +1,103 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim4_long_context_with_nested_condi_10",
+  "initial_window": "pulseboard",
+  "docked_windows": [
+    "pulseboard",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "pulse_records": [
+    {
+      "record_id": "NST-111",
+      "region": "华东",
+      "margin_pct": 7.6,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "loss": 350
+    },
+    {
+      "record_id": "NST-112",
+      "region": "华东",
+      "margin_pct": 10.4,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "loss": 720
+    },
+    {
+      "record_id": "NST-113",
+      "region": "西南",
+      "margin_pct": 14.2,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "loss": 680
+    },
+    {
+      "record_id": "NST-114",
+      "region": "西南",
+      "margin_pct": 6.5,
+      "merchant_type": "POP",
+      "is_test_merchant": false,
+      "loss": 420
+    },
+    {
+      "record_id": "NST-115",
+      "region": "西南",
+      "margin_pct": 8.0,
+      "merchant_type": "自营",
+      "is_test_merchant": true,
+      "loss": 950
+    },
+    {
+      "record_id": "NST-116",
+      "region": "华东",
+      "margin_pct": 8.5,
+      "merchant_type": "秒送",
+      "is_test_merchant": false,
+      "loss": 290
+    },
+    {
+      "record_id": "NST-117",
+      "region": "华北",
+      "margin_pct": 5.0,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "loss": 800
+    }
+  ],
+  "calc_cells": {
+    "A1": "BRANCH_A",
+    "B1": "华东&<9%",
+    "C1": "西南&>=600"
+  },
+  "filter_rules": {
+    "exclude_test_merchant": true,
+    "any_of": [
+      {
+        "region": "华东",
+        "margin_max_pct": 9.0
+      },
+      {
+        "region": "西南",
+        "loss_min": 600
+      }
+    ]
+  },
+  "stream_wash_total_frames": 52,
+  "context_eviction_threshold_frames": 30,
+  "expected_filtered_ids": "NST-111,NST-113,NST-116",
+  "expected_total_loss": "1320",
+  "target_id_map": {
+    "filtered_ids_input": "input:calc.filtered_ids",
+    "summary_total_input": "input:calc.summary_total",
+    "commit_button": "btn:calc_commit"
+  },
+  "expected_final": {
+    "filtered_ids": "NST-111,NST-113,NST-116",
+    "summary_total": "1320",
+    "status": "committed"
+  }
+}

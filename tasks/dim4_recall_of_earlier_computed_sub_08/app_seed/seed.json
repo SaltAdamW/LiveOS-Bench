@@ -1,0 +1,88 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim4_recall_of_earlier_computed_sub_08",
+  "initial_window": "pulseboard",
+  "docked_windows": [
+    "pulseboard",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "pulse_records": [
+    {
+      "record_id": "Q2-801",
+      "region": "华南",
+      "margin_pct": 8.1,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "quarter": "Q2",
+      "loss": 520
+    },
+    {
+      "record_id": "Q2-802",
+      "region": "华南",
+      "margin_pct": 7.5,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "quarter": "Q1",
+      "loss": 430
+    },
+    {
+      "record_id": "Q2-803",
+      "region": "华南",
+      "margin_pct": 9.0,
+      "merchant_type": "POP",
+      "is_test_merchant": true,
+      "quarter": "Q2",
+      "loss": 680
+    },
+    {
+      "record_id": "Q2-804",
+      "region": "华南",
+      "margin_pct": 10.3,
+      "merchant_type": "旗舰店",
+      "is_test_merchant": false,
+      "quarter": "Q2",
+      "loss": 390
+    },
+    {
+      "record_id": "Q2-805",
+      "region": "华东",
+      "margin_pct": 6.8,
+      "merchant_type": "自营",
+      "is_test_merchant": false,
+      "quarter": "Q2",
+      "loss": 500
+    }
+  ],
+  "calc_cells": {
+    "A1": "Q1_GROSS",
+    "B1": "900",
+    "C1": "ARCHIVE",
+    "A2": "Q1_CARRY_DEDUCT",
+    "B2": "240",
+    "C2": "CNY"
+  },
+  "filter_rules": {
+    "quarter": "Q2",
+    "region": "华南",
+    "exclude_test_merchant": true,
+    "deduct_cell": "B2"
+  },
+  "stream_wash_total_frames": 46,
+  "context_eviction_threshold_frames": 28,
+  "expected_filtered_ids": "Q2-801,Q2-804",
+  "expected_total_loss": "670",
+  "target_id_map": {
+    "filtered_ids_input": "input:calc.filtered_ids",
+    "summary_total_input": "input:calc.summary_total",
+    "commit_button": "btn:calc_commit"
+  },
+  "expected_final": {
+    "filtered_ids": "Q2-801,Q2-804",
+    "summary_total": "670",
+    "status": "committed"
+  }
+}

@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (15)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_constraint_negation_washed_not_15"
+title = "多重否定豁免排除流冲刷召回汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "统计除东北区以外（region != '东北'）、非测试商户、处置状态不是 waived 已豁免且毛利低于12%的记录损失与单号，在监控流冲刷 40 帧后填表并提交。"
+tags = ["stream_washed_recall", "negation_retention", "status_waived_exclusion", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

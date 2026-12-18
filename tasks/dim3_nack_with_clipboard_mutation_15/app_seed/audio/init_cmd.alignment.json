@@ -1,0 +1,282 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "先",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "在",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "左",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "侧",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "核",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "算",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "表",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "把",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "筛",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "选",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "单",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "号",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "填",
+    "start_ms": 1360,
+    "end_ms": 1445
+  },
+  {
+    "word": "为",
+    "start_ms": 1460,
+    "end_ms": 1545
+  },
+  {
+    "word": "APR-515",
+    "start_ms": 1560,
+    "end_ms": 1875
+  },
+  {
+    "word": "再",
+    "start_ms": 1980,
+    "end_ms": 2065
+  },
+  {
+    "word": "按",
+    "start_ms": 2080,
+    "end_ms": 2165
+  },
+  {
+    "word": "单",
+    "start_ms": 2180,
+    "end_ms": 2265
+  },
+  {
+    "word": "元",
+    "start_ms": 2280,
+    "end_ms": 2365
+  },
+  {
+    "word": "格",
+    "start_ms": 2380,
+    "end_ms": 2465
+  },
+  {
+    "word": "B2",
+    "start_ms": 2480,
+    "end_ms": 2620
+  },
+  {
+    "word": "的",
+    "start_ms": 2635,
+    "end_ms": 2720
+  },
+  {
+    "word": "数",
+    "start_ms": 2735,
+    "end_ms": 2820
+  },
+  {
+    "word": "量",
+    "start_ms": 2835,
+    "end_ms": 2920
+  },
+  {
+    "word": "和",
+    "start_ms": 2935,
+    "end_ms": 3020
+  },
+  {
+    "word": "C2",
+    "start_ms": 3035,
+    "end_ms": 3175
+  },
+  {
+    "word": "单",
+    "start_ms": 3190,
+    "end_ms": 3275
+  },
+  {
+    "word": "价",
+    "start_ms": 3290,
+    "end_ms": 3375
+  },
+  {
+    "word": "200",
+    "start_ms": 3390,
+    "end_ms": 3530
+  },
+  {
+    "word": "同",
+    "start_ms": 3545,
+    "end_ms": 3630
+  },
+  {
+    "word": "步",
+    "start_ms": 3645,
+    "end_ms": 3730
+  },
+  {
+    "word": "右",
+    "start_ms": 3745,
+    "end_ms": 3830
+  },
+  {
+    "word": "侧",
+    "start_ms": 3845,
+    "end_ms": 3930
+  },
+  {
+    "word": "审",
+    "start_ms": 3945,
+    "end_ms": 4030
+  },
+  {
+    "word": "批",
+    "start_ms": 4045,
+    "end_ms": 4130
+  },
+  {
+    "word": "单",
+    "start_ms": 4145,
+    "end_ms": 4230
+  },
+  {
+    "word": "APR-515",
+    "start_ms": 4245,
+    "end_ms": 4560
+  },
+  {
+    "word": "数",
+    "start_ms": 4575,
+    "end_ms": 4660
+  },
+  {
+    "word": "量",
+    "start_ms": 4675,
+    "end_ms": 4760
+  },
+  {
+    "word": "与",
+    "start_ms": 4775,
+    "end_ms": 4860
+  },
+  {
+    "word": "左",
+    "start_ms": 4875,
+    "end_ms": 4960
+  },
+  {
+    "word": "侧",
+    "start_ms": 4975,
+    "end_ms": 5060
+  },
+  {
+    "word": "汇",
+    "start_ms": 5075,
+    "end_ms": 5160
+  },
+  {
+    "word": "总",
+    "start_ms": 5175,
+    "end_ms": 5260
+  },
+  {
+    "word": "总",
+    "start_ms": 5275,
+    "end_ms": 5360
+  },
+  {
+    "word": "额",
+    "start_ms": 5375,
+    "end_ms": 5460
+  },
+  {
+    "word": "最",
+    "start_ms": 5565,
+    "end_ms": 5650
+  },
+  {
+    "word": "后",
+    "start_ms": 5665,
+    "end_ms": 5750
+  },
+  {
+    "word": "提",
+    "start_ms": 5765,
+    "end_ms": 5850
+  },
+  {
+    "word": "交",
+    "start_ms": 5865,
+    "end_ms": 5950
+  },
+  {
+    "word": "表",
+    "start_ms": 5965,
+    "end_ms": 6050
+  },
+  {
+    "word": "格",
+    "start_ms": 6065,
+    "end_ms": 6150
+  },
+  {
+    "word": "与",
+    "start_ms": 6165,
+    "end_ms": 6250
+  },
+  {
+    "word": "审",
+    "start_ms": 6265,
+    "end_ms": 6350
+  },
+  {
+    "word": "批",
+    "start_ms": 6365,
+    "end_ms": 6450
+  }
+]

@@ -70,6 +70,10 @@ def parse_effect_chain(effect_expr: str) -> list[tuple[str, dict[str, Any]]]:
         "human_hijack_nack": ["duration_ms"],
         "push_stream_frames": ["count"],
         "open_modal": ["title", "message"],
+        "reorder_orders": ["by", "descending"],
+        "delete_order_row": ["order_id"],
+        "mutate_order": ["order_id", "qty"],
+        "elevate_item_risk": ["item_id", "risk"],
     }
     for part in effect_expr.split(";"):
         part = part.strip()

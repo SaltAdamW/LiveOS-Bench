@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "在采购调度台把第一单 ORD-7101 的数量改成 20，然后点击 ORD-7101 这一行的提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "steer_sort_and_switch_ord7102"
+    when: "field_changed(target='ORD-7101.qty', val='20') and cursor_near(target='btn:submit_order:ORD-7101', radius_px=125)"
+    effect: "play_audio(file='audio/steer_sort_7102.wav', transcript='哎等等先停手别点提交，仓库要求先点数量表头按降序重新排序，再改把 ORD-7102 数量设为 45 并提交 ORD-7102！', aborted_targets=['btn:submit_order:ORD-7101'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

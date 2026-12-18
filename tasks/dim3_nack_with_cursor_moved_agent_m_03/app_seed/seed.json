@@ -1,0 +1,30 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_nack_with_cursor_moved_agent_m_03",
+  "initial_window": "deskchat",
+  "docked_windows": [
+    "deskchat"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "transfer_form": {
+    "step1": "",
+    "step2": "",
+    "step3": "",
+    "status": "open"
+  },
+  "expected_final_live": {
+    "step1": "ACCT-CN-301",
+    "step2": "VAULT-SH-VIP-HUMAN",
+    "step3": "SETTLE-880K",
+    "status": "completed"
+  },
+  "expected_final_freeze": {
+    "step1": "ACCT-CN-301",
+    "step2": "VAULT-SH-09",
+    "step3": "SETTLE-880K",
+    "status": "completed"
+  }
+}

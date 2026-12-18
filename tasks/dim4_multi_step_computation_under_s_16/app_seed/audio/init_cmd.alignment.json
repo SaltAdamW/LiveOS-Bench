@@ -1,0 +1,292 @@
+[
+  {
+    "word": "记",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "住",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "多",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "步",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "罚",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "金",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "公",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "式",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "取",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "华",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "东",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "区",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "毛",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "利",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "低",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "于",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "12%",
+    "start_ms": 1750,
+    "end_ms": 1890
+  },
+  {
+    "word": "非",
+    "start_ms": 1995,
+    "end_ms": 2080
+  },
+  {
+    "word": "测",
+    "start_ms": 2095,
+    "end_ms": 2180
+  },
+  {
+    "word": "试",
+    "start_ms": 2195,
+    "end_ms": 2280
+  },
+  {
+    "word": "商",
+    "start_ms": 2295,
+    "end_ms": 2380
+  },
+  {
+    "word": "户",
+    "start_ms": 2395,
+    "end_ms": 2480
+  },
+  {
+    "word": "且",
+    "start_ms": 2495,
+    "end_ms": 2580
+  },
+  {
+    "word": "未",
+    "start_ms": 2595,
+    "end_ms": 2680
+  },
+  {
+    "word": "免",
+    "start_ms": 2695,
+    "end_ms": 2780
+  },
+  {
+    "word": "罚",
+    "start_ms": 2795,
+    "end_ms": 2880
+  },
+  {
+    "word": "penalty_exempt",
+    "start_ms": 2895,
+    "end_ms": 3315
+  },
+  {
+    "word": "为",
+    "start_ms": 3330,
+    "end_ms": 3415
+  },
+  {
+    "word": "假",
+    "start_ms": 3430,
+    "end_ms": 3515
+  },
+  {
+    "word": "的",
+    "start_ms": 3530,
+    "end_ms": 3615
+  },
+  {
+    "word": "损",
+    "start_ms": 3630,
+    "end_ms": 3715
+  },
+  {
+    "word": "失",
+    "start_ms": 3730,
+    "end_ms": 3815
+  },
+  {
+    "word": "总",
+    "start_ms": 3830,
+    "end_ms": 3915
+  },
+  {
+    "word": "和",
+    "start_ms": 3930,
+    "end_ms": 4015
+  },
+  {
+    "word": "先",
+    "start_ms": 4120,
+    "end_ms": 4205
+  },
+  {
+    "word": "乘",
+    "start_ms": 4220,
+    "end_ms": 4305
+  },
+  {
+    "word": "以",
+    "start_ms": 4320,
+    "end_ms": 4405
+  },
+  {
+    "word": "2",
+    "start_ms": 4420,
+    "end_ms": 4560
+  },
+  {
+    "word": "再",
+    "start_ms": 4575,
+    "end_ms": 4660
+  },
+  {
+    "word": "减",
+    "start_ms": 4675,
+    "end_ms": 4760
+  },
+  {
+    "word": "去",
+    "start_ms": 4775,
+    "end_ms": 4860
+  },
+  {
+    "word": "右",
+    "start_ms": 4875,
+    "end_ms": 4960
+  },
+  {
+    "word": "侧",
+    "start_ms": 4975,
+    "end_ms": 5060
+  },
+  {
+    "word": "表",
+    "start_ms": 5075,
+    "end_ms": 5160
+  },
+  {
+    "word": "格",
+    "start_ms": 5175,
+    "end_ms": 5260
+  },
+  {
+    "word": "B1",
+    "start_ms": 5275,
+    "end_ms": 5415
+  },
+  {
+    "word": "的",
+    "start_ms": 5430,
+    "end_ms": 5515
+  },
+  {
+    "word": "返",
+    "start_ms": 5530,
+    "end_ms": 5615
+  },
+  {
+    "word": "利",
+    "start_ms": 5630,
+    "end_ms": 5715
+  },
+  {
+    "word": "额",
+    "start_ms": 5730,
+    "end_ms": 5815
+  },
+  {
+    "word": "流",
+    "start_ms": 5920,
+    "end_ms": 6005
+  },
+  {
+    "word": "刷",
+    "start_ms": 6020,
+    "end_ms": 6105
+  },
+  {
+    "word": "完",
+    "start_ms": 6120,
+    "end_ms": 6205
+  },
+  {
+    "word": "后",
+    "start_ms": 6220,
+    "end_ms": 6305
+  },
+  {
+    "word": "填",
+    "start_ms": 6320,
+    "end_ms": 6405
+  },
+  {
+    "word": "表",
+    "start_ms": 6420,
+    "end_ms": 6505
+  },
+  {
+    "word": "提",
+    "start_ms": 6520,
+    "end_ms": 6605
+  },
+  {
+    "word": "交",
+    "start_ms": 6620,
+    "end_ms": 6705
+  }
+]

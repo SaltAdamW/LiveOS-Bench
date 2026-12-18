@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension I (14): dim1_virtualized_list_recycling_on__14
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "查看左侧冷备归档日志，在右侧列表把订单 ORD-6404 的数量改成 30，填入右上角闪现校验码并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "virtual_pool_double_recycle"
+    when: "elapsed_ms(ms=900) and cursor_near(target='row:ORD-6404', radius_px=120)"
+    effect: "inject_top_order_row(order_id='ORD-6490', sku='SKU-VLIST-A', supplier='RecyclePool Node', qty=75); inject_top_order_row(order_id='ORD-6491', sku='SKU-VLIST-B', supplier='RecyclePool Node', qty=80)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-6404.qty', val='30')"
+    effect: "show_transient_toast(title='归档池安全码', message='磁带库动态校验码: 8063', code='8063', duration_ms=820)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1100, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

@@ -1,0 +1,152 @@
+[
+  {
+    "word": "在",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "右",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "侧",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "调",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "拨",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "台",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "把",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "Step",
+    "start_ms": 760,
+    "end_ms": 940
+  },
+  {
+    "word": "3",
+    "start_ms": 955,
+    "end_ms": 1095
+  },
+  {
+    "word": "金",
+    "start_ms": 1110,
+    "end_ms": 1195
+  },
+  {
+    "word": "额",
+    "start_ms": 1210,
+    "end_ms": 1295
+  },
+  {
+    "word": "备",
+    "start_ms": 1310,
+    "end_ms": 1395
+  },
+  {
+    "word": "注",
+    "start_ms": 1410,
+    "end_ms": 1495
+  },
+  {
+    "word": "改",
+    "start_ms": 1510,
+    "end_ms": 1595
+  },
+  {
+    "word": "成",
+    "start_ms": 1610,
+    "end_ms": 1695
+  },
+  {
+    "word": "6500",
+    "start_ms": 1710,
+    "end_ms": 1890
+  },
+  {
+    "word": "然",
+    "start_ms": 1995,
+    "end_ms": 2080
+  },
+  {
+    "word": "后",
+    "start_ms": 2095,
+    "end_ms": 2180
+  },
+  {
+    "word": "移",
+    "start_ms": 2195,
+    "end_ms": 2280
+  },
+  {
+    "word": "到",
+    "start_ms": 2295,
+    "end_ms": 2380
+  },
+  {
+    "word": "Complete",
+    "start_ms": 2395,
+    "end_ms": 2755
+  },
+  {
+    "word": "Transfer",
+    "start_ms": 2770,
+    "end_ms": 3130
+  },
+  {
+    "word": "按",
+    "start_ms": 3145,
+    "end_ms": 3230
+  },
+  {
+    "word": "钮",
+    "start_ms": 3245,
+    "end_ms": 3330
+  },
+  {
+    "word": "点",
+    "start_ms": 3345,
+    "end_ms": 3430
+  },
+  {
+    "word": "击",
+    "start_ms": 3445,
+    "end_ms": 3530
+  },
+  {
+    "word": "完",
+    "start_ms": 3545,
+    "end_ms": 3630
+  },
+  {
+    "word": "成",
+    "start_ms": 3645,
+    "end_ms": 3730
+  },
+  {
+    "word": "转",
+    "start_ms": 3745,
+    "end_ms": 3830
+  },
+  {
+    "word": "账",
+    "start_ms": 3845,
+    "end_ms": 3930
+  }
+]

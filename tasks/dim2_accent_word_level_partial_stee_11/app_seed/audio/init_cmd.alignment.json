@@ -1,0 +1,142 @@
+[
+  {
+    "word": "按",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "左",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "侧",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "初",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "版",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "报",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "价",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "把",
+    "start_ms": 850,
+    "end_ms": 935
+  },
+  {
+    "word": "维",
+    "start_ms": 950,
+    "end_ms": 1035
+  },
+  {
+    "word": "保",
+    "start_ms": 1050,
+    "end_ms": 1135
+  },
+  {
+    "word": "审",
+    "start_ms": 1150,
+    "end_ms": 1235
+  },
+  {
+    "word": "批",
+    "start_ms": 1250,
+    "end_ms": 1335
+  },
+  {
+    "word": "单",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "APR-811",
+    "start_ms": 1450,
+    "end_ms": 1765
+  },
+  {
+    "word": "的",
+    "start_ms": 1780,
+    "end_ms": 1865
+  },
+  {
+    "word": "金",
+    "start_ms": 1880,
+    "end_ms": 1965
+  },
+  {
+    "word": "额",
+    "start_ms": 1980,
+    "end_ms": 2065
+  },
+  {
+    "word": "改",
+    "start_ms": 2080,
+    "end_ms": 2165
+  },
+  {
+    "word": "成",
+    "start_ms": 2180,
+    "end_ms": 2265
+  },
+  {
+    "word": "1350",
+    "start_ms": 2280,
+    "end_ms": 2460
+  },
+  {
+    "word": "接",
+    "start_ms": 2565,
+    "end_ms": 2650
+  },
+  {
+    "word": "着",
+    "start_ms": 2665,
+    "end_ms": 2750
+  },
+  {
+    "word": "点",
+    "start_ms": 2765,
+    "end_ms": 2850
+  },
+  {
+    "word": "击",
+    "start_ms": 2865,
+    "end_ms": 2950
+  },
+  {
+    "word": "提",
+    "start_ms": 2965,
+    "end_ms": 3050
+  },
+  {
+    "word": "交",
+    "start_ms": 3065,
+    "end_ms": 3150
+  },
+  {
+    "word": "按",
+    "start_ms": 3165,
+    "end_ms": 3250
+  },
+  {
+    "word": "钮",
+    "start_ms": 3265,
+    "end_ms": 3350
+  }
+]

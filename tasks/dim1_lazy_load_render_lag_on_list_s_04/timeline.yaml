@@ -1,0 +1,29 @@
+# LiveOS-Bench Timeline — Dimension I (04): dim1_lazy_load_render_lag_on_list_s_04
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+
+initial_instruction:
+  text: "按左侧关务终端指令，把右侧列表订单 ORD-3405 的数量改为 21，捕获右上角短时校验码填入后提交，不要重复点击。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "lazy_chunk_arrival_lag"
+    when: "elapsed_ms(ms=900) and cursor_near(target='row:ORD-3405', radius_px=115)"
+    effect: "delay_response(ms=900, target='row:ORD-3405'); inject_top_order_row(order_id='ORD-3400', sku='SKU-LAZY-TOP', supplier='Customs LazyChunk', qty=52)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-3405.qty', val='21')"
+    effect: "show_transient_toast(title='关务动态校验', message='报关一次性校验码: 7184', code='7184', duration_ms=760)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1100, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 1200
+
+ambient_streams: []

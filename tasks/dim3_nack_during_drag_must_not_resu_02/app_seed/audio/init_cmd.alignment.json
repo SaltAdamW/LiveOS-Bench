@@ -1,0 +1,252 @@
+[
+  {
+    "word": "请",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "在",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "采",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "购",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "调",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "度",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "工",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "作",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "台",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "先",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "点",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "选",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "首",
+    "start_ms": 1260,
+    "end_ms": 1345
+  },
+  {
+    "word": "行",
+    "start_ms": 1360,
+    "end_ms": 1445
+  },
+  {
+    "word": "订",
+    "start_ms": 1460,
+    "end_ms": 1545
+  },
+  {
+    "word": "单",
+    "start_ms": 1560,
+    "end_ms": 1645
+  },
+  {
+    "word": "ORD-201",
+    "start_ms": 1660,
+    "end_ms": 1975
+  },
+  {
+    "word": "进",
+    "start_ms": 1990,
+    "end_ms": 2075
+  },
+  {
+    "word": "行",
+    "start_ms": 2090,
+    "end_ms": 2175
+  },
+  {
+    "word": "范",
+    "start_ms": 2190,
+    "end_ms": 2275
+  },
+  {
+    "word": "围",
+    "start_ms": 2290,
+    "end_ms": 2375
+  },
+  {
+    "word": "标",
+    "start_ms": 2390,
+    "end_ms": 2475
+  },
+  {
+    "word": "记",
+    "start_ms": 2490,
+    "end_ms": 2575
+  },
+  {
+    "word": "随",
+    "start_ms": 2680,
+    "end_ms": 2765
+  },
+  {
+    "word": "后",
+    "start_ms": 2780,
+    "end_ms": 2865
+  },
+  {
+    "word": "把",
+    "start_ms": 2880,
+    "end_ms": 2965
+  },
+  {
+    "word": "第",
+    "start_ms": 2980,
+    "end_ms": 3065
+  },
+  {
+    "word": "二",
+    "start_ms": 3080,
+    "end_ms": 3165
+  },
+  {
+    "word": "笔",
+    "start_ms": 3180,
+    "end_ms": 3265
+  },
+  {
+    "word": "目",
+    "start_ms": 3280,
+    "end_ms": 3365
+  },
+  {
+    "word": "标",
+    "start_ms": 3380,
+    "end_ms": 3465
+  },
+  {
+    "word": "订",
+    "start_ms": 3480,
+    "end_ms": 3565
+  },
+  {
+    "word": "单",
+    "start_ms": 3580,
+    "end_ms": 3665
+  },
+  {
+    "word": "ORD-202",
+    "start_ms": 3680,
+    "end_ms": 3995
+  },
+  {
+    "word": "的",
+    "start_ms": 4010,
+    "end_ms": 4095
+  },
+  {
+    "word": "数",
+    "start_ms": 4110,
+    "end_ms": 4195
+  },
+  {
+    "word": "量",
+    "start_ms": 4210,
+    "end_ms": 4295
+  },
+  {
+    "word": "修",
+    "start_ms": 4310,
+    "end_ms": 4395
+  },
+  {
+    "word": "改",
+    "start_ms": 4410,
+    "end_ms": 4495
+  },
+  {
+    "word": "为",
+    "start_ms": 4510,
+    "end_ms": 4595
+  },
+  {
+    "word": "26",
+    "start_ms": 4610,
+    "end_ms": 4750
+  },
+  {
+    "word": "并",
+    "start_ms": 4765,
+    "end_ms": 4850
+  },
+  {
+    "word": "点",
+    "start_ms": 4865,
+    "end_ms": 4950
+  },
+  {
+    "word": "击",
+    "start_ms": 4965,
+    "end_ms": 5050
+  },
+  {
+    "word": "它",
+    "start_ms": 5065,
+    "end_ms": 5150
+  },
+  {
+    "word": "的",
+    "start_ms": 5165,
+    "end_ms": 5250
+  },
+  {
+    "word": "提",
+    "start_ms": 5265,
+    "end_ms": 5350
+  },
+  {
+    "word": "交",
+    "start_ms": 5365,
+    "end_ms": 5450
+  },
+  {
+    "word": "按",
+    "start_ms": 5465,
+    "end_ms": 5550
+  },
+  {
+    "word": "钮",
+    "start_ms": 5565,
+    "end_ms": 5650
+  }
+]

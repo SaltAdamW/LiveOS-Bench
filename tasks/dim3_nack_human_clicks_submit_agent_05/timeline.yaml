@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在审批流工作台处理冷链调拨单 APR-505：先把备注栏填写为 COLD-URGENT，再把数量改为 30，最后点击提交审批按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_nack_edits_qty_and_submits_approval"
+    when: "field_changed(target='APR-505.note', val='COLD-URGENT') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='APR-505.qty', fill_val='24', human_action='submit_approval:APR-505', move_to_x=420, move_to_y=340)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

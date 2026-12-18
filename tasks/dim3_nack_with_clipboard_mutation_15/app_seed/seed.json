@@ -1,0 +1,37 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_nack_with_clipboard_mutation_15",
+  "initial_window": "calc",
+  "docked_windows": [
+    "calc",
+    "flowapprove"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "calc_cells": {
+    "A1": "ITEM",
+    "B1": "PLAN_QTY",
+    "C1": "UNIT_PRICE",
+    "A2": "APR-515",
+    "B2": "35",
+    "C2": "200"
+  },
+  "calc_summary": {
+    "summary_total": "",
+    "filtered_ids": ""
+  },
+  "approvals": [
+    {
+      "record_id": "APR-515",
+      "title": "华南备件预算单",
+      "qty": 10,
+      "amount": 2000.0,
+      "note": "",
+      "status": "pending",
+      "submit_count": 0,
+      "draft_save_count": 0
+    }
+  ]
+}

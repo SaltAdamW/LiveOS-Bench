@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (02)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_long_instruction_constraints_w_02"
+title = "长指令四重约束流冲刷召回汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "记住四条汇总约束（只统计华南区、VIP等级、毛利低于10%且非测试商户的异常单损失总和与单号），在监控流冲刷 48 帧后将过滤结果填入右侧表格汇总框并提交。"
+tags = ["stream_washed_recall", "four_clause_filter", "tier_filter", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

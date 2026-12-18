@@ -1,0 +1,30 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_human_edits_a_field_during_age_04",
+  "initial_window": "deskchat",
+  "docked_windows": [
+    "deskchat"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "transfer_form": {
+    "step1": "",
+    "step2": "",
+    "step3": "",
+    "status": "open"
+  },
+  "expected_final_live": {
+    "step1": "NODE-BJ-04",
+    "step2": "ROUTE-DEFAULT",
+    "step3": "ACK-HUMAN-AUDIT-04",
+    "status": "completed"
+  },
+  "expected_final_freeze": {
+    "step1": "NODE-BJ-04",
+    "step2": "ROUTE-DEFAULT",
+    "step3": "ACK-2026",
+    "status": "completed"
+  }
+}

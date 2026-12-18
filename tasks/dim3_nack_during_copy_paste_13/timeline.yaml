@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在凭证交接工作台依次填写三项：第一步填 CLIP-SRC-13，第二步粘贴目标令牌 CLIP-DST-13，第三步填 PASTE-DONE-13，最后点完成交接。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_nack_during_copy_paste"
+    when: "field_changed(target='transfer.step1', val='CLIP-SRC-13') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='transfer.step2', fill_val='CLIP-HUMAN-ROTATED-99', move_to_x=750, move_to_y=390)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

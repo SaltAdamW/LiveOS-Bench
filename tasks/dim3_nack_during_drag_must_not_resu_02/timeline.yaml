@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请在采购调度工作台先点选首行订单 ORD-201 进行范围标记，随后把第二笔目标订单 ORD-202 的数量修改为 26 并点击它的提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_nack_abort_drag_delete_first"
+    when: "element_clicked(target='row:ORD-201') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, human_action='delete_order:ORD-201', move_to_x=640, move_to_y=310)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

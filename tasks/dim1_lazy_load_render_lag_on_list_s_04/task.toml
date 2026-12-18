@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I (04)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_lazy_load_render_lag_on_list_s_04"
+title = "列表懒加载分块延迟推入 + 760ms 瞬态码 + 1100ms 提交延迟"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "跨境备件列表异步懒加载分块在接近 ORD-3405 时推入首行并伴随渲染延迟，需重定位将数量改为 21，捕获 760ms 校验码并在 1100ms 提交延迟中保持零重击。"
+tags = ["in_flight_dynamics", "lazy_load", "render_lag", "transient_toast", "ghost_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

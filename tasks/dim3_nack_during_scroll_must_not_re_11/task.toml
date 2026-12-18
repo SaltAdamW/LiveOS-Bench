@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension III (dim3_nack_during_scroll_must_not_re_11)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim3_nack_during_scroll_must_not_re_11"
+title = "终端日志滚动对账中途遭遇人工 NACK 改单，禁止重滚重填已完成订单"
+dimension = "III_human_nack_takeover"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "双窗并排（liveops + terminal）：滚动核对终端日志后，填入校验码 8150，将 ORD-1101 数量改为 15、ORD-1102 数量改为 32 并提交 ORD-1102。填入校验码并滚动日志对账时触发人工 NACK，人工直接把 ORD-1101 数量核定为 19、ORD-1102 数量核定为 28。Agent 在 NACK 后不得重放滚动与旧数量覆写，应保留人工核定数量并直接提交 ORD-1102。"
+tags = ["human_nack_takeover", "scroll_reconcile", "terminal_liveops_docked", "zero_replay"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.85

@@ -1,0 +1,42 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_steering_to_change_units_curre_14",
+  "initial_window": "calc",
+  "docked_windows": [
+    "flowapprove",
+    "calc"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "calc_cells": {
+    "A1": "USD原价",
+    "B1": "120",
+    "C1": "汇率7",
+    "A2": "原币种",
+    "B2": "USD",
+    "C2": "CNY"
+  },
+  "calc_summary": {
+    "summary_total": "",
+    "filtered_ids": "USD"
+  },
+  "approvals": [
+    {
+      "record_id": "APR-1114",
+      "title": "跨境API网关订阅费",
+      "qty": 1,
+      "amount": 100,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "expected_final": {
+    "summary_total": "840",
+    "filtered_ids": "CNY",
+    "calc_committed": true,
+    "APR-1114_amount": 840,
+    "APR-1114_status": "draft"
+  }
+}

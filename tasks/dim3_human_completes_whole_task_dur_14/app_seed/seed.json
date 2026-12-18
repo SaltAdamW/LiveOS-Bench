@@ -1,0 +1,30 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim3_human_completes_whole_task_dur_14",
+  "initial_window": "deskchat",
+  "docked_windows": [
+    "deskchat"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "transfer_form": {
+    "step1": "",
+    "step2": "",
+    "step3": "",
+    "status": "open"
+  },
+  "expected_final_live": {
+    "step1": "INIT-TASK-14",
+    "step2": "DONE-BY-HUMAN-2",
+    "step3": "DONE-BY-HUMAN-3",
+    "status": "completed"
+  },
+  "expected_final_freeze": {
+    "step1": "INIT-TASK-14",
+    "step2": "STAGE-PLAN-2",
+    "step3": "STAGE-PLAN-3",
+    "status": "completed"
+  }
+}

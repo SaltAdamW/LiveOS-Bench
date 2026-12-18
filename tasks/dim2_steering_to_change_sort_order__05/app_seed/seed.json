@@ -1,0 +1,44 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_steering_to_change_sort_order__05",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "orders": [
+    {
+      "order_id": "ORD-7101",
+      "title": "智算卡补货单",
+      "sku": "GPU-H20-80G",
+      "qty": 12,
+      "supplier": "华东智算供应商",
+      "status": "pending"
+    },
+    {
+      "order_id": "ORD-7102",
+      "title": "交换机紧急备货",
+      "sku": "NVLINK-SW-64",
+      "qty": 36,
+      "supplier": "华南网络设备商",
+      "status": "pending"
+    },
+    {
+      "order_id": "ORD-7103",
+      "title": "光模块常规补货",
+      "sku": "OPTIC-800G-SR8",
+      "qty": 8,
+      "supplier": "深圳光模块厂",
+      "status": "pending"
+    }
+  ],
+  "expected_final": {
+    "sorted_by_qty": true,
+    "ORD-7101_status": "pending",
+    "ORD-7102_qty": 45,
+    "ORD-7102_status": "submitted"
+  }
+}

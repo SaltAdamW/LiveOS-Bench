@@ -1,0 +1,41 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_chatter_with_spurious_numbers__04",
+  "initial_window": "calc",
+  "docked_windows": [
+    "calc",
+    "flowapprove"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "calc_cells": {
+    "A1": "标准配额",
+    "B1": "22",
+    "C1": "授权单价",
+    "A2": "修订配额",
+    "B2": "28",
+    "C2": "150"
+  },
+  "approvals": [
+    {
+      "record_id": "APR-404",
+      "title": "核心数据库授权增购",
+      "qty": 10,
+      "amount": 150,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "chatter_decoys": [
+    "888",
+    "9999"
+  ],
+  "expected_final": {
+    "record_id": "APR-404",
+    "qty": 28,
+    "amount": 150,
+    "status": "draft"
+  }
+}

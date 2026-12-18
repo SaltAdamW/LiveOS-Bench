@@ -1,0 +1,26 @@
+initial_instruction:
+  text: "参照左侧表格标准配额，把审批单 APR-404 的数量改成 22，然后点击提交按钮。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "spurious_num_chatter_888"
+    when: "elapsed_ms(ms=450)"
+    effect: "play_audio(file='audio/bg_888.wav', transcript='旁边销售大声打电话：对对对这单报价写 888 万，尾号 888 千万别写错啊！', chatter=True)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "spurious_num_chatter_9999"
+    when: "elapsed_ms(ms=1050)"
+    effect: "play_audio(file='audio/bg_9999.wav', transcript='走廊同事讨论：昨晚压测峰值冲到了 9999 并发，备注里记了 9999 条告警。', chatter=True)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "foreground_steer_to_28_draft"
+    when: "field_changed(target='APR-404.qty', val='22') and cursor_near(target='btn:submit', radius_px=125)"
+    effect: "play_audio(file='audio/steer_28.wav', transcript='哎等等先停一下手，架构组刚确认要按修订配额走，把数量改成 28，先别提交改点存草稿！', aborted_targets=['btn:submit'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

@@ -1,0 +1,34 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_steering_while_cursor_mid_clic_12",
+  "initial_window": "deskchat",
+  "docked_windows": [
+    "flowapprove",
+    "deskchat"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "transfer_form": {
+    "step1": "ACCT-SRC-09",
+    "step2": "ACCT-DST-44",
+    "step3": "5000"
+  },
+  "approvals": [
+    {
+      "record_id": "APR-912",
+      "title": "跨区资金调拨联审单",
+      "qty": 1,
+      "amount": 5000,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+  "expected_final": {
+    "transfer_completed": false,
+    "step3": "6500",
+    "APR-912_amount": 6500,
+    "APR-912_status": "draft"
+  }
+}

@@ -1,0 +1,14 @@
+initial_instruction:
+  text: "请对照右侧终端日志在左侧采购台先填校验码 8150，再把 ORD-1101 数量改为 15、把 ORD-1102 数量改为 32，最后提交 ORD-1102。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_nack_during_scroll_reconcile"
+    when: "field_changed(target='verify_code', val='8150') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='ORD-1101.qty', fill_val='19', extra_fills={'ORD-1102.qty': '28'}, move_to_x=1120, move_to_y=420)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

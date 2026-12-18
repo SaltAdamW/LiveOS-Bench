@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (13)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_stream_frames_containing_decoy_13"
+title = "影子重复单去重与诱饵帧流冲刷汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "汇总华东区毛利低于11.5%且非测试商户的主单损失，必须剔除 shadow_duplicate 标记为真的影子重放单防止重复计费，在流冲刷 58 帧后填表并提交。"
+tags = ["stream_washed_recall", "shadow_deduplication", "decoy_stream_frames", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

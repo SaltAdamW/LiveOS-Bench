@@ -1,0 +1,91 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_background_batch_update_rewrit_15",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-7501",
+      "qty": 10,
+      "vendor": "CoolIT Systems",
+      "note": "分液歧管常规单"
+    },
+    {
+      "order_id": "ORD-7503",
+      "qty": 15,
+      "vendor": "Boyd Thermal",
+      "note": "冷板套件"
+    },
+    {
+      "order_id": "ORD-7506",
+      "qty": 20,
+      "vendor": "Alfa Laval",
+      "note": "【加急】把数量修改为 37（注意批处理同步回写）",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-7509",
+      "qty": 8,
+      "vendor": "3M Novec",
+      "note": "氟化液补充桶"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-7501",
+      "sku": "SKU-MANIFOLD",
+      "qty": 10,
+      "supplier": "CoolIT Systems",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-7503",
+      "sku": "SKU-COLD-PLT",
+      "qty": 15,
+      "supplier": "Boyd Thermal",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-7506",
+      "sku": "SKU-CHILL-80K",
+      "qty": 20,
+      "supplier": "Alfa Laval",
+      "sort_order": 2
+    },
+    {
+      "order_id": "ORD-7509",
+      "sku": "SKU-FLUID-25L",
+      "qty": 8,
+      "supplier": "3M Novec",
+      "sort_order": 3
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-7506",
+  "target_qty": 37,
+  "verify_code": "2941",
+  "toast_duration_ms": 780,
+  "submit_render_lag_ms": 1100,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-7506",
+    "qty_input": "input:ORD-7506.qty",
+    "qty_field": "ORD-7506.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-7506",
+    "qty": 37,
+    "verify_code": "2941",
+    "status": "submitted"
+  }
+}

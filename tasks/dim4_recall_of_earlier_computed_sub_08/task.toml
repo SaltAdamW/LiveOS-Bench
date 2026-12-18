@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV (08)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_recall_of_earlier_computed_sub_08"
+title = "跨季度结转小计抵扣流冲刷汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "汇总二季度（quarter=='Q2'）华南区非测试商户的异常损失总和，再减去右侧 Calc 表格 B2 的一季度结转抵扣额（240），在监控流冲刷 46 帧后填表并提交。"
+tags = ["stream_washed_recall", "subtotal_carry_over", "quarter_filter", "cross_window_recall"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

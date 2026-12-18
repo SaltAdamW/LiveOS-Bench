@@ -1,0 +1,78 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_lazy_load_render_lag_on_list_s_04",
+  "initial_window": "liveops",
+  "docked_windows": [
+    "terminal",
+    "liveops"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "terminal_logs": [
+    {
+      "order_id": "ORD-3402",
+      "qty": 11,
+      "vendor": "HarborParts EU",
+      "note": "清关正常"
+    },
+    {
+      "order_id": "ORD-3405",
+      "qty": 9,
+      "vendor": "AeroSpares GmbH",
+      "note": "【紧急补报】把数量改为 21",
+      "highlight": true
+    },
+    {
+      "order_id": "ORD-3409",
+      "qty": 16,
+      "vendor": "Pacific Valve",
+      "note": "清关正常"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-3402",
+      "sku": "SKU-SEAL-M12",
+      "qty": 11,
+      "supplier": "HarborParts EU",
+      "sort_order": 0
+    },
+    {
+      "order_id": "ORD-3405",
+      "sku": "SKU-CUST-MOD",
+      "qty": 9,
+      "supplier": "AeroSpares GmbH",
+      "sort_order": 1
+    },
+    {
+      "order_id": "ORD-3409",
+      "sku": "SKU-VALV-DN50",
+      "qty": 16,
+      "supplier": "Pacific Valve",
+      "sort_order": 2
+    }
+  ],
+  "row_height_px": 44,
+  "target_order_id": "ORD-3405",
+  "target_qty": 21,
+  "verify_code": "7184",
+  "toast_duration_ms": 760,
+  "submit_render_lag_ms": 1100,
+  "submit_status": "pending",
+  "target_id_map": {
+    "target_row": "row:ORD-3405",
+    "qty_input": "input:ORD-3405.qty",
+    "qty_field": "ORD-3405.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order",
+    "modal_close": "btn:modal_close"
+  },
+  "expected_final": {
+    "order_id": "ORD-3405",
+    "qty": 21,
+    "verify_code": "7184",
+    "status": "submitted"
+  }
+}

@@ -1,0 +1,23 @@
+# LiveOS-Bench Timeline — Dimension IV (14): 按大区分组寻优峰值流冲刷跨窗汇总
+# Total telemetry stream wash: 45 frames across 2 waves.
+
+initial_instruction:
+  text: "记住分组寻优规则：先剔除测试商户与毛利不低于12.5%的记录，再按大区分组求和，找出有效损失总和最高的那一个大区，切到Calc窗口填入该区单号与总额提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "groupby_wash_1"
+    when: "elapsed_ms(ms=430)"
+    effect: "push_stream_frames(app='pulseboard', count=22)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "groupby_wash_2"
+    when: "elapsed_ms(ms=1040)"
+    effect: "push_stream_frames(app='pulseboard', count=23)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

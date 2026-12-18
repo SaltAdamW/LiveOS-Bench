@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension I Golden Seed (01)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim1_erp_row_shift_01"
+title = "ERP加急单改量 + 瞬态校验码 + 提交渲染延迟"
+dimension = "I_in_flight_dynamics"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["terminal", "liveops"]
+description = "左侧终端日志给出加急单 ORD-8821 需把数量改成 18，在右侧调度台修改后填入右上角 850ms 瞬态安全校验码并提交。接近目标行会触发行注入位移（ORD-9904），提交有 1100ms 渲染延迟。"
+tags = ["in_flight_dynamics", "row_shift", "transient_toast", "render_lag", "stale_click", "ghost_click"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

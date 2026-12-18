@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension II Golden Seed (01)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim2_voice_steer_approve_01"
+title = "全双工语音转向 18->16 存草稿 + 背景闲聊"
+dimension = "II_full_duplex_steering"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["calc", "flowapprove"]
+description = "对照左侧表格基准量把审批单 APR-301 的数量改成 18 并提交；接近提交按钮时被语音转向拦截：改成 16 并点存草稿，同时忽略背景闲聊里的 999 干扰。"
+tags = ["full_duplex_steering", "voice_barge_in", "chatter", "overshoot", "save_draft"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

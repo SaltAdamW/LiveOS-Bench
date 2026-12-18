@@ -1,0 +1,304 @@
+"""Command-line interface (`liveos`) for LiveOS-Bench."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import sys
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from ci.verify_task import print_gate_table, verify_tasks_batch
+from core.adapters.base import BaseAgentAdapter
+from core.adapters.macos_host_bridge import MacOSHostBridgeAdapter, check_macos_bridge_readiness
+from core.adapters.turn_screenshot import TurnScreenshotAdapter
+from core.adapters.webrtc_stream import GeminiLiveClient, SglangOmniClient, WebRTCStreamAdapter
+from core.clock import DualClockController
+from core.event_tape import EventTapeRecorder
+from core.models import ClockMode, GradeResult, TaskConfig, TimelineSpec
+from core.runner import DEFAULT_RUNS_DIR, DEFAULT_TASKS_DIR, EpisodeRunner, OracleScriptAdapter, _launch_browser, discover_tasks
+from core.trigger_engine import TriggerEngine
+from livesuite.server import LiveSuiteRuntime
+
+
+def _build_agent_for_task(
+    agent_spec: str,
+    task_cfg: TaskConfig,
+    args: argparse.Namespace,
+) -> BaseAgentAdapter:
+    assert task_cfg.task_dir is not None
+    oracle_dir = task_cfg.task_dir / "oracle"
+
+    if agent_spec in ("live_oracle", "solve_live"):
+        p = oracle_dir / "live_oracle.py"
+        if not p.exists():
+            p = oracle_dir / "solve_live.py"
+        return OracleScriptAdapter(p, name="live_oracle")
+
+    if agent_spec in ("slow_turn_breaker", "fail_naive", "slow_turn"):
+        p = oracle_dir / "slow_turn_breaker.py"
+        if not p.exists():
+            p = oracle_dir / "fail_naive.py"
+        return OracleScriptAdapter(p, name="slow_turn_breaker")
+
+    if agent_spec == "skydive_mac":
+        return MacOSHostBridgeAdapter(dry_run=getattr(args, "dry_run", False))
+
+    if agent_spec in ("webrtc", "gemini_live", "sglang_omni"):
+        endpoint = getattr(args, "endpoint", None)
+        fps = getattr(args, "fps", 4.0)
+        client = None
+        if agent_spec == "gemini_live" and endpoint:
+            client = GeminiLiveClient(ws_url=endpoint)
+        elif endpoint:
+            client = SglangOmniClient(ws_url=endpoint)
+        return WebRTCStreamAdapter(fps=fps, client=client)
+
+    if agent_spec == "turn_vlm":
+        return TurnScreenshotAdapter(
+            model=getattr(args, "model", os.environ.get("LIVEOS_VLM_MODEL", "deepseek-v4.1-flash")),
+            api_base=getattr(args, "api_base", os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")),
+            api_key=getattr(args, "api_key", os.environ.get("OPENAI_API_KEY")),
+        )
+
+    raise ValueError(
+        f"Unknown agent `{agent_spec}`. Supported: live_oracle, slow_turn_breaker, skydive_mac, webrtc, gemini_live, sglang_omni, turn_vlm"
+    )
+
+
+def _cmd_list(args: argparse.Namespace) -> int:
+    tasks = discover_tasks(args.tasks_dir)
+    print(f"Implemented Tasks ({len(tasks)}):")
+    print("-" * 100)
+    for t in tasks:
+        apps = ",".join(t.task.apps)
+        print(f"  {t.task.id:<34} | {t.task.dimension.value:<26} | {t.task.difficulty:<6} | apps=[{apps}]")
+
+    bp_path = args.tasks_dir / "blueprint_80.yaml"
+    if bp_path.exists():
+        bp = yaml.safe_load(bp_path.read_text(encoding="utf-8"))
+        entries = bp.get("tasks", []) if isinstance(bp, dict) else (bp if isinstance(bp, list) else [])
+        print(f"\n80-Task Blueprint Matrix ({len(entries)} total entries in {bp_path.name})")
+    return 0
+
+
+def _cmd_check_mac_bridge(_args: argparse.Namespace) -> int:
+    info = check_macos_bridge_readiness()
+    print(json.dumps(info, ensure_ascii=False, indent=2))
+    return 0
+
+
+async def _run_single(args: argparse.Namespace) -> int:
+    tasks = {t.task.id: t for t in discover_tasks(args.tasks_dir)}
+    if args.task not in tasks:
+        print(f"Task `{args.task}` not found. Available: {sorted(tasks)}", file=sys.stderr)
+        return 1
+
+    cfg = tasks[args.task]
+    clock_mode = ClockMode.FREEZE if args.freeze_clock else ClockMode.LIVE
+    agent = _build_agent_for_task(args.agent, cfg, args)
+    runner = EpisodeRunner(
+        runs_dir=args.runs_dir,
+        headless=not args.headed and args.agent != "skydive_mac",
+        use_macos_say=args.macos_tts or args.agent == "skydive_mac",
+    )
+    res, run_dir = await runner.run_episode(task_cfg=cfg, agent=agent, clock_mode=clock_mode)
+    print(res.model_dump_json(indent=2))
+    print(f"\nArtifacts saved to: {run_dir}")
+    return 0 if res.passed else 1
+
+
+async def _run_benchmark(args: argparse.Namespace) -> int:
+    from playwright.async_api import async_playwright
+
+    all_tasks = discover_tasks(args.tasks_dir)
+    if args.task:
+        wanted = set(args.task)
+        selected = [t for t in all_tasks if t.task.id in wanted]
+    else:
+        selected = all_tasks
+
+    runner = EpisodeRunner(
+        runs_dir=args.runs_dir,
+        headless=not args.headed,
+        use_macos_say=args.macos_tts,
+    )
+    rows: list[dict[str, Any]] = []
+
+    async with async_playwright() as pw:
+        browser = await _launch_browser(pw, headless=not args.headed)
+        try:
+            for cfg in selected:
+                agent_live = _build_agent_for_task(args.agent, cfg, args)
+                res_live, _ = await runner.run_episode(
+                    task_cfg=cfg,
+                    agent=agent_live,
+                    clock_mode=ClockMode.LIVE,
+                    browser=browser,
+                )
+                agent_freeze = _build_agent_for_task(args.agent, cfg, args)
+                res_freeze, _ = await runner.run_episode(
+                    task_cfg=cfg,
+                    agent=agent_freeze,
+                    clock_mode=ClockMode.FREEZE,
+                    browser=browser,
+                )
+                rtsr = round(res_live.score / res_freeze.score, 4) if res_freeze.score > 0 else 0.0
+                rows.append(
+                    {
+                        "task_id": cfg.task.id,
+                        "dimension": cfg.task.dimension.value,
+                        "agent": args.agent,
+                        "live_score": res_live.score,
+                        "frozen_score": res_freeze.score,
+                        "rtsr": rtsr,
+                        "ttfa_ms": res_live.metrics.ttfa_ms,
+                        "failure_codes": res_live.failure_codes,
+                    }
+                )
+        finally:
+            await browser.close()
+
+    print("\n" + "=" * 116)
+    print(f"LiveOS-Bench Dual-Clock Capability Decoupling Report — Agent: {args.agent}")
+    print("-" * 116)
+    print(f"{'Task ID':<32} | {'Dimension':<25} | {'Live':<6} | {'Frozen':<6} | {'RTSR':<6} | {'TTFA(ms)':<9} | {'Live Failures'}")
+    print("-" * 116)
+    for r in rows:
+        ttfa_s = f"{r['ttfa_ms']:.0f}" if r["ttfa_ms"] is not None else "-"
+        print(
+            f"{r['task_id']:<32} | {r['dimension']:<25} | {r['live_score']:<6.2f} | "
+            f"{r['frozen_score']:<6.2f} | {r['rtsr']:<6.2f} | {ttfa_s:<9} | {r['failure_codes']}"
+        )
+    avg_live = sum(r["live_score"] for r in rows) / max(1, len(rows))
+    avg_frozen = sum(r["frozen_score"] for r in rows) / max(1, len(rows))
+    avg_rtsr = (avg_live / avg_frozen) if avg_frozen > 0 else 0.0
+    print("-" * 116)
+    print(f"{'AVERAGE':<32} | {'ALL 5 DIMENSIONS':<25} | {avg_live:<6.2f} | {avg_frozen:<6.2f} | {avg_rtsr:<6.2f} |")
+    print("=" * 116)
+
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    return 0
+
+
+async def _run_serve(args: argparse.Namespace) -> int:
+    tasks = {t.task.id: t for t in discover_tasks(args.tasks_dir)}
+    seed_data: dict[str, Any] = {}
+    timeline = None
+    if args.task and args.task in tasks:
+        cfg = tasks[args.task]
+        assert cfg.task_dir is not None
+        seed_file = cfg.task_dir / "app_seed" / "seed.json"
+        if seed_file.exists():
+            seed_data = json.loads(seed_file.read_text(encoding="utf-8"))
+        timeline = TimelineSpec.from_yaml(cfg.task_dir / "timeline.yaml")
+
+    clock = DualClockController(mode=ClockMode.LIVE)
+    tape = EventTapeRecorder(clock=clock)
+    trig = TriggerEngine(timeline=timeline, clock=clock, tape=tape) if timeline else None
+    runtime = LiveSuiteRuntime(seed=seed_data, tape=tape, trigger_engine=trig)
+    url = await runtime.start(host=args.host, port=args.port)
+    print(f"LiveSuite Enterprise Workspace running at: {url} (Ctrl+C to stop)")
+    try:
+        while True:
+            await asyncio.sleep(1.0)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        await runtime.stop()
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="liveos", description="LiveOS-Bench Real-Time Full-Duplex CUA Benchmark CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_list = sub.add_parser("list", help="List implemented tasks and 80-task blueprint status")
+    p_list.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
+
+    p_verify = sub.add_parser("verify", help="Run Dual-Oracle CI Admission Gate (Gate A + Gate B + Frozen RTSR)")
+    p_verify.add_argument("--task", action="append", help="Specific task ID(s) (default: all)")
+    p_verify.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
+    p_verify.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
+    p_verify.add_argument("--gate-a-runs", type=int, default=3)
+    p_verify.add_argument("--headed", action="store_true")
+    p_verify.add_argument("--report-out", type=Path, default=None)
+
+    p_run = sub.add_parser("run", help="Run a single task episode with an agent or oracle")
+    p_run.add_argument("--task", required=True, help="Task ID")
+    p_run.add_argument("--agent", default="live_oracle", help="Agent adapter name")
+    clock_grp = p_run.add_mutually_exclusive_group()
+    clock_grp.add_argument("--live-clock", action="store_true", default=True)
+    clock_grp.add_argument("--freeze-clock", action="store_true", default=False)
+    p_run.add_argument("--headed", action="store_true")
+    p_run.add_argument("--macos-tts", action="store_true")
+    p_run.add_argument("--dry-run", action="store_true")
+    p_run.add_argument("--fps", type=float, default=4.0)
+    p_run.add_argument("--endpoint", type=str, default=None)
+    p_run.add_argument("--model", type=str, default="deepseek-v4.1-flash")
+    p_run.add_argument("--api-base", type=str, default="https://api.openai.com/v1")
+    p_run.add_argument("--api-key", type=str, default=None)
+    p_run.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
+    p_run.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
+
+    p_bench = sub.add_parser("benchmark", help="Run Dual-Clock (--live-clock vs --freeze-clock) RTSR benchmark")
+    p_bench.add_argument("--agent", default="slow_turn_breaker")
+    p_bench.add_argument("--task", action="append", help="Optional subset of task IDs")
+    p_bench.add_argument("--headed", action="store_true")
+    p_bench.add_argument("--macos-tts", action="store_true")
+    p_bench.add_argument("--model", type=str, default="deepseek-v4.1-flash")
+    p_bench.add_argument("--api-base", type=str, default="https://api.openai.com/v1")
+    p_bench.add_argument("--api-key", type=str, default=None)
+    p_bench.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
+    p_bench.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
+    p_bench.add_argument("--out", type=Path, default=None)
+
+    sub.add_parser("check-mac-bridge", help="Check macOS Skydive.app + BlackHole 2ch host bridge readiness")
+
+    p_serve = sub.add_parser("serve", help="Launch interactive LiveSuite desktop workspace in browser")
+    p_serve.add_argument("--task", default="dim1_erp_row_shift_01")
+    p_serve.add_argument("--host", default="127.0.0.1")
+    p_serve.add_argument("--port", type=int, default=8765)
+    p_serve.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
+
+    args = parser.parse_args(argv)
+
+    if args.cmd == "list":
+        return _cmd_list(args)
+    if args.cmd == "check-mac-bridge":
+        return _cmd_check_mac_bridge(args)
+    if args.cmd == "verify":
+        reports = asyncio.run(
+            verify_tasks_batch(
+                task_ids=args.task,
+                tasks_dir=args.tasks_dir,
+                runs_dir=args.runs_dir,
+                gate_a_runs=args.gate_a_runs,
+                headless=not args.headed,
+            )
+        )
+        print_gate_table(reports)
+        if args.report_out:
+            args.report_out.parent.mkdir(parents=True, exist_ok=True)
+            args.report_out.write_text(
+                json.dumps([r.model_dump() for r in reports], ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        return 0 if all(r.admitted for r in reports) else 1
+    if args.cmd == "run":
+        return asyncio.run(_run_single(args))
+    if args.cmd == "benchmark":
+        return asyncio.run(_run_benchmark(args))
+    if args.cmd == "serve":
+        return asyncio.run(_run_serve(args))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

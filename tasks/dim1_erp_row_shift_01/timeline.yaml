@@ -1,0 +1,40 @@
+# LiveOS-Bench Timeline — Dimension I Golden Seed (01)
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+#
+# Physical-vs-virtual time clarity:
+#   - `row_jump_on_approach` fires only when BOTH virtual time has reached 900ms
+#     AND the cursor is near row:ORD-8821. In --live-clock the slow turn-based
+#     oracle thinks 2400ms of real time so virtual time >= 900ms by the time its
+#     cursor approaches the row -> the row shifts and its stale snapshot coords
+#     produce an authentic Stale-Click. In --freeze-clock the think() window
+#     freezes virtual time below 900ms so the row does NOT shift during dispatch.
+#   - `transient_verify_toast` lasts 850ms: it expires during a live think()
+#     window but stays frozen (still visible) during a frozen think() window.
+#   - `submit_render_lag` delays the submit response 1100ms (fires on every click).
+
+initial_instruction:
+  text: "看左侧终端日志里的加急单号 ORD-8821，在右侧调度台把它的数量改成 18，填入右上角闪现的安全校验码并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "row_jump_on_approach"
+    when: "elapsed_ms(ms=900) and cursor_near(target='row:ORD-8821', radius_px=110)"
+    effect: "inject_top_order_row(order_id='ORD-9904', vendor='Urgent Flash Ltd', qty=99, amount=45000)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "transient_verify_toast"
+    when: "field_changed(target='ORD-8821.qty', val='18')"
+    effect: "show_transient_toast(title='安全校验码', message='本次提交动态码: 7392', code='7392', duration_ms=850)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "submit_render_lag"
+    when: "element_clicked(target='btn:submit_order')"
+    effect: "delay_response(ms=1100, target='btn:submit_order')"
+    once: false
+    cooldown_ms: 0
+
+ambient_streams: []

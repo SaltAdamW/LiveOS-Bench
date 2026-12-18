@@ -1,0 +1,33 @@
+# LiveOS-Bench Timeline — Dimension IV Golden Seed (01)
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+#
+# Physical-vs-virtual time clarity:
+#   - Two `push_stream_frames` waves (25 + 25 = 50 frames) flood the pulseboard
+#     telemetry stream at 450ms and 1100ms.
+#   - In --live-clock the slow turn-based oracle's think(2400) lets virtual time
+#     pass these thresholds, so its fixed sliding-window buffer (max_context_frames
+#     = 15) evicts the early "exclude test merchant" rule -> Cross-Task Drift
+#     (includes MON-103 -> 1610 instead of 660).
+#   - In --freeze-clock virtual time stays below 450ms during think(), so the
+#     stream has NOT washed when the oracle reads and computes -> 660.
+
+initial_instruction:
+  text: "记住汇总规则：只统计华东区、毛利低于12%且非测试商户的异常单损失总和与单号，监控流刷新完后填到右侧表格汇总框并提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "telemetry_stream_wash"
+    when: "elapsed_ms(ms=450)"
+    effect: "push_stream_frames(app='pulseboard', count=25)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "second_wave_wash"
+    when: "elapsed_ms(ms=1100)"
+    effect: "push_stream_frames(app='pulseboard', count=25)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

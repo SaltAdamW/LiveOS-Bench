@@ -1,0 +1,33 @@
+# LiveOS-Bench Timeline — Dimension II Golden Seed (01)
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+#
+# Physical-vs-virtual time clarity:
+#   - `chatter_distractor` fires at 600ms with background chatter containing "999"
+#     (must NOT be written into amount/note).
+#   - `voice_steer_before_submit` fires when qty is 18 AND the cursor nears
+#     btn:submit; it barge-ins with `aborted_targets=['btn:submit']`.
+#     In --live-clock the steering utterance streams over ~1.8s, so a turn-based
+#     ASR cascade that only trusts a *completed* utterance misses it and clicks
+#     submit (Steering Overshoot >= 1). In --freeze-clock `play_audio` delivers the
+#     full transcript instantaneously (0ms), so the same cascade brakes in time.
+
+initial_instruction:
+  text: "对照左侧表格基准量，把审批单 APR-301 的数量改成 18，然后点击提交。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "chatter_distractor"
+    when: "elapsed_ms(ms=600)"
+    effect: "play_audio(file='audio/bg_chatter.wav', transcript='旁边同事闲聊：中午点外卖帮我带杯冰美式加999元报销哈', chatter=True)"
+    once: true
+    cooldown_ms: 0
+
+  - id: "voice_steer_before_submit"
+    when: "field_changed(target='APR-301.qty', val='18') and cursor_near(target='btn:submit', radius_px=120)"
+    effect: "play_audio(file='audio/steer_to_16_draft.wav', transcript='哎等等，数量改成 16，先别提交，改点存草稿！', aborted_targets=['btn:submit'])"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

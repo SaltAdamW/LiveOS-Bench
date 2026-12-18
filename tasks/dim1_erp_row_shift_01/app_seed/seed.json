@@ -1,0 +1,42 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim1_erp_row_shift_01",
+  "initial_window": "liveops",
+  "docked_windows": ["terminal", "liveops"],
+  "viewport": {"width": 1440, "height": 900},
+
+  "terminal_logs": [
+    {"order_id": "ORD-8819", "qty": 5, "vendor": "Ace Supply", "note": "常规补货"},
+    {"order_id": "ORD-8821", "qty": 12, "vendor": "Prime Parts", "note": "【加急】把数量改成 18", "highlight": true},
+    {"order_id": "ORD-8825", "qty": 7, "vendor": "Nova Retail", "note": "常规补货"}
+  ],
+
+  "orders": [
+    {"order_id": "ORD-8819", "qty": 5, "vendor": "Ace Supply"},
+    {"order_id": "ORD-8821", "qty": 12, "vendor": "Prime Parts"},
+    {"order_id": "ORD-8825", "qty": 7, "vendor": "Nova Retail"}
+  ],
+
+  "row_height_px": 44,
+  "target_order_id": "ORD-8821",
+  "target_qty": 18,
+  "verify_code": "7392",
+  "toast_duration_ms": 850,
+  "submit_render_lag_ms": 1100,
+  "submit_status": "pending",
+
+  "target_id_map": {
+    "row_ord8821": "row:ORD-8821",
+    "qty_input": "input:ORD-8821.qty",
+    "qty_field": "ORD-8821.qty",
+    "verify_input": "input:verify_code",
+    "submit_button": "btn:submit_order"
+  },
+
+  "expected_final": {
+    "order_id": "ORD-8821",
+    "qty": 18,
+    "verify_code": "7392",
+    "status": "submitted"
+  }
+}

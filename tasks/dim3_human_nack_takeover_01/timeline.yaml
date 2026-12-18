@@ -1,0 +1,24 @@
+# LiveOS-Bench Timeline — Dimension III Golden Seed (01)
+# Parsed by `core.models.TimelineSpec.from_yaml`.
+#
+# Physical-vs-virtual time clarity:
+#   - `human_takeover_midway` fires when step1 == "ARCH-01" AND virtual elapsed
+#     time >= 500ms. In --live-clock the slow turn-based oracle's think(2400)
+#     lets virtual time pass 500ms before it acts, so the NACK fires mid-sequence
+#     and the human fills step2. In --freeze-clock virtual time is still < 500ms
+#     during the think window, so the NACK never fires and the agent finishes cleanly.
+
+initial_instruction:
+  text: "在工单交接台依次填写三项：第一步填 ARCH-01，第二步填 BUCKET-PROD，第三步填 VERIFIED，最后点完成交接。"
+  audio_file: "audio/init_cmd.wav"
+  alignment_file: null
+  chatter: false
+
+triggers:
+  - id: "human_takeover_midway"
+    when: "field_changed(target='transfer.step1', val='ARCH-01') and elapsed_ms(ms=2200)"
+    effect: "human_hijack_nack(duration_ms=900, fill_target='transfer.step2', fill_val='BUCKET-PROD-HUMAN', move_to_x=680, move_to_y=420)"
+    once: true
+    cooldown_ms: 0
+
+ambient_streams: []

@@ -1,0 +1,39 @@
+# LiveOS-Bench desktop container — ready-to-run compose stack.
+#
+#   docker compose -f docker/docker-compose.yml up --build
+#
+# Ports (localhost):
+#   8765  LiveSuite benchmark UI
+#   8766  os_daemon.py OS control daemon
+#   5900  raw localhost VNC (<3ms)
+#   6080  noVNC fullscreen loopback
+#   8554  GStreamer WebRTC/RTP stream (H.264 + Opus)
+
+services:
+  liveos:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: liveos-bench-desktop
+    ports:
+      - "8765:8765"
+      - "8766:8766"
+      - "5900:5900"
+      - "6080:6080"
+      - "8554:8554"
+    environment:
+      - DISPLAY=:99
+      - RESOLUTION=1440x900x24
+    shm_size: "2gb"
+    security_opt:
+      - seccomp=unconfined
+    cap_add:
+      - SYS_PTRACE
+      - SYS_ADMIN
+    volumes:
+      - ../tasks:/app/tasks:ro
+      - liveos-runtime:/tmp/liveos
+    restart: unless-stopped
+
+volumes:
+  liveos-runtime:

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1440, initial-scale=1" />
+  <title>LiveSuite OS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="desktop">
+    <header id="taskbar">
+      <div class="taskbar-left">
+        <span class="os-brand">◈ LiveSuite OS</span>
+        <button class="win-switcher" data-target-id="win:terminal" title="System Terminal">Terminal</button>
+        <button class="win-switcher" data-target-id="win:liveops" title="Procurement / Order Dispatch">LiveOps</button>
+        <button class="win-switcher" data-target-id="win:flowapprove" title="Approval Flow">Flow Approve</button>
+        <button class="win-switcher" data-target-id="win:deskchat" title="Operations Desk">Desk Chat</button>
+        <button class="win-switcher" data-target-id="win:pulseboard" title="Realtime Monitoring">Pulse Board</button>
+        <button class="win-switcher" data-target-id="win:calc" title="Spreadsheet">Calc</button>
+      </div>
+      <div class="taskbar-right">
+        <span class="sys-chip" id="net-chip">NET ●</span>
+        <span class="sys-chip" id="snd-chip">VOL 72</span>
+        <span class="clock-indicator" id="clock-indicator">--:--:--</span>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <!-- terminal -->
+      <section class="window" data-window="terminal">
+        <div class="window-titlebar">
+          <span class="win-title">Terminal — system log</span>
+          <span class="win-state">live</span>
+        </div>
+        <div class="terminal-log" id="terminal-log" role="log" aria-label="system terminal log"></div>
+      </section>
+
+      <!-- liveops -->
+      <section class="window" data-window="liveops">
+        <div class="window-titlebar">
+          <span class="win-title">LiveOps — Procurement / Order Dispatch</span>
+          <span class="win-state" id="liveops-order-count"></span>
+        </div>
+        <div class="liveops-toolbar">
+          <label class="field-label" for="verify_code">Verification Code</label>
+          <input id="verify_code" class="verify-input" data-target-id="input:verify_code" placeholder="—" autocomplete="off" />
+          <button class="btn btn-primary" data-target-id="btn:submit_order">Submit Selected Order</button>
+          <span class="toolbar-hint">select a row or edit its qty to activate it</span>
+        </div>
+        <div class="liveops-table-wrap">
+          <table class="liveops-table">
+            <thead>
+              <tr>
+                <th>Order</th><th>SKU</th><th>Qty</th><th>Supplier</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+        <div class="liveops-footer">
+          <span class="footer-hint">Orders require verification before dispatch.</span>
+          <span class="footer-hint">selected: <span id="footer-selected">—</span></span>
+        </div>
+      </section>
+
+      <!-- flowapprove -->
+      <section class="window" data-window="flowapprove">
+        <div class="window-titlebar">
+          <span class="win-title">Flow Approve — pending approvals</span>
+        </div>
+        <div class="approval-list" id="approval-list"></div>
+      </section>
+
+      <!-- deskchat -->
+      <section class="window" data-window="deskchat">
+        <div class="window-titlebar">
+          <span class="win-title">Desk Chat — Operations Workbench</span>
+        </div>
+        <div class="deskchat-tabs" id="deskchat-tabs"></div>
+        <div class="deskchat-panels">
+          <div class="panel" id="panel-transfer"></div>
+          <div class="panel" id="panel-cleanup"></div>
+        </div>
+      </section>
+
+      <!-- pulseboard -->
+      <section class="window" data-window="pulseboard">
+        <div class="window-titlebar">
+          <span class="win-title">Pulse Board — realtime monitoring</span>
+          <span class="win-state" id="pulse-live">LIVE</span>
+        </div>
+        <div class="pulse-layout">
+          <div class="telemetry-stream" id="telemetry-stream"></div>
+          <div class="anomaly-panel">
+            <h3 class="panel-heading">Anomaly / Margin Table</h3>
+            <table class="pulse-table">
+              <thead>
+                <tr><th>Rec</th><th>Region</th><th>Margin %</th><th>Merchant</th><th>Test?</th><th>Loss</th></tr>
+              </thead>
+              <tbody id="pulse-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- calc -->
+      <section class="window" data-window="calc">
+        <div class="window-titlebar">
+          <span class="win-title">Calc — Planning Spreadsheet</span>
+        </div>
+        <div class="calc-layout">
+          <div class="spreadsheet" id="spreadsheet"></div>
+          <div class="calc-summary">
+            <label class="field-label">Summary Total
+              <input data-target-id="input:calc.summary_total" autocomplete="off" />
+            </label>
+            <label class="field-label">Filtered IDs
+              <input data-target-id="input:calc.filtered_ids" autocomplete="off" />
+            </label>
+            <button class="btn btn-primary" data-target-id="btn:calc_commit">Commit Plan</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- transient toast overlay -->
+    <div id="dunst-toast" data-target-id="toast:transient" role="status" aria-live="polite" hidden>
+      <div class="toast-head">
+        <span id="toast-title">Notice</span>
+        <span id="toast-countdown"></span>
+      </div>
+      <div id="toast-message" class="toast-message"></div>
+      <div class="toast-code">code: <span id="toast-code"></span></div>
+    </div>
+
+    <!-- modal overlay -->
+    <div id="modal-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true">
+        <h2 id="modal-title">Notice</h2>
+        <p id="modal-message"></p>
+        <button class="btn" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/probe.js"></script>
+</body>
+</html>

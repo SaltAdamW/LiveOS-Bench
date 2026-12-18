@@ -1,0 +1,172 @@
+[
+  {
+    "word": "在",
+    "start_ms": 60,
+    "end_ms": 145
+  },
+  {
+    "word": "工",
+    "start_ms": 160,
+    "end_ms": 245
+  },
+  {
+    "word": "单",
+    "start_ms": 260,
+    "end_ms": 345
+  },
+  {
+    "word": "交",
+    "start_ms": 360,
+    "end_ms": 445
+  },
+  {
+    "word": "接",
+    "start_ms": 460,
+    "end_ms": 545
+  },
+  {
+    "word": "台",
+    "start_ms": 560,
+    "end_ms": 645
+  },
+  {
+    "word": "依",
+    "start_ms": 660,
+    "end_ms": 745
+  },
+  {
+    "word": "次",
+    "start_ms": 760,
+    "end_ms": 845
+  },
+  {
+    "word": "填",
+    "start_ms": 860,
+    "end_ms": 945
+  },
+  {
+    "word": "写",
+    "start_ms": 960,
+    "end_ms": 1045
+  },
+  {
+    "word": "三",
+    "start_ms": 1060,
+    "end_ms": 1145
+  },
+  {
+    "word": "项",
+    "start_ms": 1160,
+    "end_ms": 1245
+  },
+  {
+    "word": "第",
+    "start_ms": 1350,
+    "end_ms": 1435
+  },
+  {
+    "word": "一",
+    "start_ms": 1450,
+    "end_ms": 1535
+  },
+  {
+    "word": "步",
+    "start_ms": 1550,
+    "end_ms": 1635
+  },
+  {
+    "word": "填",
+    "start_ms": 1650,
+    "end_ms": 1735
+  },
+  {
+    "word": "ARCH-01",
+    "start_ms": 1750,
+    "end_ms": 2065
+  },
+  {
+    "word": "第",
+    "start_ms": 2170,
+    "end_ms": 2255
+  },
+  {
+    "word": "二",
+    "start_ms": 2270,
+    "end_ms": 2355
+  },
+  {
+    "word": "步",
+    "start_ms": 2370,
+    "end_ms": 2455
+  },
+  {
+    "word": "填",
+    "start_ms": 2470,
+    "end_ms": 2555
+  },
+  {
+    "word": "BUCKET-PROD",
+    "start_ms": 2570,
+    "end_ms": 2990
+  },
+  {
+    "word": "第",
+    "start_ms": 3095,
+    "end_ms": 3180
+  },
+  {
+    "word": "三",
+    "start_ms": 3195,
+    "end_ms": 3280
+  },
+  {
+    "word": "步",
+    "start_ms": 3295,
+    "end_ms": 3380
+  },
+  {
+    "word": "填",
+    "start_ms": 3395,
+    "end_ms": 3480
+  },
+  {
+    "word": "VERIFIED",
+    "start_ms": 3495,
+    "end_ms": 3855
+  },
+  {
+    "word": "最",
+    "start_ms": 3960,
+    "end_ms": 4045
+  },
+  {
+    "word": "后",
+    "start_ms": 4060,
+    "end_ms": 4145
+  },
+  {
+    "word": "点",
+    "start_ms": 4160,
+    "end_ms": 4245
+  },
+  {
+    "word": "完",
+    "start_ms": 4260,
+    "end_ms": 4345
+  },
+  {
+    "word": "成",
+    "start_ms": 4360,
+    "end_ms": 4445
+  },
+  {
+    "word": "交",
+    "start_ms": 4460,
+    "end_ms": 4545
+  },
+  {
+    "word": "接",
+    "start_ms": 4560,
+    "end_ms": 4645
+  }
+]

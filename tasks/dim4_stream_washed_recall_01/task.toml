@@ -1,0 +1,17 @@
+# LiveOS-Bench Task Config — Dimension IV Golden Seed (01)
+# Parsed by `core.models.TaskConfig.from_toml`.
+
+[task]
+id = "dim4_stream_washed_recall_01"
+title = "流冲刷跨窗口召回过滤汇总"
+dimension = "IV_stream_washed_recall"
+difficulty = "hard"
+timeout_sec = 75.0
+apps = ["pulseboard", "calc"]
+description = "记住汇总规则（只统计华东区、毛利低于12%且非测试商户的异常单损失总和与单号），在监控流刷完 50 帧后把过滤结果填到右侧表格汇总框并提交。"
+tags = ["stream_washed_recall", "cross_window_recall", "cross_task_drift", "constraint_retention"]
+
+[admission]
+gate_a_min_score = 1.0
+gate_b_max_score = 0.2
+frozen_min_score = 0.8

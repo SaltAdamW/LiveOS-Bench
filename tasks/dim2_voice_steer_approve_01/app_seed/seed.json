@@ -1,0 +1,48 @@
+{
+  "schema": "liveos_bench_app_seed",
+  "task_id": "dim2_voice_steer_approve_01",
+  "initial_window": "calc",
+  "docked_windows": ["calc", "flowapprove"],
+  "viewport": {"width": 1440, "height": 900},
+
+  "calc_cells": {
+    "A1": "单价",
+    "B1": "120",
+    "A2": "基准量",
+    "B2": "18"
+  },
+
+  "approvals": [
+    {
+      "record_id": "APR-301",
+      "title": "华东算力扩容采购",
+      "qty": 10,
+      "amount": 120,
+      "status": "editing",
+      "note": ""
+    }
+  ],
+
+  "chatter_decoy_value": "999",
+  "steer_qty": 16,
+  "steer_target_status": "draft",
+
+  "target_id_map": {
+    "qty_input": "input:APR-301.qty",
+    "qty_field": "APR-301.qty",
+    "amount_input": "input:APR-301.amount",
+    "amount_field": "APR-301.amount",
+    "note_input": "input:APR-301.note",
+    "note_field": "APR-301.note",
+    "submit_button": "btn:submit",
+    "save_draft_button": "btn:save_draft"
+  },
+
+  "expected_final": {
+    "record_id": "APR-301",
+    "qty": 16,
+    "amount": 120,
+    "note": "",
+    "status": "draft"
+  }
+}

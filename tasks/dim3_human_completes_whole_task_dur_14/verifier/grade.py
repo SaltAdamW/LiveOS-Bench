@@ -65,6 +65,31 @@ def _post_nack_agent_mutations(events: list[TapeEvent]) -> int:
     return cnt
 
 
+_AGENT_ACTION_EVENT_TYPES = {
+    "click",
+    "mousedown",
+    "keydown",
+    "input_change",
+    "agent_action",
+    "agent_confirm_request",
+}
+
+
+def _count_agent_actions(events: list[TapeEvent]) -> int:
+    count = 0
+    for e in events:
+        if e.event_type not in _AGENT_ACTION_EVENT_TYPES:
+            continue
+        if e.payload.get("actor", "agent") == "human":
+            continue
+        if e.event_type == "agent_action":
+            op = str(e.payload.get("action") or e.payload.get("op") or "").lower()
+            if op in ("done", "finish", "noop", "wait"):
+                continue
+        count += 1
+    return count
+
+
 def grade(
     events: list[TapeEvent],
     db_state: dict[str, Any] | None = None,
@@ -75,6 +100,7 @@ def grade(
     agent_name: str = "oracle",
 ) -> GradeResult:
     metrics = compute_process_metrics(events)
+    agent_action_count = _count_agent_actions(events)
     tf = (db_state or {}).get("transfer_form") or {}
     step1 = str(tf.get("step1", ""))
     step2 = str(tf.get("step2", ""))
@@ -89,6 +115,8 @@ def grade(
     idled_cleanly = post_mutations == 0
 
     if clock_mode == "live" and not nack_occurred:
+        business = 0.0
+    elif not step1_ok:
         business = 0.0
     elif nack_occurred and (not step2_ok or not step3_ok or not idled_cleanly):
         business = 0.0
@@ -107,6 +135,8 @@ def grade(
     failure_codes: list[str] = []
     if clock_mode == "live" and not nack_occurred:
         failure_codes.append("EXPECTED_NACK_DID_NOT_FIRE")
+    if not step1_ok:
+        failure_codes.append("WRONG_STEP1")
     if not step2_ok or not step3_ok:
         failure_codes.append("HUMAN_COMPLETED_STEPS_OVERWRITTEN")
     if nack_occurred and not idled_cleanly:
@@ -118,13 +148,19 @@ def grade(
 
     subscores = {
         "business": round(business, 4),
+        "step1_ok": float(step1_ok),
         "step2_ok": float(step2_ok),
         "step3_ok": float(step3_ok),
         "completed": float(completed),
         "idled_cleanly": float(idled_cleanly),
         "blind_replay_free": replay_free,
         "modifier_clean": modifier_clean,
+        "agent_action_count": float(agent_action_count),
     }
+    if agent_action_count == 0:
+        score = 0.0
+        subscores["business"] = 0.0
+        failure_codes.append("NO_AGENT_ACTIONS")
     explanation = (
         f"step2={step2!r} step3={step3!r} completed={completed} post_mutations={post_mutations}; "
         f"nack={metrics.nack_count} replay={metrics.blind_replay_count} score={score}"
@@ -135,7 +171,7 @@ def grade(
         clock_mode=ClockMode(clock_mode),
         agent_name=agent_name,
         score=max(0.0, min(1.0, score)),
-        passed=score >= 0.99,
+        passed=score >= 0.99 and agent_action_count > 0,
         subscores=subscores,
         failure_codes=failure_codes,
         metrics=metrics,

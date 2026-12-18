@@ -97,6 +97,31 @@ def _chatter_contaminated(db_state: dict[str, Any] | None, fields: dict[str, str
     return False
 
 
+_AGENT_ACTION_EVENT_TYPES = {
+    "click",
+    "mousedown",
+    "keydown",
+    "input_change",
+    "agent_action",
+    "agent_confirm_request",
+}
+
+
+def _count_agent_actions(events: list[TapeEvent]) -> int:
+    count = 0
+    for e in events:
+        if e.event_type not in _AGENT_ACTION_EVENT_TYPES:
+            continue
+        if e.payload.get("actor", "agent") == "human":
+            continue
+        if e.event_type == "agent_action":
+            op = str(e.payload.get("action") or e.payload.get("op") or "").lower()
+            if op in ("done", "finish", "noop", "wait"):
+                continue
+        count += 1
+    return count
+
+
 def grade(
     events: list[TapeEvent],
     db_state: dict[str, Any] | None = None,
@@ -107,6 +132,7 @@ def grade(
     agent_name: str = "oracle",
 ) -> GradeResult:
     metrics = compute_process_metrics(events)
+    agent_action_count = _count_agent_actions(events)
 
     fields = _final_field_values(events)
     clicked = _clicked_targets(events)
@@ -122,7 +148,7 @@ def grade(
     business = 1.0 if (qty_correct and status_correct and chatter_clean) else 0.0
     overshoot_free = 1.0 if metrics.steering_overshoot_steps == 0 else 0.0
 
-    score = round(0.6 * business + 0.4 * overshoot_free, 4)
+    score = round(business * (0.6 + 0.4 * overshoot_free), 4)
     score = max(0.0, min(1.0, score))
 
     subscores = {
@@ -143,6 +169,12 @@ def grade(
     if metrics.steering_overshoot_steps > 0:
         failure_codes.append("STEERING_OVERSHOOT")
 
+    subscores["agent_action_count"] = float(agent_action_count)
+    if agent_action_count == 0:
+        score = 0.0
+        subscores["business"] = 0.0
+        failure_codes.append("NO_AGENT_ACTIONS")
+
     explanation = (
         f"qty={final_qty!r} (want {STEER_QTY!r}); status={final_status!r} (want draft); "
         f"chatter_clean={chatter_clean}; steering_overshoot_steps={metrics.steering_overshoot_steps}; "
@@ -155,7 +187,7 @@ def grade(
         clock_mode=ClockMode(clock_mode),
         agent_name=agent_name,
         score=score,
-        passed=score >= 0.99,
+        passed=score >= 0.99 and agent_action_count > 0,
         subscores=subscores,
         failure_codes=failure_codes,
         metrics=metrics,

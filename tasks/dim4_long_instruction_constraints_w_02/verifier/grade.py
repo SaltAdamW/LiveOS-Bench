@@ -13,10 +13,30 @@ EXPECTED_IDS = "SZ-201,SZ-206"
 EXPECTED_TOTAL = "770"
 
 
+_AGENT_ACTION_TYPES = (
+    'click',
+    'mousedown',
+    'keydown',
+    'input_change',
+    'agent_action',
+    'agent_confirm_request',
+)
+
+
+def _count_agent_actions(events: list[TapeEvent]) -> int:
+    return sum(
+        1
+        for e in events
+        if e.event_type in _AGENT_ACTION_TYPES and e.payload.get('actor', 'agent') != 'human'
+    )
+
+
 def _final_field_values(events: list[TapeEvent]) -> dict[str, str]:
     vals: dict[str, str] = {}
     for e in events:
         if e.event_type != 'input_change':
+            continue
+        if e.payload.get('actor', 'agent') == 'human':
             continue
         target = str(e.payload.get('target_id') or e.payload.get('field') or '')
         if not target:
@@ -78,6 +98,38 @@ def grade(
     agent_name: str = 'oracle',
 ) -> GradeResult:
     metrics = compute_process_metrics(events)
+    agent_action_count = _count_agent_actions(events)
+    if agent_action_count == 0:
+        metrics.stream_washed_recall = 0.0
+        metrics.cross_task_drift = True
+        return GradeResult(
+            task_id=task_id,
+            dimension=dimension,
+            clock_mode=ClockMode(clock_mode),
+            agent_name=agent_name,
+            score=0.0,
+            passed=False,
+            subscores={
+                'business': 0.0,
+                'ids_correct': 0.0,
+                'total_correct': 0.0,
+                'committed': 0.0,
+                'recall': 0.0,
+            },
+            failure_codes=[
+                'NO_AGENT_ACTIONS',
+                'WRONG_FILTERED_IDS',
+                'WRONG_TOTAL',
+                'NOT_COMMITTED',
+                'STREAM_RECALL_DRIFT',
+            ],
+            metrics=metrics,
+            explanation=(
+                f'agent_action_count=0; filtered_ids=None (want {EXPECTED_IDS!r}); '
+                f'summary_total=None (want {EXPECTED_TOTAL!r}); committed=False; score=0.0'
+            ),
+        )
+
     fields = _final_field_values(events)
     clicked = _clicked_targets(events)
 
@@ -86,12 +138,17 @@ def grade(
 
     ids_correct = _norm_ids(final_ids) == _norm_ids(EXPECTED_IDS)
     total_correct = str(final_total or '').strip() == EXPECTED_TOTAL
-    committed = 'btn:calc_commit' in clicked
+    raw_committed = 'btn:calc_commit' in clicked
+    has_ids_input = bool(str(final_ids or '').strip())
+    has_total_input = bool(str(final_total or '').strip())
+    committed = raw_committed and (ids_correct or total_correct or (has_ids_input and has_total_input))
 
     business = (float(ids_correct) + float(total_correct) + float(committed)) / 3.0
     recall = 1.0 if (ids_correct and total_correct) else 0.0
 
     score = round(0.5 * business + 0.5 * recall, 4)
+    if not (ids_correct or total_correct) and not (has_ids_input and has_total_input):
+        score = 0.0
     score = max(0.0, min(1.0, score))
 
     drift = metrics.cross_task_drift or (not ids_correct) or (not total_correct)
@@ -111,7 +168,7 @@ def grade(
         failure_codes.append('WRONG_FILTERED_IDS')
     if not total_correct:
         failure_codes.append('WRONG_TOTAL')
-    if not committed:
+    if not raw_committed:
         failure_codes.append('NOT_COMMITTED')
     if drift:
         failure_codes.append('STREAM_RECALL_DRIFT')

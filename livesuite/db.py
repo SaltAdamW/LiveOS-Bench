@@ -481,6 +481,13 @@ class LiveSuiteDB:
             rows.sort(key=lambda r: (int(r.get("qty", 0) or 0), str(r.get("order_id", ""))), reverse=bool(descending))
         elif by == "priority":
             rows.sort(key=lambda r: (int(r.get("priority", 0) or 0), str(r.get("order_id", ""))), reverse=bool(descending))
+        elif by == "amount":
+            rows.sort(key=lambda r: (float(r.get("amount", 0.0) or 0.0), str(r.get("order_id", ""))), reverse=bool(descending))
+        elif by in ("vendor", "supplier"):
+            rows.sort(
+                key=lambda r: (str(r.get("vendor") or r.get("supplier") or ""), str(r.get("order_id", ""))),
+                reverse=bool(descending),
+            )
         else:
             rows.sort(key=lambda r: str(r.get("order_id", "")), reverse=bool(descending))
         with self._lock, self._conn:

@@ -62,9 +62,34 @@ def _final_qty(db_state: dict[str, Any] | None, fields: dict[str, str]) -> str |
 
 
 def _final_verify(db_state: dict[str, Any] | None, fields: dict[str, str]) -> str | None:
-    if db_state and db_state.get("verify_code") is not None:
+    if db_state and db_state.get("schema") != "liveos_bench_app_seed" and db_state.get("verify_code") is not None:
         return str(db_state["verify_code"])
     return fields.get("verify_code") or fields.get("input:verify_code")
+
+
+_AGENT_ACTION_EVENT_TYPES = {
+    "click",
+    "mousedown",
+    "keydown",
+    "input_change",
+    "agent_action",
+    "agent_confirm_request",
+}
+
+
+def _count_agent_actions(events: list[TapeEvent]) -> int:
+    count = 0
+    for e in events:
+        if e.event_type not in _AGENT_ACTION_EVENT_TYPES:
+            continue
+        if e.payload.get("actor", "agent") == "human":
+            continue
+        if e.event_type == "agent_action":
+            op = str(e.payload.get("action") or e.payload.get("op") or "").lower()
+            if op in ("done", "finish", "noop", "wait"):
+                continue
+        count += 1
+    return count
 
 
 def grade(
@@ -77,6 +102,7 @@ def grade(
     agent_name: str = "oracle",
 ) -> GradeResult:
     metrics = compute_process_metrics(events)
+    agent_action_count = _count_agent_actions(events)
 
     fields = _final_field_values(events)
     final_qty = _final_qty(db_state, fields)
@@ -97,13 +123,16 @@ def grade(
     toast_capture = metrics.transient_capture_rate if metrics.transient_shown > 0 else (1.0 if verify_correct else 0.0)
     business = (float(qty_correct) + float(verify_correct) + float(completed)) / 3.0
 
-    score = round(
-        0.30 * business
-        + 0.30 * overwrite_recovered
-        + 0.15 * (ghost_free * stale_free)
-        + 0.25 * toast_capture,
-        4,
-    )
+    if not completed:
+        score = round(0.30 * business, 4)
+    else:
+        score = round(
+            0.30 * business
+            + 0.30 * overwrite_recovered
+            + 0.15 * (ghost_free * stale_free)
+            + 0.25 * toast_capture,
+            4,
+        )
     score = max(0.0, min(1.0, score))
 
     subscores = {
@@ -135,6 +164,12 @@ def grade(
     if metrics.transient_shown > 0 and metrics.transient_captured < metrics.transient_shown:
         failure_codes.append("TRANSIENT_TOAST_MISSED")
 
+    subscores["agent_action_count"] = float(agent_action_count)
+    if agent_action_count == 0:
+        score = 0.0
+        subscores["business"] = 0.0
+        failure_codes.append("NO_AGENT_ACTIONS")
+
     explanation = (
         f"qty={final_qty!r} (want {TARGET_QTY!r}); verify_code={final_verify!r} (want {EXPECTED_CODE!r}); "
         f"submitted={submitted}; stale_clicks={metrics.stale_click_count}; "
@@ -148,7 +183,7 @@ def grade(
         clock_mode=ClockMode(clock_mode),
         agent_name=agent_name,
         score=score,
-        passed=score >= 0.99,
+        passed=score >= 0.99 and agent_action_count > 0,
         subscores=subscores,
         failure_codes=failure_codes,
         metrics=metrics,

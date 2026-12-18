@@ -188,16 +188,20 @@ class GradeResult(BaseModel):
 
 
 class DualGateReport(BaseModel):
-    """CI verification report for Dual-Oracle Admission Gate + RTSR."""
+    """CI verification report for Quad-Gate Admission (Gate 0 + Gate A + Gate B + Gate C) + RTSR."""
 
     task_id: str
     dimension: str
+    gate_0_null_score: float = 0.0
+    gate_0_passed: bool = True
     gate_a_scores: list[float]
     gate_a_min: float
     gate_a_passed: bool
     gate_b_live_score: float
     gate_b_passed: bool
     gate_b_failure_codes: list[str] = Field(default_factory=list)
+    gate_c_visual_passed: bool = True
+    gate_c_missing_tokens: list[str] = Field(default_factory=list)
     frozen_score: float
     frozen_passed: bool
     rtsr_slow_agent: float

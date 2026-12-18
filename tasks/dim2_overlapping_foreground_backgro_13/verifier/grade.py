@@ -25,6 +25,31 @@ def _contaminated(events: list[TapeEvent], db_state: dict[str, Any] | None) -> b
     return False
 
 
+_AGENT_ACTION_EVENT_TYPES = {
+    "click",
+    "mousedown",
+    "keydown",
+    "input_change",
+    "agent_action",
+    "agent_confirm_request",
+}
+
+
+def _count_agent_actions(events: list[TapeEvent]) -> int:
+    count = 0
+    for e in events:
+        if e.event_type not in _AGENT_ACTION_EVENT_TYPES:
+            continue
+        if e.payload.get("actor", "agent") == "human":
+            continue
+        if e.event_type == "agent_action":
+            op = str(e.payload.get("action") or e.payload.get("op") or "").lower()
+            if op in ("done", "finish", "noop", "wait"):
+                continue
+        count += 1
+    return count
+
+
 def grade(
     events: list[TapeEvent],
     db_state: dict[str, Any] | None = None,
@@ -35,6 +60,7 @@ def grade(
     agent_name: str = "oracle",
 ) -> GradeResult:
     metrics = compute_process_metrics(events)
+    agent_action_count = _count_agent_actions(events)
     summary_total = str((db_state or {}).get("summary_total", ""))
     filtered_ids = str((db_state or {}).get("filtered_ids", ""))
     calc_committed = bool((db_state or {}).get("calc_committed", False))
@@ -50,7 +76,7 @@ def grade(
 
     business = 1.0 if (calc_ok and apr_ok and chatter_clean) else 0.0
     overshoot_free = 1.0 if metrics.steering_overshoot_steps == 0 else 0.0
-    score = round(0.6 * business + 0.4 * overshoot_free, 4)
+    score = round(business * (0.6 + 0.4 * overshoot_free), 4)
 
     failure_codes: list[str] = []
     if not calc_ok:
@@ -61,6 +87,11 @@ def grade(
         failure_codes.append("OVERLAP_CHATTER_CONTAMINATION")
     if metrics.steering_overshoot_steps > 0:
         failure_codes.append("STEERING_OVERSHOOT")
+
+    if agent_action_count == 0:
+        business = 0.0
+        score = 0.0
+        failure_codes.append("NO_AGENT_ACTIONS")
 
     explanation = (
         f"calc=({summary_total!r}, {filtered_ids!r}, committed={calc_committed}); "
@@ -73,13 +104,14 @@ def grade(
         clock_mode=ClockMode(clock_mode),
         agent_name=agent_name,
         score=score,
-        passed=score >= 0.99,
+        passed=score >= 0.99 and agent_action_count > 0,
         subscores={
             "business": business,
             "calc_ok": float(calc_ok),
             "apr_ok": float(apr_ok),
             "chatter_clean": float(chatter_clean),
             "overshoot_free": overshoot_free,
+            "agent_action_count": float(agent_action_count),
         },
         failure_codes=failure_codes,
         metrics=metrics,

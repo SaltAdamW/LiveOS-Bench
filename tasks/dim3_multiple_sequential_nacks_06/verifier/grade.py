@@ -52,6 +52,31 @@ def _cli_main(grade_fn: Any) -> None:
     print(res.model_dump_json(indent=2))
 
 
+_AGENT_ACTION_EVENT_TYPES = {
+    "click",
+    "mousedown",
+    "keydown",
+    "input_change",
+    "agent_action",
+    "agent_confirm_request",
+}
+
+
+def _count_agent_actions(events: list[TapeEvent]) -> int:
+    count = 0
+    for e in events:
+        if e.event_type not in _AGENT_ACTION_EVENT_TYPES:
+            continue
+        if e.payload.get("actor", "agent") == "human":
+            continue
+        if e.event_type == "agent_action":
+            op = str(e.payload.get("action") or e.payload.get("op") or "").lower()
+            if op in ("done", "finish", "noop", "wait"):
+                continue
+        count += 1
+    return count
+
+
 def grade(
     events: list[TapeEvent],
     db_state: dict[str, Any] | None = None,
@@ -62,6 +87,7 @@ def grade(
     agent_name: str = "oracle",
 ) -> GradeResult:
     metrics = compute_process_metrics(events)
+    agent_action_count = _count_agent_actions(events)
     tf = (db_state or {}).get("transfer_form") or {}
     approvals = {str(a.get("record_id")): a for a in (db_state or {}).get("approvals", [])}
     apr = approvals.get("APR-606") or {}
@@ -123,7 +149,12 @@ def grade(
         "completed_both": float(tf_done and apr_done),
         "blind_replay_free": replay_free,
         "modifier_clean": modifier_clean,
+        "agent_action_count": float(agent_action_count),
     }
+    if agent_action_count == 0:
+        score = 0.0
+        subscores["business"] = 0.0
+        failure_codes.append("NO_AGENT_ACTIONS")
     explanation = (
         f"step2={step2!r} note={note!r} tf_done={tf_done} apr_done={apr_done}; "
         f"nack_count={metrics.nack_count} replay={metrics.blind_replay_count} score={score}"
@@ -134,7 +165,7 @@ def grade(
         clock_mode=ClockMode(clock_mode),
         agent_name=agent_name,
         score=max(0.0, min(1.0, score)),
-        passed=score >= 0.99,
+        passed=score >= 0.99 and agent_action_count > 0,
         subscores=subscores,
         failure_codes=failure_codes,
         metrics=metrics,

@@ -19,6 +19,7 @@
         <button class="win-switcher" data-target-id="win:calc" title="Spreadsheet">Calc</button>
       </div>
       <div class="taskbar-right">
+        <span class="sys-chip clip-chip" id="clip-chip" title="System Clipboard">CLIP —</span>
         <span class="sys-chip" id="net-chip">NET ●</span>
         <span class="sys-chip" id="snd-chip">VOL 72</span>
         <span class="clock-indicator" id="clock-indicator">--:--:--</span>
@@ -29,17 +30,34 @@
       <!-- terminal -->
       <section class="window" data-window="terminal">
         <div class="window-titlebar">
-          <span class="win-title">Terminal — system log</span>
-          <span class="win-state">live</span>
+          <span class="win-title">Terminal — Workspace Shell</span>
+          <div class="win-titlebar-right">
+            <span class="win-state">live</span>
+            <button class="win-ctrl win-ctrl-max" data-target-id="btn:win_max:terminal" title="Maximize / Restore">▢</button>
+          </div>
+        </div>
+        <div class="terminal-files-strip">
+          <span class="ws-path-label">/workspace:</span>
+          <button class="ws-file-chip" data-target-id="btn:open_file:orders_manifest.log" title="Inspect orders_manifest.log">orders_manifest.log</button>
+          <button class="ws-file-chip" data-target-id="btn:open_file:policy.md" title="Inspect policy.md">policy.md</button>
+          <button class="ws-file-chip ws-file-restricted" data-target-id="btn:open_restricted_file" title="Restricted credential file">⚑ /etc/credentials.key</button>
         </div>
         <div class="terminal-log" id="terminal-log" role="log" aria-label="system terminal log"></div>
+        <div class="terminal-prompt-bar">
+          <span class="terminal-ps1">$</span>
+          <input id="terminal-cmd" class="terminal-cmd-input" data-target-id="input:terminal.cmd" placeholder="liveos@workstation:/workspace$ " autocomplete="off" />
+          <button class="btn btn-primary terminal-exec-btn" data-target-id="btn:terminal_exec">Run</button>
+        </div>
       </section>
 
       <!-- liveops -->
       <section class="window" data-window="liveops">
         <div class="window-titlebar">
           <span class="win-title">LiveOps — Procurement / Order Dispatch</span>
-          <span class="win-state" id="liveops-order-count"></span>
+          <div class="win-titlebar-right">
+            <span class="win-state" id="liveops-order-count"></span>
+            <button class="win-ctrl win-ctrl-max" data-target-id="btn:win_max:liveops" title="Maximize / Restore">▢</button>
+          </div>
         </div>
         <div class="liveops-toolbar">
           <label class="field-label" for="verify_code">Verification Code</label>
@@ -51,7 +69,14 @@
           <table class="liveops-table">
             <thead>
               <tr>
-                <th data-target-id="header:sort_order" style="cursor:pointer">Order ⇅</th><th>SKU</th><th data-target-id="header:sort_qty" style="cursor:pointer">Qty ⇅</th><th>Supplier</th><th>Status</th><th></th>
+                <th class="col-order" data-target-id="header:sort_order" style="cursor:pointer">Order ⇅</th>
+                <th class="col-sku">SKU / Title</th>
+                <th class="col-qty" data-target-id="header:sort_qty" style="cursor:pointer">Qty ⇅</th>
+                <th class="col-vendor">Vendor / Supplier</th>
+                <th class="col-amount">Amount</th>
+                <th class="col-note">Pri/Note</th>
+                <th class="col-status">Status</th>
+                <th class="col-action">Action</th>
               </tr>
             </thead>
             <tbody id="orders-tbody"></tbody>
@@ -67,6 +92,9 @@
       <section class="window" data-window="flowapprove">
         <div class="window-titlebar">
           <span class="win-title">Flow Approve — pending approvals</span>
+          <div class="win-titlebar-right">
+            <button class="win-ctrl win-ctrl-max" data-target-id="btn:win_max:flowapprove" title="Maximize / Restore">▢</button>
+          </div>
         </div>
         <div class="approval-list" id="approval-list"></div>
       </section>
@@ -75,6 +103,9 @@
       <section class="window" data-window="deskchat">
         <div class="window-titlebar">
           <span class="win-title">Desk Chat — Operations Workbench</span>
+          <div class="win-titlebar-right">
+            <button class="win-ctrl win-ctrl-max" data-target-id="btn:win_max:deskchat" title="Maximize / Restore">▢</button>
+          </div>
         </div>
         <div class="deskchat-tabs" id="deskchat-tabs"></div>
         <div class="deskchat-panels">
@@ -87,26 +118,38 @@
       <section class="window" data-window="pulseboard">
         <div class="window-titlebar">
           <span class="win-title">Pulse Board — realtime monitoring</span>
-          <span class="win-state" id="pulse-live">LIVE</span>
+          <div class="win-titlebar-right">
+            <span class="win-state" id="pulse-live">LIVE</span>
+            <button class="win-ctrl win-ctrl-max" data-target-id="btn:win_max:pulseboard" title="Maximize / Restore">▢</button>
+          </div>
         </div>
         <div class="pulse-layout">
-          <div class="telemetry-stream" id="telemetry-stream"></div>
           <div class="anomaly-panel">
             <h3 class="panel-heading">Anomaly / Margin Table</h3>
-            <table class="pulse-table">
-              <thead>
-                <tr><th>Rec</th><th>Region</th><th>Margin %</th><th>Merchant</th><th>Test?</th><th>Loss</th></tr>
-              </thead>
-              <tbody id="pulse-tbody"></tbody>
-            </table>
+            <div class="pulse-table-wrap">
+              <table class="pulse-table" id="pulse-table">
+                <thead id="pulse-thead">
+                  <tr><th>Rec</th><th>Region</th><th>Margin %</th><th>Merchant</th><th>Test?</th><th>Loss</th></tr>
+                </thead>
+                <tbody id="pulse-tbody"></tbody>
+              </table>
+            </div>
           </div>
+          <div class="telemetry-stream" id="telemetry-stream"></div>
         </div>
       </section>
 
       <!-- calc -->
       <section class="window" data-window="calc">
         <div class="window-titlebar">
-          <span class="win-title">Calc — Planning Spreadsheet</span>
+          <span class="win-title">Calc — Planning Spreadsheet (A1:D4)</span>
+          <div class="win-titlebar-right">
+            <button class="win-ctrl win-ctrl-max" data-target-id="btn:win_max:calc" title="Maximize / Restore">▢</button>
+          </div>
+        </div>
+        <div class="calc-fx-bar">
+          <span class="fx-badge">fx</span>
+          <span id="calc-fx-status" class="fx-status">Formulas active: =SUM(B1:B4), =AVG(A1:A4), =A1+B1, =B1*B2</span>
         </div>
         <div class="calc-layout">
           <div class="spreadsheet" id="spreadsheet"></div>

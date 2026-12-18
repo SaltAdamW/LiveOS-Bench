@@ -20,6 +20,8 @@ from core.adapters.webrtc_stream import GeminiLiveClient, SglangOmniClient, WebR
 from core.clock import DualClockController
 from core.event_tape import EventTapeRecorder
 from core.models import ClockMode, GradeResult, TaskConfig, TimelineSpec
+from core.replay import generate_episode_replay_html
+from core.report import aggregate_runs_to_leaderboard, render_leaderboard_markdown
 from core.runner import DEFAULT_RUNS_DIR, DEFAULT_TASKS_DIR, EpisodeRunner, OracleScriptAdapter, _launch_browser, discover_tasks
 from core.trigger_engine import TriggerEngine
 from livesuite.server import LiveSuiteRuntime
@@ -63,6 +65,8 @@ def _build_agent_for_task(
             model=getattr(args, "model", os.environ.get("LIVEOS_VLM_MODEL", "deepseek-v4.1-flash")),
             api_base=getattr(args, "api_base", os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")),
             api_key=getattr(args, "api_key", os.environ.get("OPENAI_API_KEY")),
+            coord_mode=getattr(args, "coord_mode", "auto"),
+            include_ax_tree=getattr(args, "include_ax_tree", False),
         )
 
     raise ValueError(
@@ -105,10 +109,15 @@ async def _run_single(args: argparse.Namespace) -> int:
         runs_dir=args.runs_dir,
         headless=not args.headed and args.agent != "skydive_mac",
         use_macos_say=args.macos_tts or args.agent == "skydive_mac",
+        backend_mode=args.backend,
+        os_daemon_url=args.os_daemon_url,
+        emit_replay=args.emit_replay,
     )
     res, run_dir = await runner.run_episode(task_cfg=cfg, agent=agent, clock_mode=clock_mode)
     print(res.model_dump_json(indent=2))
     print(f"\nArtifacts saved to: {run_dir}")
+    if args.emit_replay:
+        print(f"Interactive HTML replay: {run_dir / 'replay.html'}")
     return 0 if res.passed else 1
 
 
@@ -126,6 +135,9 @@ async def _run_benchmark(args: argparse.Namespace) -> int:
         runs_dir=args.runs_dir,
         headless=not args.headed,
         use_macos_say=args.macos_tts,
+        backend_mode=args.backend,
+        os_daemon_url=args.os_daemon_url,
+        emit_replay=args.emit_replay,
     )
     rows: list[dict[str, Any]] = []
 
@@ -245,6 +257,11 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--model", type=str, default="deepseek-v4.1-flash")
     p_run.add_argument("--api-base", type=str, default="https://api.openai.com/v1")
     p_run.add_argument("--api-key", type=str, default=None)
+    p_run.add_argument("--coord-mode", choices=["auto", "pixel", "norm1000"], default="auto")
+    p_run.add_argument("--include-ax-tree", action="store_true")
+    p_run.add_argument("--backend", choices=["local", "docker"], default="local")
+    p_run.add_argument("--os-daemon-url", default="http://127.0.0.1:8766")
+    p_run.add_argument("--emit-replay", action="store_true", help="Generate interactive replay.html in run_dir")
     p_run.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
     p_run.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
 
@@ -256,9 +273,23 @@ def main(argv: list[str] | None = None) -> int:
     p_bench.add_argument("--model", type=str, default="deepseek-v4.1-flash")
     p_bench.add_argument("--api-base", type=str, default="https://api.openai.com/v1")
     p_bench.add_argument("--api-key", type=str, default=None)
+    p_bench.add_argument("--coord-mode", choices=["auto", "pixel", "norm1000"], default="auto")
+    p_bench.add_argument("--include-ax-tree", action="store_true")
+    p_bench.add_argument("--backend", choices=["local", "docker"], default="local")
+    p_bench.add_argument("--os-daemon-url", default="http://127.0.0.1:8766")
+    p_bench.add_argument("--emit-replay", action="store_true")
     p_bench.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
     p_bench.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
     p_bench.add_argument("--out", type=Path, default=None)
+
+    p_replay = sub.add_parser("replay", help="Generate standalone HTML5 millisecond trajectory & audio replay")
+    p_replay.add_argument("run_dir", type=Path, help="Episode run directory containing event_tape.jsonl")
+    p_replay.add_argument("--out", type=Path, default=None, help="Output HTML path (default: <run_dir>/replay.html)")
+
+    p_report = sub.add_parser("report", help="Aggregate multi-run statistical leaderboard with 95% bootstrap CIs")
+    p_report.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR)
+    p_report.add_argument("--out-dir", type=Path, default=Path("results"))
+    p_report.add_argument("--bootstrap-samples", type=int, default=1000)
 
     sub.add_parser("check-mac-bridge", help="Check macOS Skydive.app + BlackHole 2ch host bridge readiness")
 
@@ -299,6 +330,19 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_run_benchmark(args))
     if args.cmd == "serve":
         return asyncio.run(_run_serve(args))
+    if args.cmd == "replay":
+        out_html = generate_episode_replay_html(args.run_dir, output_path=args.out)
+        print(f"Generated interactive HTML replay: {out_html}")
+        return 0
+    if args.cmd == "report":
+        stats = aggregate_runs_to_leaderboard(
+            runs_root=args.runs_dir,
+            output_dir=args.out_dir,
+            bootstrap_samples=args.bootstrap_samples,
+        )
+        print(render_leaderboard_markdown(stats))
+        print(f"\nSaved leaderboard artifacts (.md / .json / .csv) to: {args.out_dir}")
+        return 0
     return 0
 
 

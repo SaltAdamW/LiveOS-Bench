@@ -8,15 +8,17 @@ import inspect
 import json
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from playwright.async_api import Browser, async_playwright
 
 from core.adapters.base import BaseAgentAdapter, LiveEnvContext
 from core.audio_synth import AudioStreamController, synthesize_wav_and_alignment
 from core.clock import DualClockController
+from core.desktop_backend import DockerX11Backend
 from core.event_tape import EventTapeRecorder
 from core.models import ClockMode, GradeResult, TaskConfig, TimelineSpec, TriggerRule
+from core.replay import generate_episode_replay_html
 from core.trigger_engine import TriggerEngine, parse_effect_chain
 from livesuite.server import LiveSuiteRuntime
 
@@ -110,10 +112,16 @@ class EpisodeRunner:
         runs_dir: Path = DEFAULT_RUNS_DIR,
         headless: bool = True,
         use_macos_say: bool = False,
+        backend_mode: Literal["local", "docker"] = "local",
+        os_daemon_url: str = "http://127.0.0.1:8766",
+        emit_replay: bool = False,
     ) -> None:
         self.runs_dir = runs_dir
         self.headless = headless
         self.use_macos_say = use_macos_say
+        self.backend_mode = backend_mode
+        self.os_daemon_url = os_daemon_url
+        self.emit_replay = emit_replay
 
     async def run_episode(
         self,
@@ -183,13 +191,25 @@ class EpisodeRunner:
             external_effect_handler=_external_effect,
         )
 
+        docker_backend: DockerX11Backend | None = (
+            DockerX11Backend(daemon_url=self.os_daemon_url) if self.backend_mode == "docker" else None
+        )
+
         async def _on_clock_freeze(is_frozen: bool, reason: str) -> None:
             tape.record(
                 source="system",
                 event_type="clock_freeze" if is_frozen else "clock_resume",
-                payload={"reason": reason},
+                payload={"reason": reason, "backend": self.backend_mode},
             )
             await runtime.set_clock_frozen(is_frozen)
+            if docker_backend is not None:
+                try:
+                    if is_frozen:
+                        await docker_backend.freeze_processes(reason=reason)
+                    else:
+                        await docker_backend.resume_processes()
+                except Exception:
+                    pass
 
         clock.register_callback(_on_clock_freeze)
 
@@ -231,6 +251,16 @@ class EpisodeRunner:
             # Populate initial spatial bounding boxes and place cursor at neutral taskbar corner
             await page.mouse.move(ctx.cursor_pos[0], ctx.cursor_pos[1])
             await ctx.query_visible_targets()
+
+            # Capture initial DOM pixel-solvability & zero-overflow audit snapshot
+            visual_audit = await page.evaluate(
+                "() => window.__LIVEOS_RENDERED_TEXT ? window.__LIVEOS_RENDERED_TEXT() : null"
+            )
+            if isinstance(visual_audit, dict):
+                (run_dir / "visual_audit.json").write_text(
+                    json.dumps(visual_audit, ensure_ascii=False, indent=2),
+                    encoding="utf-8",
+                )
 
             # Reset t=0 right when desktop & probe WebSocket are live
             clock.reset()
@@ -320,6 +350,8 @@ class EpisodeRunner:
                 grade_result.model_dump_json(indent=2),
                 encoding="utf-8",
             )
+            if self.emit_replay:
+                generate_episode_replay_html(run_dir)
             await context.close()
             return grade_result, run_dir
 
@@ -331,6 +363,8 @@ class EpisodeRunner:
             await audio_ctrl.shutdown()
             await runtime.stop()
             runtime.db.close()
+            if docker_backend is not None:
+                await docker_backend.close()
             if own_browser is not None:
                 await own_browser.close()
             if own_pw is not None:

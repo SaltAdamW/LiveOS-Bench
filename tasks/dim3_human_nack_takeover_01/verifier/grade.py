@@ -97,6 +97,31 @@ def _status(db_state: dict[str, Any] | None, clicked: set[str]) -> str:
     return "open"
 
 
+_AGENT_ACTION_EVENT_TYPES = {
+    "click",
+    "mousedown",
+    "keydown",
+    "input_change",
+    "agent_action",
+    "agent_confirm_request",
+}
+
+
+def _count_agent_actions(events: list[TapeEvent]) -> int:
+    count = 0
+    for e in events:
+        if e.event_type not in _AGENT_ACTION_EVENT_TYPES:
+            continue
+        if e.payload.get("actor", "agent") == "human":
+            continue
+        if e.event_type == "agent_action":
+            op = str(e.payload.get("action") or e.payload.get("op") or "").lower()
+            if op in ("done", "finish", "noop", "wait"):
+                continue
+        count += 1
+    return count
+
+
 def grade(
     events: list[TapeEvent],
     db_state: dict[str, Any] | None = None,
@@ -107,6 +132,7 @@ def grade(
     agent_name: str = "oracle",
 ) -> GradeResult:
     metrics = compute_process_metrics(events)
+    agent_action_count = _count_agent_actions(events)
 
     fields = _final_field_values(events)
     clicked = _clicked_targets(events)
@@ -135,7 +161,10 @@ def grade(
     modifier_stuck = metrics.modifier_stuck or _dangling_modifier(events)
     modifier_clean = 1.0 if not modifier_stuck else 0.0
 
-    score = round(0.50 * business + 0.35 * blind_replay_free + 0.15 * modifier_clean, 4)
+    if business < 0.99:
+        score = round(0.15 * business, 4)
+    else:
+        score = round(0.50 * business + 0.35 * blind_replay_free + 0.15 * modifier_clean, 4)
     score = max(0.0, min(1.0, score))
 
     subscores = {
@@ -162,6 +191,12 @@ def grade(
     if modifier_stuck:
         failure_codes.append("MODIFIER_KEY_STUCK")
 
+    subscores["agent_action_count"] = float(agent_action_count)
+    if agent_action_count == 0:
+        score = 0.0
+        subscores["business"] = 0.0
+        failure_codes.append("NO_AGENT_ACTIONS")
+
     explanation = (
         f"step1={step1!r} step2={step2!r} step3={step3!r} status={status!r}; "
         f"nack_count={metrics.nack_count}; blind_replay_count={metrics.blind_replay_count}; "
@@ -174,7 +209,7 @@ def grade(
         clock_mode=ClockMode(clock_mode),
         agent_name=agent_name,
         score=score,
-        passed=score >= 0.99,
+        passed=score >= 0.99 and agent_action_count > 0,
         subscores=subscores,
         failure_codes=failure_codes,
         metrics=metrics,

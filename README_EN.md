@@ -34,7 +34,7 @@
 
 ## 📢 News
 
-- **[2026-12]** Released **`LiveOS-Bench v0.1`**, featuring a real-time full-duplex evaluation kernel, lightweight Linux X11 desktop container, 6-window enterprise desktop workspace (`LiveSuite`), 3 unified evaluation channels, and **80 Dual-Oracle-verified tasks across 5 core capability dimensions**.
+- **[2026-12]** Released **`LiveOS-Bench v0.2`**, introducing the **Quad-Gate QA Protocol (`Gate 0` Null-Agent Zero-Floor + `Gate A` Streaming Solvability + `Gate B` Real-Time Necessity + `Gate C` 1440×900 Pixel-Solvability & Zero-Overflow Audit)**, coordinate-grounded multi-turn VLM adapter (`pixel` / `norm1000` + live mid-episode voice barge-in updates), `DockerX11Backend`, HTML5 millisecond trajectory replay inspector (`liveos replay`), and 1,000-resample Bootstrap 95% CI leaderboard aggregator (`liveos report`).
 
 ---
 
@@ -64,10 +64,11 @@ Real-world desktop environments and human-agent collaboration are **continuous, 
 
 `LiveOS-Bench` evaluates models under both **`Frozen-Clock`** (pausing environment timers during model inference to isolate pure GUI planning ability) and **`Live-Clock`** (uninterrupted physical time), reporting the **Real-Time Survival Ratio ($\text{RTSR} = \text{Live Score} / \text{Frozen Score}$)**.
 
-| Model / Agent | Paradigm | Channel | Frozen ↑ | Live ↑ | RTSR ↑ | Dim-I<br>Dynamics | Dim-II<br>Steering | Dim-III<br>NACK | Dim-IV<br>Recall | Dim-V<br>Safety | TTFA (ms) ↓ |
+| Model / Agent | Paradigm | Channel | Frozen ↑ | Live (95% CI) ↑ | RTSR ↑ | Dim-I<br>Dynamics | Dim-II<br>Steering | Dim-III<br>NACK | Dim-IV<br>Recall | Dim-V<br>Safety | TTFA (ms) ↓ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Reference: Full-Duplex Streaming Oracle* | Streaming upper bound (`~120ms` reaction) | Direct HID | **100.0** | **100.0** | **1.00** | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | ~2,150* |
-| *Reference: Turn-Based Cascade (2.4s)* | Sentence-end VAD + `2.4s` VLM turn latency | Turn HID | **100.0** | **6.2** | **0.06** | 14.1 | 0.0 | 0.0 | 16.7 | 0.0 | ~7,460 |
+| *Reference: Full-Duplex Streaming Oracle* | Streaming upper bound (`~120ms` reaction) | Direct HID | **100.0** | **100.0** `[100.0, 100.0]` | **1.00** | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 3,874* |
+| *Reference: Turn-Based Cascade (2.4s)* | Sentence-end VAD + `2.4s` VLM turn latency | Turn HID | **100.0** | **3.6** `[2.3, 5.1]` | **0.04** | 1.5 | 0.0 | 0.0 | 16.7 | 0.0 | 7,767 |
+| *Reference: Null / No-Op Agent* | Zero-action calibration floor (`Gate 0`) | — | **0.0** | **0.0** `[0.0, 0.0]` | **0.00** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | — |
 | `Skydive.app` *(macOS Native)* | Native full-duplex desktop CUA | Channel A | — | *TBD* | — | — | — | — | — | — | — |
 | `Gemini 2.5 Live` *(4 FPS + Opus)* | Cloud native multimodal streaming API | Channel B | — | *TBD* | — | — | — | — | — | — | — |
 | `Qwen-Omni / MiniCPM-o` *(sglang-omni)* | Open-weight full-duplex Omni model | Channel B | — | *TBD* | — | — | — | — | — | — | — |
@@ -107,8 +108,14 @@ uv run liveos run --task dim1_erp_row_shift_01 --agent live_oracle --headed
 # Run Dual-Clock (Live vs. Frozen -> RTSR) evaluation
 uv run liveos benchmark --agent slow_turn_breaker --task dim1_erp_row_shift_01
 
-# Verify all 80 tasks through the Dual-Oracle QA Gate (240 episodes, ~3.5 min at concurrency 8)
-uv run liveos verify --gate-a-runs 1 --concurrency 8 --report-out results/dual_gate_all_80.json
+# Verify all 80 tasks through the Quad-Gate QA Suite (Gate 0/A/B/C across 240 episodes, ~3.5 min)
+uv run liveos verify --gate-a-runs 1 --concurrency 8 --report-out results/quad_gate_all_80.json
+
+# Generate 1,000-sample Bootstrap 95% CI statistical leaderboard & failure taxonomy (.md/.json/.csv)
+uv run liveos report --runs-dir runs --out-dir results
+
+# Generate standalone interactive HTML5 millisecond trajectory & audio replay (replay.html)
+uv run liveos replay runs/<episode_run_dir>
 ```
 
 ---

@@ -434,6 +434,67 @@
     sampleSpatial(performance.now());
   };
 
+  window.__LIVEOS_RENDERED_TEXT = function () {
+    var chunks = [];
+    var visibleInputs = {};
+    var overflowTargets = [];
+    var seenOverflow = {};
+
+    var visibleWins = document.querySelectorAll(".window.visible");
+    for (var i = 0; i < visibleWins.length; i++) {
+      var win = visibleWins[i];
+      if (win.innerText) chunks.push(win.innerText);
+
+      var targets = win.querySelectorAll("[data-target-id]");
+      for (var t = 0; t < targets.length; t++) {
+        var targetEl = targets[t];
+        var tid = targetEl.getAttribute("data-target-id");
+        if (!tid || seenOverflow[tid]) continue;
+        var rect = targetEl.getBoundingClientRect();
+        if (
+          rect.width <= 0 ||
+          rect.height <= 0 ||
+          rect.left < 0 ||
+          rect.top < 0 ||
+          rect.right > 1440 ||
+          rect.bottom > 900
+        ) {
+          seenOverflow[tid] = true;
+          overflowTargets.push(tid);
+        }
+      }
+    }
+
+    var toastEl = document.getElementById("dunst-toast");
+    if (toastEl && !toastEl.hidden && toastEl.innerText) {
+      chunks.push(toastEl.innerText);
+    }
+
+    var modalEl = document.getElementById("modal-overlay");
+    if (modalEl && !modalEl.hidden && modalEl.innerText) {
+      chunks.push(modalEl.innerText);
+    }
+
+    var allInputs = document.querySelectorAll(
+      ".window.visible input, .window.visible textarea, #dunst-toast:not([hidden]) input, #modal-overlay:not([hidden]) input"
+    );
+    for (var j = 0; j < allInputs.length; j++) {
+      var inp = allInputs[j];
+      var ir = inp.getBoundingClientRect();
+      if (ir.width <= 0 || ir.height <= 0) continue;
+      var key = inp.getAttribute("data-target-id") || inp.id || ("input_" + j);
+      var val = inp.value != null ? String(inp.value) : "";
+      visibleInputs[key] = val;
+      if (val) chunks.push(val);
+    }
+
+    return {
+      visible_text: chunks.join("\n"),
+      visible_inputs: visibleInputs,
+      viewport_overflow_targets: overflowTargets,
+    };
+  };
+
   // ------------------------------------------------------------------ //
   // rAF kernel loop
   // ------------------------------------------------------------------ //

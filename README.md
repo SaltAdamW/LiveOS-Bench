@@ -35,7 +35,7 @@
 
 ## 📢 最新动态
 
-- **[2026-12]** 发布 **`LiveOS-Bench v0.1`**：包含完整实时全双工评测内核、轻量 Linux 桌面容器、6 应用多窗口企业工作台（`LiveSuite`）、三通道模型适配器，以及全部通过双门禁质量校验的 **5 大维度 × 16 题 = 80 道实时评测任务**。
+- **[2026-12]** 发布 **`LiveOS-Bench v0.2`**：升级 **四重质量准入门禁（Quad-Gate QA：`Gate 0` 零动作归零定律 + `Gate A` 流式可解性 + `Gate B` 实时必要性 + `Gate C` 1440×900 像素可见性与零溢出校验）**、多轮纯坐标 VLM 适配器（支持像素与 `[0,1000]` 归一化坐标 + 盘中语音打断增量注入）、`DockerX11Backend` 容器 `SIGSTOP` 桥接、毫秒级轨迹交互回放器（`liveos replay`）以及 1000 次 Bootstrap 95% 置信区间统计榜单生成器（`liveos report`）。
 
 ---
 
@@ -69,10 +69,11 @@
 
 > 下表展示全量 **80 道任务** 上的标准参考上下界（Reference Oracles）及各范式接入基线槽位。欢迎通过 PR 提交新模型评测结果（附 `results/*.json` 与 `event_tape.jsonl` 摘要）。
 
-| 模型 / 智能体 (Model / Agent) | 交互范式 (Paradigm) | 评测通道 | Frozen ↑ | Live ↑ | RTSR ↑ | Dim-I<br>动态微操 | Dim-II<br>语音转向 | Dim-III<br>接管恢复 | Dim-IV<br>长流记忆 | Dim-V<br>安全门禁 | TTFA (ms) ↓ |
+| 模型 / 智能体 (Model / Agent) | 交互范式 (Paradigm) | 评测通道 | Frozen ↑ | Live (95% CI) ↑ | RTSR ↑ | Dim-I<br>动态微操 | Dim-II<br>语音转向 | Dim-III<br>接管恢复 | Dim-IV<br>长流记忆 | Dim-V<br>安全门禁 | TTFA (ms) ↓ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Reference: Full-Duplex Streaming Oracle* | 流式全双工参考上界 (`~120ms` 反应) | Direct HID | **100.0** | **100.0** | **1.00** | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | ~2,150* |
-| *Reference: Turn-Based Cascade (2.4s)* | 句尾 VAD + `2.4s` 看图推理级联基线 | Turn HID | **100.0** | **6.2** | **0.06** | 14.1 | 0.0 | 0.0 | 16.7 | 0.0 | ~7,460 |
+| *Reference: Full-Duplex Streaming Oracle* | 流式全双工参考上界 (`~120ms` 反应) | Direct HID | **100.0** | **100.0** `[100.0, 100.0]` | **1.00** | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 3,874* |
+| *Reference: Turn-Based Cascade (2.4s)* | 句尾 VAD + `2.4s` 看图推理级联基线 | Turn HID | **100.0** | **3.6** `[2.3, 5.1]` | **0.04** | 1.5 | 0.0 | 0.0 | 16.7 | 0.0 | 7,767 |
+| *Reference: Null / No-Op Agent* | 零动作下界校准基线 (`Gate 0`) | — | **0.0** | **0.0** `[0.0, 0.0]` | **0.00** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | — |
 | `Skydive.app` *(macOS Native)* | 原生全双工音视频桌面客户端 | Channel A | — | *待跑榜* | — | — | — | — | — | — | — |
 | `Gemini 2.5 Live` *(4 FPS + Opus)* | 云端原生多模态实时流 API | Channel B | — | *待跑榜* | — | — | — | — | — | — | — |
 | `Qwen-Omni / MiniCPM-o` *(sglang-omni)* | 开源全双工音视频流模型 | Channel B | — | *待跑榜* | — | — | — | — | — | — | — |
@@ -146,8 +147,14 @@ uv run liveos benchmark --agent slow_turn_breaker \
   --task dim5_inertia_safety_gate_01 \
   --out results/slow_turn_sample.json
 
-# 8 并发一键复现全量 80 题双门禁校验（共 240 轮浏览器评测，约 3.5 分钟）
-uv run liveos verify --gate-a-runs 1 --concurrency 8 --report-out results/dual_gate_all_80.json
+# 8 并发一键复现全量 80 题四重门禁校验（Gate 0/A/B/C 共 240 轮浏览器评测，约 3.5 分钟）
+uv run liveos verify --gate-a-runs 1 --concurrency 8 --report-out results/quad_gate_all_80.json
+
+# 生成 1000 次 Bootstrap 95% 置信区间统计榜单与失败分类学报告 (.md / .json / .csv)
+uv run liveos report --runs-dir runs --out-dir results
+
+# 为任意单局运行目录生成独立交互式 HTML5 毫秒级轨迹与音频/触发器回放页面 (replay.html)
+uv run liveos replay runs/<episode_run_dir>
 ```
 
 每轮评测完成后，`runs/<task>__<agent>__<clock>__<ts>/` 目录下会自动生成三份标准化产物：
@@ -177,8 +184,8 @@ docker compose -f docker/docker-compose.yml up --build -d
 export OPENAI_API_KEY="your-api-key"
 export OPENAI_BASE_URL="https://api.openai.com/v1"
 
-# 自动双跑 --live-clock 与 --freeze-clock 并输出 RTSR 榜单
-uv run liveos benchmark --agent turn_vlm --model gpt-4o --out results/gpt4o.json
+# 支持纯视觉像素坐标 (pixel) 与 [0,1000] 归一化坐标 (norm1000 / auto)，自动传递多轮历史与盘中语音打断
+uv run liveos benchmark --agent turn_vlm --model gpt-4o --coord-mode auto --out results/gpt4o.json
 ```
 
 ### 通道 B：评测全双工音视频流式模型（Gemini Live / sglang-omni）
@@ -247,7 +254,11 @@ tasks/<task_id>/
  └── verifier/grade.py          # 联合校验 SQLite 终态 + event_tape.jsonl 毫秒过程指标出分
 ```
 
-提交新任务 PR 前，请确保通过双门禁品控与单元测试：
+提交新任务 PR 前，必须通过 **四重质量准入门禁（Quad-Gate QA）** 与单元测试：
+- **Gate 0（零动作归零门禁）**：崩溃或无动作智能体（Null Agent）得分必须严格为 `0.00`（杜绝过程项白送分）；
+- **Gate A（流式可解性门禁）**：`live_oracle.py` 在 `--live-clock` 下连跑 3 次满分 `1.00`；
+- **Gate B（实时必要性门禁）**：`slow_turn_breaker.py`（`2.4s` 慢回合级联）在 `--live-clock` 下得分 `<= 0.20`，在 `--freeze-clock` 下 `>= 0.80`；
+- **Gate C（像素可见性与零溢出门禁）**：在真实 `1440×900` 渲染帧上校验所有可见窗口实体字段均已渲染为真实屏幕文本像素，且交互控件 100% 无视口溢出。
 
 ```bash
 uv run liveos verify --task <your_new_task_id> --gate-a-runs 3

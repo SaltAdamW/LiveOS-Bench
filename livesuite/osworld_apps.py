@@ -272,7 +272,7 @@ function renderTerminalVscode() {{
           ${{S.code_lines.map((txt, idx) => `<div class="code-line ${{S.edited_line_no===idx+1?'selected':''}}" data-line="${{idx+1}}" data-target-id="vscode:line_${{idx+1}}"><span class="ln">${{idx+1}}</span><span>${{txt.replace(/</g,'&lt;')}}</span></div>`).join('')}}
         </div>
         <div style="padding:6px;background:#252526;display:flex;gap:8px;">
-          <input type="text" id="patchInput" data-target-id="vscode:patch_input" placeholder="Patched line..." style="flex:1;" value="${{S.file_patched?S.fix_line_text:''}}" />
+          <input type="text" id="patchInput" data-target-id="vscode:patch_input" placeholder="Patched line..." style="flex:1;" value="${{S.patch_draft || (S.file_patched?S.fix_line_text:'')}}" />
           <button class="btn btn-primary" id="btnSaveCode" data-target-id="vscode:save">Save (Ctrl+S)</button>
         </div>
       </div>

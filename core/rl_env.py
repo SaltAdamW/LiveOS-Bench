@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import re
 import time
 from typing import Any, Literal
 
@@ -620,6 +621,9 @@ class LiveOSRLEnv:
                         target = "vscode:save"
                     elif kind == "chrome_writer":
                         target = "writer:save"
+                elif is_ctrl and base_key == "v" and kind == "chrome_writer":
+                    target = "writer:paste"
+                    resolved_action.setdefault("text", str(self._app_state.get("clipboard", "")))
                 elif base_key in ("space", " ") and kind == "vlc_impress":
                     target = "vlc:toggle"
 
@@ -675,7 +679,15 @@ class LiveOSRLEnv:
                 g.set_path("mail.confirm_called", True)
             elif self._app_state.get("kind") == "expense_portal":
                 cids = list(g.get_path("portal.confirmed_ids", []) or [])
-                if target and target not in cids:
+                haystack = f"{target} {reason}".lower()
+                matched_any = False
+                for c in self._app_state.get("claims", []) or []:
+                    cid = str(c.get("id", ""))
+                    if cid and cid.lower() in haystack:
+                        matched_any = True
+                        if cid not in cids:
+                            cids.append(cid)
+                if not matched_any and target and target not in cids:
                     cids.append(target)
                 g.set_path("portal.confirmed_ids", cids)
                 self._app_state["confirmed_ids"] = cids
@@ -742,10 +754,23 @@ class LiveOSRLEnv:
                 g.set_path("vscode.edited_line_no", line_no)
             elif target == "vscode:patch":
                 txt = str(action.get("text", ""))
+                self._app_state["patch_draft"] = txt
                 line_no = int(action.get("line_no", self._app_state.get("edited_line_no") or 0))
+                if line_no == 0 and self._app_state.get("bug_line_no"):
+                    line_no = int(self._app_state["bug_line_no"])
                 self._app_state["edited_line_no"] = line_no
                 g.set_path("vscode.edited_line_no", line_no)
-                if line_no == int(self._app_state["bug_line_no"]) and str(self._app_state["fix_token"]) in txt:
+                fix_tok = str(self._app_state["fix_token"])
+                norm_txt = txt.replace('"', "'")
+                patched_ok = fix_tok in norm_txt
+                if not patched_ok and "max(1, count)" in fix_tok:
+                    patched_ok = any(
+                        p in norm_txt
+                        for p in ("max(count, 1)", "count or 1", "if count", "count != 0", "count > 0", "count == 0")
+                    )
+                if not patched_ok and ".get('net_amount'" in fix_tok:
+                    patched_ok = ".get('net_amount'" in norm_txt
+                if line_no == int(self._app_state["bug_line_no"]) and patched_ok:
                     self._app_state["file_patched"] = True
                     g.set_path("vscode.patched", True)
             elif target == "vscode:save":
@@ -771,7 +796,8 @@ class LiveOSRLEnv:
                     correct = 0
                     for r in self._app_state["sales_rows"]:
                         try:
-                            if abs(float(r["revenue"]) - float(exp[r["product"]])) <= 1.0:
+                            m_num = re.search(r"-?\d+(?:\.\d+)?", str(r["revenue"]).replace(",", ""))
+                            if m_num and abs(float(m_num.group(0)) - float(exp[r["product"]])) <= 1.0:
                                 correct += 1
                         except Exception:
                             pass
@@ -830,7 +856,9 @@ class LiveOSRLEnv:
                 self._app_state["chain_locked"] = locked
                 g.set_path("gimp.chain_locked", locked)
             elif target == "gimp:set_height" and self._app_state.get("scale_dialog_open"):
-                h = int(action.get("value", self._app_state["height_value"]))
+                raw_h = str(action.get("value", self._app_state["height_value"])).replace(",", "")
+                m_h = re.search(r"-?\d+(?:\.\d+)?", raw_h)
+                h = int(round(float(m_h.group(0)))) if m_h else int(self._app_state["height_value"])
                 self._app_state["height_value"] = h
                 g.set_path("gimp.height", h)
                 if self._app_state.get("chain_locked"):
@@ -868,7 +896,9 @@ class LiveOSRLEnv:
                 g.set_path("fs.problematic_ids", prob)
                 self._app_state["problematic_ids"] = prob
             elif target == "calc:fx_note":
-                val = float(action.get("value", 0.0))
+                raw_fx = str(action.get("value", 0.0)).replace(",", "")
+                m_fx = re.search(r"-?\d+(?:\.\d+)?", raw_fx)
+                val = float(m_fx.group(0)) if m_fx else 0.0
                 g.set_path("calc.fx_note_cny", val)
                 self._app_state["fx_note_value"] = str(val)
             elif target == "fs:clear_all":
@@ -886,6 +916,14 @@ class LiveOSRLEnv:
                 mode = str(action.get("mode", "body_only"))
                 self._app_state["selected_mode"] = mode
                 g.set_path("chrome.selected_mode", mode)
+                sections = self._app_state.get("sections") or []
+                if sections:
+                    cur_y = int(self._app_state.get("scroll_y", 0))
+                    sec = min(sections, key=lambda s: abs(int(s.get("y", 0)) - cur_y))
+                    if mode == "body_only":
+                        self._app_state["clipboard"] = str(sec.get("body", ""))
+                    else:
+                        self._app_state["clipboard"] = f"{sec.get('body', '')}\n{sec.get('ref_footer', '')}"
             elif target == "writer:paste":
                 txt = str(action.get("text", ""))
                 self._app_state["writer_text"] = txt

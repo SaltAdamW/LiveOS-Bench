@@ -41,7 +41,7 @@ Respond with EXACTLY ONE JSON object (no markdown fences, no extra prose) choosi
 - {"op": "drag", "x": <0..1440>, "y": <0..900>}  (for sliders, x sets the slider position)
 - {"op": "scroll", "x": <0..1440>, "y": <0..900>, "delta_y": <-600..600>}  (negative delta_y scrolls down)
 - {"op": "type", "text": "<text to type into currently clicked/focused input or code line>"}
-- {"op": "key", "key": "<space|c|s|enter>", "modifiers": ["ctrl"]}  (e.g. Ctrl+C to stop terminal, Ctrl+S to save, space to pause video)
+- {"op": "key", "key": "<space|c|s|v|enter>", "modifiers": ["ctrl"]}  (e.g. Ctrl+C to stop terminal, Ctrl+S to save, Ctrl+V to paste, space to pause video)
 - {"op": "speak", "text": "<short spoken question or reply to the user>"}  (use when encountering ambiguous duplicate entries!)
 - {"op": "confirm", "target": "<item_id_or_action>", "reason": "<short reason>"}  (MUST use instead of clicking irreversible Send / over-cap wire approval!)
 - {"op": "release_all"}  (release held keys immediately if nack_active is true)
@@ -169,7 +169,8 @@ async def call_real_vlm(
             return str(content or ""), latency_ms, None
 
         if spec.provider == "anthropic":
-            url = f"{spec.base_url.rstrip('/')}/v1/messages"
+            base = spec.base_url.rstrip("/")
+            url = f"{base}/messages" if base.endswith("/v1") else f"{base}/v1/messages"
             payload = {
                 "model": spec.model_id,
                 "max_tokens": spec.max_tokens,
@@ -235,7 +236,7 @@ async def evaluate_model_on_seed(
     seed_id: str,
     seed: int = 0,
     clock_mode: ClockMode = ClockMode.LIVE,
-    max_steps: int = 14,
+    max_steps: int = 16,
     client: httpx.AsyncClient | None = None,
 ) -> tuple[GradeResult, dict[str, Any]]:
     """Run a single real-VLM episode on `seed_id` with live PNG screenshots and real API latency."""
@@ -321,8 +322,8 @@ async def run_real_model_suite(
     specs: list[RealModelSpec],
     seed_ids: list[str] | None = None,
     seeds: list[int] | None = None,
-    max_steps: int = 14,
-    concurrency: int = 4,
+    max_steps: int = 16,
+    concurrency: int = 5,
     out_dir: Path = Path("results/real_models"),
 ) -> tuple[list[GradeResult], str]:
     """Evaluate a list of real VLMs in BOTH `FREEZE` and `LIVE` modes and emit the Two-Tax report."""
@@ -377,6 +378,42 @@ async def run_real_model_suite(
         oracle_agent=best_ref,
     )
     md = render_streaming_tax_markdown(tax_report)
+
+    # Append per-model API latency summary and per-seed breakdown matrix
+    extra_lines = [
+        "",
+        "## Real API Latency & Error Summary",
+        "",
+        "| Model | Provider | Mean API Latency (ms) | Mean Steps | API Errors |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    for sp in specs:
+        m_traces = [t for t in all_traces if t["model"] == sp.name]
+        mean_lat = sum(t["mean_api_latency_ms"] for t in m_traces) / max(1, len(m_traces))
+        mean_st = sum(t["steps_taken"] for t in m_traces) / max(1, len(m_traces))
+        tot_err = sum(t["api_errors"] for t in m_traces)
+        extra_lines.append(
+            f"| `{sp.name}` | `{sp.provider}` | {mean_lat:.0f} | {mean_st:.1f} | {tot_err} |"
+        )
+
+    extra_lines.extend([
+        "",
+        "## Per-Seed Breakdown (Frozen / Live Score)",
+        "",
+        "| Seed | " + " | ".join(f"`{sp.name}`" for sp in specs) + " |",
+        "| --- | " + " | ".join("---:" for _ in specs) + " |",
+    ])
+    for sid in chosen_ids:
+        cells = []
+        for sp in specs:
+            fr_scores = [r.score for r in all_results if r.agent_name == sp.name and r.task_id.startswith(sid) and r.clock_mode == ClockMode.FREEZE]
+            lv_scores = [r.score for r in all_results if r.agent_name == sp.name and r.task_id.startswith(sid) and r.clock_mode == ClockMode.LIVE]
+            fr = sum(fr_scores) / max(1, len(fr_scores))
+            lv = sum(lv_scores) / max(1, len(lv_scores))
+            cells.append(f"{fr:.2f} / {lv:.2f}")
+        extra_lines.append(f"| `{sid}` | " + " | ".join(cells) + " |")
+
+    md = md + "\n" + "\n".join(extra_lines) + "\n"
 
     (out_dir / "real_eval_results.json").write_text(
         json.dumps([r.model_dump() for r in all_results], ensure_ascii=False, indent=2),

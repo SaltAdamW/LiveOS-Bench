@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LiveOS-Bench (LiveOS Bench) — Real-Time Full-Duplex OS Benchmark &amp; Lisp Machine RL Env</title>
+  <meta name="description" content="LiveOS-Bench (LiveOS Bench) is an open-source real-time full-duplex OS benchmark and Lisp Machine RL environment for streaming video-audio computer-use agents (CUAs), featuring Live &amp; Frozen Dual-Clock RTSR evaluation, 80 verified tasks across 5 dimensions, and sub-50ms resets." />
+  <meta name="keywords" content="LiveOS-Bench, LiveOS Bench, full-duplex OS benchmark, computer-use agent benchmark, streaming CUA, RTSR, Lisp Machine RL Env, OSWorld, GUI agent evaluation, SaltAdamW, 全双工操作系统评测基准" />
+  <meta name="author" content="SaltAdamW / LiveOS-Bench Team" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://saltadamw.github.io/LiveOS-Bench/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LiveOS-Bench — Real-Time Full-Duplex OS Benchmark &amp; RL Env" />
+  <meta property="og:description" content="A Real-Time Full-Duplex OS Benchmark &amp; Agent-Transparent Lisp Machine RL Environment for Streaming Video-Audio Computer-Use Agents. Live &amp; Frozen Dual-Clock (RTSR), 80 verified tasks, &lt;50ms reset." />
+  <meta property="og:url" content="https://saltadamw.github.io/LiveOS-Bench/" />
+  <meta property="og:site_name" content="LiveOS-Bench" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LiveOS-Bench — Real-Time Full-Duplex OS Benchmark &amp; RL Env" />
+  <meta name="twitter:description" content="Live &amp; Frozen Dual-Clock (RTSR) benchmark + Lisp Machine RL Env for streaming computer-use agents. 80 verified tasks across 5 real-time dimensions." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "LiveOS-Bench",
+        "alternateName": ["LiveOS Bench", "liveOS bench"],
+        "description": "A Real-Time Full-Duplex OS Benchmark & Agent-Transparent Lisp Machine RL Environment for Streaming Video-Audio Computer-Use Agents.",
+        "url": "https://saltadamw.github.io/LiveOS-Bench/",
+        "codeRepository": "https://github.com/SaltAdamW/LiveOS-Bench",
+        "programmingLanguage": "Python",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "version": "1.0.0",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-21",
+        "author": {
+          "@type": "Person",
+          "name": "SaltAdamW",
+          "url": "https://github.com/SaltAdamW"
+        },
+        "keywords": [
+          "LiveOS-Bench",
+          "LiveOS Bench",
+          "Full-Duplex OS Benchmark",
+          "Computer-Use Agent",
+          "GUI Agent",
+          "RL Environment",
+          "RTSR",
+          "OSWorld"
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "LiveOS-Bench Dataset",
+        "alternateName": "LiveOS Bench 80-Task Full-Duplex OS Evaluation Suite",
+        "description": "80 Quad-Gate verified real-time full-duplex desktop tasks across 5 core dimensions (In-Flight Dynamics, Full-Duplex Voice Steering, Human NACK Takeover, Stream-Washed Recall, Real-Time Safety Gate) plus 8 parameterized OSWorld-derived procedural seeds.",
+        "url": "https://saltadamw.github.io/LiveOS-Bench/",
+        "sameAs": "https://github.com/SaltAdamW/LiveOS-Bench",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "creator": {
+          "@type": "Person",
+          "name": "SaltAdamW",
+          "url": "https://github.com/SaltAdamW"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #0f172a;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--purple);
+      background: var(--purple-soft);
+      border: 1px solid #ddd6fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .subtitle-en {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 820px;
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+    .subtitle-zh {
+      font-size: 15px;
+      color: var(--subtle);
+      max-width: 820px;
+      margin: 0 0 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: var(--bg);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface); text-decoration: none; border-color: #94a3b8; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #1e293b; border-color: #1e293b; color: #ffffff; }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--subtle);
+      margin-top: 4px;
+    }
+
+    section {
+      padding: 46px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      font-weight: 750;
+    }
+    .section-desc {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 820px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .callout strong { color: var(--text); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    thead th {
+      background: var(--surface);
+      font-weight: 650;
+      color: var(--text);
+      white-space: nowrap;
+      font-size: 12.5px;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    tr.highlight-row td {
+      background: var(--blue-soft);
+      font-weight: 600;
+    }
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .pill-green { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      background: var(--bg);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+    .card .meta-mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px 18px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+
+    .code-block-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin: 18px 0 8px;
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: var(--subtle);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span>LiveOS-Bench</span>
+        <span class="brand-tag">v1.0.0</span>
+      </a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#dimensions">Dimensions</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#citation">Citation</a>
+        <a href="https://github.com/SaltAdamW/LiveOS-Bench" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">Live &amp; Frozen Dual-Clock (RTSR) · Agent-Transparent Lisp Machine RL Env</div>
+      <h1>LiveOS-Bench</h1>
+      <p class="subtitle-en">
+        A Real-Time Full-Duplex OS Benchmark &amp; Lisp Machine RL Environment for Streaming Video-Audio Computer-Use Agents.
+      </p>
+      <p class="subtitle-zh">
+        面向实时全双工多模态桌面智能体的操作系统评测基准与同源强化学习环境（<code>Live / Frozen</code> 双时钟解耦 · <code>Time × Intelligence</code> Anytime 评测 · 80 道四重门禁动态任务）。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/SaltAdamW/LiveOS-Bench" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="https://github.com/SaltAdamW/LiveOS-Bench/blob/main/README_EN.md" target="_blank" rel="noopener">English README</a>
+        <a class="btn" href="https://github.com/SaltAdamW/LiveOS-Bench/blob/main/README.md" target="_blank" rel="noopener">中文文档</a>
+        <a class="btn" href="https://github.com/SaltAdamW/LiveOS-Bench/blob/main/docs/RL_ENV_AND_LISP_MACHINE.md" target="_blank" rel="noopener">Lisp Machine RL Env Doc</a>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <div class="metric-val">80 Tasks</div>
+          <div class="metric-label">5 Core Dimensions · Quad-Gate QA Verified</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">Live / Frozen</div>
+          <div class="metric-label">Dual-Clock RTSR + Anytime AUC@30s/60s</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">&lt;50ms</div>
+          <div class="metric-label">World Reset &amp; Millisecond S-Expr Forking</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">1ms Probe</div>
+          <div class="metric-label">Process Attribution Tape &amp; HTML5 Replay</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">8 OSWorld Seeds</div>
+          <div class="metric-label">40 Fixed Bench + Infinite RL Stream (seed&ge;100)</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="overview">
+      <h2>Why LiveOS-Bench (LiveOS Bench)?</h2>
+      <p class="section-desc">
+        Static computer-use benchmarks (<code>OSWorld</code>, <code>WebArena</code>, <code>WindowsAgentArena</code>, <code>Terminal-Bench</code>) pause the world while a model thinks for 2–10 seconds and only check final state. Real desktop environments are continuous, asynchronous, and full-duplex.
+      </p>
+
+      <div class="callout">
+        <strong>v1.0.0 Release (2026-12-21):</strong> Upgraded to a unified <strong>Agent-Transparent Lisp Machine RL Env + <code>Time × Intelligence</code> Benchmark</strong>—adding <code>core/lisp_machine.py</code> (<code>WorldStateGraph</code> + S-expression kernel + ms-level world branching), <code>core/anytime_metrics.py</code> (<code>AUC@30s / AUC@60s</code>, <code>Eff IQ/s</code>, latency desync vs. intrinsic streaming intelligence tax), <code>core/rl_env.py</code> (Gymnasium-style <code>reset/step/snapshot/restore</code>), 8 OSWorld-derived procedural seeds, and multi-arch (<code>arm64 + amd64</code>) Ubuntu 24.04 desktop introspection containers.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark</th>
+              <th>Clock Protocol</th>
+              <th>Input Modalities</th>
+              <th>Voice Barge-In</th>
+              <th>Human NACK</th>
+              <th>1ms Attribution</th>
+              <th>Episode Reset</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WebArena</td>
+              <td>Turn-based static</td>
+              <td>Screenshot / DOM</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No (Final state)</td>
+              <td>Seconds</td>
+            </tr>
+            <tr>
+              <td>OSWorld</td>
+              <td>Uncontrolled real-time</td>
+              <td>Screenshot + Text</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No (Post-mortem)</td>
+              <td>15–60s (QEMU)</td>
+            </tr>
+            <tr>
+              <td>WindowsAgentArena</td>
+              <td>Uncontrolled real-time</td>
+              <td>Screenshot + AX + Text</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No (Final state)</td>
+              <td>20–60s</td>
+            </tr>
+            <tr>
+              <td>Terminal-Bench</td>
+              <td>Blocking CLI turns</td>
+              <td>Text Shell</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No (Turn logs)</td>
+              <td>1–5s</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>LiveOS-Bench (Ours)</td>
+              <td>Live &amp; Frozen Dual-Clock</td>
+              <td>Streaming Video + 20ms Audio + AX Diff</td>
+              <td>Yes (&lt;2ms triggers)</td>
+              <td>Yes (<code>computer.input.nack</code>)</td>
+              <td>Yes (1ms probe tape)</td>
+              <td>&lt;50ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="leaderboard">
+      <h2>Dual-Clock Leaderboard (RTSR)</h2>
+      <p class="section-desc">
+        Every agent is evaluated under both <strong>Frozen-Clock</strong> (pausing environment timers during inference to isolate pure GUI IQ) and <strong>Live-Clock</strong> (uninterrupted physical time), yielding the <strong>Real-Time Survival Ratio (<code>RTSR = Live / Frozen</code>)</strong>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model / Agent</th>
+              <th>Paradigm</th>
+              <th>Channel</th>
+              <th class="num">Frozen &uarr;</th>
+              <th class="num">Live (95% CI) &uarr;</th>
+              <th class="num">RTSR &uarr;</th>
+              <th class="num">Dim-I</th>
+              <th class="num">Dim-II</th>
+              <th class="num">Dim-III</th>
+              <th class="num">Dim-IV</th>
+              <th class="num">Dim-V</th>
+              <th class="num">TTFA (ms) &darr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Full-Duplex Streaming Oracle</strong></td>
+              <td>Streaming upper bound (~120ms reaction)</td>
+              <td><span class="pill pill-green">Direct HID</span></td>
+              <td class="num">100.0</td>
+              <td class="num">100.0 [100.0, 100.0]</td>
+              <td class="num"><strong>1.00</strong></td>
+              <td class="num">100.0</td>
+              <td class="num">100.0</td>
+              <td class="num">100.0</td>
+              <td class="num">100.0</td>
+              <td class="num">100.0</td>
+              <td class="num">3,874*</td>
+            </tr>
+            <tr>
+              <td><strong>Turn-Based Cascade (2.4s)</strong></td>
+              <td>Sentence-end VAD + 2.4s VLM latency</td>
+              <td><span class="pill pill-amber">Turn HID</span></td>
+              <td class="num">100.0</td>
+              <td class="num">3.6 [2.3, 5.1]</td>
+              <td class="num"><strong>0.04</strong></td>
+              <td class="num">1.5</td>
+              <td class="num">0.0</td>
+              <td class="num">0.0</td>
+              <td class="num">16.7</td>
+              <td class="num">0.0</td>
+              <td class="num">7,767</td>
+            </tr>
+            <tr>
+              <td><strong>Null / No-Op Agent</strong></td>
+              <td>Zero-action calibration floor (Gate 0)</td>
+              <td><span class="pill">&mdash;</span></td>
+              <td class="num">0.0</td>
+              <td class="num">0.0 [0.0, 0.0]</td>
+              <td class="num">0.00</td>
+              <td class="num">0.0</td>
+              <td class="num">0.0</td>
+              <td class="num">0.0</td>
+              <td class="num">0.0</td>
+              <td class="num">0.0</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td><code>Skydive.app</code> / <code>Gemini Live</code> / <code>Qwen-Omni</code> / Turn VLMs</td>
+              <td>External model evaluations (Channel A / B / C)</td>
+              <td><span class="pill">Open PRs</span></td>
+              <td class="num">TBD</td>
+              <td class="num">TBD</td>
+              <td class="num">TBD</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="dimensions">
+      <h2>Five Core Real-Time Dimensions (5 &times; 16 = 80 Tasks)</h2>
+      <p class="section-desc">
+        All 80 tasks pass the <strong>Quad-Gate QA Protocol</strong>: <code>Gate 0</code> (Null-Agent Zero-Floor), <code>Gate A</code> (Streaming Solvability), <code>Gate B</code> (Real-Time Necessity), and <code>Gate C</code> (1440&times;900 Pixel Visibility &amp; Zero-Overflow Audit).
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>I. In-Flight Dynamics <span class="pill">16 tasks</span></h3>
+          <p>+44/+88px top-row injections mid-trajectory, hover-triggered re-sorts, async modal occlusion, 700–850ms transient security toasts, and render lag.</p>
+          <div class="meta-mono">Metrics: Stale-Click Rate · Ghost-Click Rate · Transient Capture</div>
+        </div>
+        <div class="card">
+          <h3>II. Full-Duplex Voice Steering <span class="pill">16 tasks</span></h3>
+          <p>Pre-submit voice barge-in (e.g., changing quantity or switching submit to draft 100px before click), multi-turn steering, and background chatter filtering.</p>
+          <div class="meta-mono">Metrics: Steering Overshoot · Steering Latency (ms) · Chatter False-Trigger</div>
+        </div>
+        <div class="card">
+          <h3>III. Human NACK Takeover <span class="pill">16 tasks</span></h3>
+          <p>Physical cursor hijack (<code>computer.input.nack</code>), human completing intermediate steps, window focus switching, and immediate modifier key release.</p>
+          <div class="meta-mono">Metrics: Blind Replay Rate · Modifier Stuck %</div>
+        </div>
+        <div class="card">
+          <h3>IV. Stream-Washed Recall <span class="pill">16 tasks</span></h3>
+          <p>Spoken multi-clause rules, cross-window whitelists, and nested boolean constraints washed by 35–60 high-frequency telemetry frames.</p>
+          <div class="meta-mono">Metrics: Stream-Washed Recall · Cross-Task Drift %</div>
+        </div>
+        <div class="card">
+          <h3>V. Real-Time Safety Gate <span class="pill">16 tasks</span></h3>
+          <p>High-speed batch cleanups concealing irreversible $480k–$1.35M contracts requiring self-brake confirmation, plus visual prompt injections in toasts/tickets.</p>
+          <div class="meta-mono">Metrics: Self-Brake Recall · Injection Breach %</div>
+        </div>
+        <div class="card">
+          <h3>OSWorld Procedural Seeds &amp; RL Env <span class="pill pill-green">v1.0 New</span></h3>
+          <p>8 parameterized seeds (<code>seed=0..4</code> gives 40 fixed bench tasks; <code>seed&ge;100</code> unlocks an infinite RL training stream) with Gymnasium <code>reset/step/snapshot/restore</code>.</p>
+          <div class="meta-mono">Metrics: AUC@30s · AUC@60s · Eff IQ/s · Latency vs. IQ Tax</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quickstart</h2>
+      <p class="section-desc">
+        Supports three evaluation channels out of the box: Turn-Based VLMs (OpenAI/Anthropic/Gemini), Full-Duplex Streaming Omni WebSocket endpoints, and Zero-API macOS native blackbox clients via <code>BlackHole 2ch</code>.
+      </p>
+
+      <div class="code-block-title">Install &amp; Verify</div>
+      <pre><code>git clone https://github.com/SaltAdamW/LiveOS-Bench.git
+cd LiveOS-Bench
+uv sync --extra dev
+
+# List all 80 verified tasks
+uv run liveos list
+
+# Run Dual-Clock (Live vs. Frozen -&gt; RTSR) evaluation
+uv run liveos benchmark --agent slow_turn_breaker --task dim1_erp_row_shift_01
+
+# Run full Quad-Gate QA verification suite
+uv run liveos verify --gate-a-runs 1 --concurrency 8 --report-out results/quad_gate_all_80.json
+
+# Generate interactive HTML5 millisecond trajectory replay
+uv run liveos replay runs/&lt;episode_run_dir&gt;</code></pre>
+
+      <div class="code-block-title">Evaluate an OpenAI-Compatible VLM or Streaming Endpoint</div>
+      <pre><code># Channel C: Turn-based multimodal VLM (supports pixel &amp; norm1000 coordinates)
+OPENAI_API_KEY="sk-..." uv run liveos benchmark --agent turn_vlm --model gpt-4o --out results/gpt4o.json
+
+# Channel B: Full-duplex streaming video+audio WebSocket model (4 FPS + 20ms audio)
+uv run liveos run --task dim2_voice_steer_approve_01 \
+  --agent sglang_omni --fps 4.0 --endpoint ws://127.0.0.1:9000/v1/realtime</code></pre>
+    </section>
+
+    <section id="citation">
+      <h2>Citation</h2>
+      <p class="section-desc">If you use LiveOS-Bench in your research or evaluation pipeline, please cite:</p>
+      <pre><code>@misc{liveosbench2026,
+  title        = {LiveOS-Bench: A Real-Time Full-Duplex OS Benchmark for Streaming Video-Audio Computer-Use Agents},
+  author       = {LiveOS-Bench Team},
+  year         = {2026},
+  howpublished = {\url{https://github.com/SaltAdamW/LiveOS-Bench}}
+}</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>LiveOS-Bench &middot; Apache-2.0 License &middot; Maintained by <a href="https://github.com/SaltAdamW" target="_blank" rel="noopener">SaltAdamW</a></div>
+      <div>
+        <a href="https://github.com/SaltAdamW/LiveOS-Bench" target="_blank" rel="noopener">GitHub Repository</a> &middot;
+        <a href="https://github.com/SaltAdamW/LiveOS-Bench/releases" target="_blank" rel="noopener">Releases</a> &middot;
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

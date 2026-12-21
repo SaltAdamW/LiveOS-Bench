@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saltadamw.github.io/LiveOS-Bench/sitemap.xml

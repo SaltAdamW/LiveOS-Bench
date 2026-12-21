@@ -1018,9 +1018,12 @@ class LiveOSRLEnv:
             )
         )
 
-        # Episode completion & timeout checks
+        # Episode completion & timeout checks:
+        # - LIVE mode enforces real wall-clock budget (latency consumes episode budget).
+        # - FREEZE mode enforces virtual desktop clock so S_Frozen measures pure offline IQ.
         timeout_ms = self._instance.timeout_sec * 1000.0
-        if self._real_ms >= timeout_ms:
+        clock_for_timeout = self._virtual_ms if self.clock_mode == ClockMode.FREEZE else self._real_ms
+        if clock_for_timeout >= timeout_ms:
             self._truncated = True
         elif res.progress >= 0.9999:
             self._terminated = True

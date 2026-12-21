@@ -174,7 +174,6 @@ async def call_real_vlm(
             payload = {
                 "model": spec.model_id,
                 "max_tokens": spec.max_tokens,
-                "temperature": spec.temperature,
                 "system": SYSTEM_PROMPT,
                 "messages": [
                     {

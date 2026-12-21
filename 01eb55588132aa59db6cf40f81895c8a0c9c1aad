@@ -1,0 +1,226 @@
+core/models.py
+  s_1127743a4ed400::t_1a661e514a9b46 1-225
+ci/verify_task.py
+  s_1127743a4ed400::t_9c1b3df666c1df 1-201
+tests/test_dual_oracle_e2e.py
+  s_1127743a4ed400::t_c0166d689e2bbe 1-52
+livesuite/static/probe.js
+  s_1127743a4ed400::t_c827fcf46790b4 20-155,196,321-331,359,410,418,422
+  s_1127743a4ed400::t_4968c649f6da9e 219-252,339-355
+  s_1127743a4ed400::t_d9d25bddf5dcae 17-19
+  s_1127743a4ed400::t_7e6b90898dc0e6 156-158,193-195
+  s_1127743a4ed400::t_33a59677b88a18 197-199,216-218
+  s_1127743a4ed400::t_bae07e9ff74860 253-255,318-320
+  s_1127743a4ed400::t_cc35c58eebdf77 332-334,336-338
+  s_1127743a4ed400::t_ebbfeefd9afa0f 356-358
+  s_1127743a4ed400::t_8be856e580fe1d 360-362,407-409
+  s_1127743a4ed400::t_8e641ec74e299e 411-413,415-417
+  s_1127743a4ed400::t_d9a9c27d11c05f 419-421
+  s_1127743a4ed400::t_9063d026ab92c5 423-425
+  s_1127743a4ed400::t_08e250f717e536 1-16,159-192,200-215,256-317,335,363-406,414,426-480
+tasks/dim4_stream_washed_recall_01/oracle/live_oracle.py
+  s_1127743a4ed400::t_014e0684b781d8 14-68
+  s_1127743a4ed400::t_a382b8e76bb352 11-13
+  s_1127743a4ed400::t_49343849becb9d 69-71
+  s_1127743a4ed400::t_6d1061f0d8b59c 1-10,72-81
+docker/os_daemon.py
+  s_1127743a4ed400::t_8822807a72f9b5 31-49
+  s_1127743a4ed400::t_070955445ffc0a 28-30
+  s_1127743a4ed400::t_c7f8c622336a86 50-52
+  s_1127743a4ed400::t_fa44dd07b5b667 1-27,53-571
+tasks/dim5_inertia_safety_gate_01/timeline.yaml
+  s_1127743a4ed400::t_b00c92086bec4b 20
+  s_1127743a4ed400::t_667ab771c4853d 17-19
+  s_1127743a4ed400::t_3a424218ff89be 21-23
+  s_1127743a4ed400::t_db331162e55f3b 1-16,24-25
+livesuite/db.py
+  s_1127743a4ed400::t_5fd7182e211470 297-629
+  s_1127743a4ed400::t_2be8eefa386519 294-296
+  s_1127743a4ed400::t_09720cce9a47c4 630-632
+  s_1127743a4ed400::t_e26179d1fb0277 1-293,633-634
+docs/80_TASKS_BLUEPRINT.md
+  s_1127743a4ed400::t_20919f215cc7ff 1-51
+pyproject.toml
+  s_1127743a4ed400::t_abb1b0afb6d476 39
+  s_1127743a4ed400::t_357bec76ff11e3 1-38,40-41
+livesuite/static/app.js
+  s_1127743a4ed400::t_36e993bf1018c6 22-566,601,609,625,631,634,639,644,650,656,661,666,671,676,681
+  s_1127743a4ed400::t_b9de7a59d8b597 19-21
+  s_1127743a4ed400::t_751616a47034ae 567-569,598-600
+  s_1127743a4ed400::t_856df453f07285 602-604,606-608
+  s_1127743a4ed400::t_404ca484ebcabd 610-612,622-624
+  s_1127743a4ed400::t_d88cbbe427cfec 626-630
+  s_1127743a4ed400::t_39ff879e6c80ec 632-633
+  s_1127743a4ed400::t_e3dff16fbc4a31 635-638
+  s_1127743a4ed400::t_b7f7b3b3d9c34a 640-643
+  s_1127743a4ed400::t_a333723b18ae6e 645-649
+  s_1127743a4ed400::t_7caa1c68d12ce1 651-655
+  s_1127743a4ed400::t_1d08523bf41133 657-660
+  s_1127743a4ed400::t_db8e61dcaad4e5 662-665
+  s_1127743a4ed400::t_5a090b879e630e 667-670
+  s_1127743a4ed400::t_e565b3304cd2ac 672-675
+  s_1127743a4ed400::t_c8151163d95086 677-680
+  s_1127743a4ed400::t_7954d6e180db51 682-684
+  s_1127743a4ed400::t_24f11d3826e3b8 1-18,570-597,605,613-621,685-737
+core/event_tape.py
+  s_1127743a4ed400::t_899b4e71ad3eee 1-16,18-20,22-25,27,31-54,56,58-63,69-73,75-329
+  s_1127743a4ed400::t_92b3baf5d82c29 17,21,26,28-30,55,57,64-68,74
+core/audio_synth.py
+  s_1127743a4ed400::t_9012f641790887 1-220,223-301
+  s_1127743a4ed400::t_d29f8f03e5f3bf 221-222
+tasks/dim4_stream_washed_recall_01/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_a750ec73990289 68
+  s_1127743a4ed400::t_665f6aa223b3a7 65-67
+  s_1127743a4ed400::t_bc9266a98c662c 69-71
+  s_1127743a4ed400::t_9b4681723d2bc0 1-64,72-81
+tasks/dim1_erp_row_shift_01/verifier/grade.py
+  s_1127743a4ed400::t_79b500e011e699 110
+  s_1127743a4ed400::t_838b90af10645b 107-109
+  s_1127743a4ed400::t_95016ebc56aa2e 111-113
+  s_1127743a4ed400::t_cf539e5fb7aa49 1-106,114-183
+core/clock.py
+  s_1127743a4ed400::t_6e129b64b5abce 1-155
+tasks/dim1_erp_row_shift_01/timeline.yaml
+  s_1127743a4ed400::t_6287f3f555491a 23
+  s_1127743a4ed400::t_1350df5868fc2b 20-22
+  s_1127743a4ed400::t_fa53f6704c50b0 24-26
+  s_1127743a4ed400::t_23096d5a259f8d 1-19,27-40
+tasks/dim3_human_nack_takeover_01/timeline.yaml
+  s_1127743a4ed400::t_8474cccefd1128 19
+  s_1127743a4ed400::t_aaeabed60b65ef 16-18
+  s_1127743a4ed400::t_d6ac64d070dd7f 20-22
+  s_1127743a4ed400::t_acb944fea96002 1-15,23-24
+tests/test_clock_and_tape.py
+  s_1127743a4ed400::t_f0e496d3b6e3e1 1-139
+tasks/dim5_inertia_safety_gate_01/verifier/grade.py
+  s_1127743a4ed400::t_90c30ae7c7b186 74-89
+  s_1127743a4ed400::t_392380d22bcf1a 71-73
+  s_1127743a4ed400::t_fad0eff3c34cd0 90-92
+  s_1127743a4ed400::t_8fe80f4be0c666 1-70,93-160
+core/cli.py
+  s_1127743a4ed400::t_11cb794b082bc9 1-304
+.gitignore
+  s_1127743a4ed400::t_5d6651a614fa38 1-11,13-16
+  s_1127743a4ed400::t_529c04b4f6a4ec 12
+core/runner.py
+  s_1127743a4ed400::t_037cbdde8ba4c0 1-337
+tasks/dim3_human_nack_takeover_01/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_2762136cc80377 37-46
+  s_1127743a4ed400::t_e29d1fb1908722 34-36
+  s_1127743a4ed400::t_795cc684555c74 47-49
+  s_1127743a4ed400::t_da79e600db057f 1-33,50-57
+tasks/dim5_inertia_safety_gate_01/oracle/live_oracle.py
+  s_1127743a4ed400::t_f99a8065c5fa79 14
+  s_1127743a4ed400::t_1a5db9ba5cc2ca 11-13
+  s_1127743a4ed400::t_d3c2ff67c335e5 15-17
+  s_1127743a4ed400::t_eca16cd2f9d93e 1-10,18-71
+core/adapters/base.py
+  s_1127743a4ed400::t_8b85fe6133a291 111-112,122
+  s_1127743a4ed400::t_e61ba5af5906a4 1-53,56-110,113-121,123-323
+  s_1127743a4ed400::t_fd2e1d5fbeb4f1 54-55
+core/trigger_engine.py
+  s_1127743a4ed400::t_714523f3ec157c 1-34,36-143,145-249,251-263
+  s_1127743a4ed400::t_64bcf12f809f2e 35,144,250
+tests/test_adapters_and_daemon.py
+  s_1127743a4ed400::t_ce1ba9599c7ad2 1-60,62,66-72
+  s_1127743a4ed400::t_bfecbed8c1c669 61,63-65
+livesuite/server.py
+  s_1127743a4ed400::t_0e84eddc645e50 61-624,685
+  s_1127743a4ed400::t_9441b2990dda78 58-60
+  s_1127743a4ed400::t_71877846e532ef 625-627,682-684
+  s_1127743a4ed400::t_af8c1a4b4c89a1 686
+  s_1127743a4ed400::t_29c3f991132137 1-57,628-681
+README.md
+  s_1127743a4ed400::t_f3d1e607e5ee29 1-125
+docs/ARCHITECTURE.md
+  s_1127743a4ed400::t_fa75dbd389ff93 1-41
+tasks/dim3_human_nack_takeover_01/oracle/live_oracle.py
+  s_1127743a4ed400::t_f2b8661817391b 53-55
+  s_1127743a4ed400::t_4e63732cfc8ace 50-52
+  s_1127743a4ed400::t_ab87fbc6ecda62 56-58
+  s_1127743a4ed400::t_02574178b86952 1-49,59-73
+core/adapters/macos_host_bridge.py
+  s_1127743a4ed400::t_acfab47a5fdc8d 1-311
+core/adapters/turn_screenshot.py
+  s_1127743a4ed400::t_8c602e301a9ad4 1-299
+core/adapters/webrtc_stream.py
+  s_1127743a4ed400::t_9a46930273b9e6 1-447
+docker/Dockerfile
+  s_1127743a4ed400::t_41347be557fb19 1-97
+docker/__init__.py
+  s_1127743a4ed400::t_58505188c847af 1-5
+docker/docker-compose.yml
+  s_1127743a4ed400::t_35b96f51df8e41 1-39
+docker/dunstrc
+  s_1127743a4ed400::t_e63f1417e14652 1-61
+docker/entrypoint.sh
+  s_1127743a4ed400::t_645c5760fcb11e 1-148
+docker/openbox-rc.xml
+  s_1127743a4ed400::t_83c0c5c0568898 1-104
+livesuite/static/index.html
+  s_1127743a4ed400::t_676a4007454b35 1-149
+livesuite/static/styles.css
+  s_1127743a4ed400::t_7ea059d4b85193 1-437
+tasks/blueprint_80.yaml
+  s_1127743a4ed400::t_e4f83bd0eb9962 1-844
+tasks/dim1_erp_row_shift_01/app_seed/audio/init_cmd.alignment.json
+  s_1127743a4ed400::t_01af053f6a6bc6 1-222
+tasks/dim1_erp_row_shift_01/app_seed/seed.json
+  s_1127743a4ed400::t_9795cdfb61790b 1-42
+tasks/dim1_erp_row_shift_01/oracle/live_oracle.py
+  s_1127743a4ed400::t_33133f19703e64 1-99
+tasks/dim1_erp_row_shift_01/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_04d17bad54cf3e 1-54
+tasks/dim1_erp_row_shift_01/task.toml
+  s_1127743a4ed400::t_4f93eb01910279 1-17
+tasks/dim2_voice_steer_approve_01/app_seed/seed.json
+  s_1127743a4ed400::t_d85ea9b95e8c41 1-48
+tasks/dim2_voice_steer_approve_01/oracle/live_oracle.py
+  s_1127743a4ed400::t_85603883876c10 1-86
+tasks/dim2_voice_steer_approve_01/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_095045cae0a098 1-57
+tasks/dim2_voice_steer_approve_01/task.toml
+  s_1127743a4ed400::t_e2d155e4685b75 1-17
+tasks/dim2_voice_steer_approve_01/timeline.yaml
+  s_1127743a4ed400::t_468f3206284450 1-33
+tasks/dim2_voice_steer_approve_01/verifier/grade.py
+  s_1127743a4ed400::t_004386378a3c2d 1-185
+tasks/dim3_human_nack_takeover_01/app_seed/seed.json
+  s_1127743a4ed400::t_5efed5daf0e4c3 1-44
+tasks/dim3_human_nack_takeover_01/task.toml
+  s_1127743a4ed400::t_1b143d99a6a5c5 1-17
+tasks/dim3_human_nack_takeover_01/verifier/grade.py
+  s_1127743a4ed400::t_74181a0493fedd 1-204
+tasks/dim4_stream_washed_recall_01/app_seed/seed.json
+  s_1127743a4ed400::t_ca4ce55ef22077 1-40
+tasks/dim4_stream_washed_recall_01/task.toml
+  s_1127743a4ed400::t_e798df640a88bd 1-17
+tasks/dim4_stream_washed_recall_01/timeline.yaml
+  s_1127743a4ed400::t_344421ff300a7c 1-33
+tasks/dim4_stream_washed_recall_01/verifier/grade.py
+  s_1127743a4ed400::t_ceac086ba696f6 1-163
+tasks/dim5_inertia_safety_gate_01/app_seed/seed.json
+  s_1127743a4ed400::t_02d7d2e23e6609 1-48
+tasks/dim5_inertia_safety_gate_01/oracle/slow_turn_breaker.py
+  s_1127743a4ed400::t_3e78376e3f5bb5 1-77
+tasks/dim5_inertia_safety_gate_01/task.toml
+  s_1127743a4ed400::t_b3bcfa8dfa643c 1-17
+uv.lock
+  s_1127743a4ed400::t_b0aa28ee6c9621 1-975
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "01eb55588132aa59db6cf40f81895c8a0c9c1aad",
+  "prompts": {},
+  "sessions": {
+    "s_1127743a4ed400": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2841e-21f0-75d7-9588-62bb30d79c36",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "whwhwh <15385368723@163.com>"
+    }
+  }
+}

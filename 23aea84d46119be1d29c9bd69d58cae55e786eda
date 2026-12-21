@@ -1,0 +1,20 @@
+README.md
+  h_51a466375bd2a8 7,13-17,63,65-73,138,140-143,212-214,223-224
+README_EN.md
+  h_51a466375bd2a8 7,13-17,63,65-73,138,140-143,212-214,223-224
+pyproject.toml
+  h_51a466375bd2a8 7
+uv.lock
+  h_51a466375bd2a8 725
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "23aea84d46119be1d29c9bd69d58cae55e786eda",
+  "prompts": {},
+  "humans": {
+    "h_51a466375bd2a8": {
+      "author": "whwhwh <15385368723@163.com>"
+    }
+  }
+}

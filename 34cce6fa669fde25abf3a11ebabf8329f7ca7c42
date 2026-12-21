@@ -1,0 +1,24 @@
+.github/workflows/ci.yml
+  h_51a466375bd2a8 1-40
+README.md
+  h_51a466375bd2a8 9,13-16,35,39,41-43,104,109-110,135,225,236-240
+README_EN.md
+  h_51a466375bd2a8 9,13-16,35,39,41-43,104,109-110,135,225,236-240
+docs/RL_ENV_AND_LISP_MACHINE.md
+  h_51a466375bd2a8 16,36,55,67
+docs/SYNTHESIS_PIPELINE.md
+  h_51a466375bd2a8 119-120,123
+results/MASTER_LEADERBOARD_8_MODELS.md
+  h_51a466375bd2a8 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "34cce6fa669fde25abf3a11ebabf8329f7ca7c42",
+  "prompts": {},
+  "humans": {
+    "h_51a466375bd2a8": {
+      "author": "whwhwh <15385368723@163.com>"
+    }
+  }
+}

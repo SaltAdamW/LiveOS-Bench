@@ -1,18 +1,27 @@
-# LiveOS-Bench Linux desktop container (~1GB, Ubuntu 24.04)
+# LiveOS-Bench v1.0 Multi-Arch (arm64 + amd64) Linux Desktop Container
 #
-# Bundles a minimal X11 desktop (Xvfb + Openbox) with a real Chromium browser,
-# LibreOffice Calc, terminal, file manager, transient notification daemon
-# (Dunst), PulseAudio virtual loopback devices, AT-SPI2 accessibility bus, and
-# the GStreamer/H.264+Opus tooling used by Channel B.
+# Native real desktop apps for the 8 OSWorld-derived procedural seed mother-tasks:
+#   - Chromium (via Playwright multi-arch install + CDP :9222)
+#   - LibreOffice Calc / Writer / Impress + python3-uno (UNO socket :2002)
+#   - VLC Media Player (RC socket :4212)
+#   - GIMP (Script-Fu TCP :10008)
+#   - xfce4-terminal + pcmanfm + mousepad (optional VS Code via --build-arg INSTALL_VSCODE=1)
+#   - Xvfb (1440x900x24) + Openbox + Dunst + PulseAudio loopback + AT-SPI2
+#
+# NOTE: On Ubuntu 24.04 `thunderbird` and `chromium-browser` apt packages are snap
+# transitional shims that cannot run inside Docker without snapd, so we deliberately
+# skip snap-wrapped `thunderbird` and install real Chromium via Playwright.
 #
 # Ports:
-#   8765  LiveSuite (Playwright-instrumented benchmark UI)
-#   8766  os_daemon.py (OS-level HID/clock/notify/nack/ax control)
+#   8765  LiveSuite (optional local UI)
+#   8766  os_daemon.py (HID / clock / notify / nack / screenshot / AT-SPI2 / Lisp introspection)
 #   5900  x11vnc raw localhost VNC (<3ms)
 #   6080  noVNC fullscreen loopback over WebSocket
 #   8554  GStreamer WebRTC/RTP stream (H.264 + Opus)
 
 FROM ubuntu:24.04
+
+ARG INSTALL_VSCODE=0
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
@@ -21,39 +30,43 @@ ENV DEBIAN_FRONTEND=noninteractive \
     RESOLUTION=1440x900x24 \
     HOME=/root \
     PIP_NO_CACHE_DIR=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 
-# --- System packages -------------------------------------------------------
-# NOTE: Ubuntu 24.04's `chromium-browser` package is a snap transitional shim
-# that cannot run inside Docker (no systemd/snapd). We install a real
-# Chromium-based browser (Google Chrome Stable) and symlink it so both
-# `chromium` and `chromium-browser` resolve to a working binary.
+# --- System packages (multi-arch arm64 + amd64 native deb packages) --------
 RUN apt-get update && apt-get install -y --no-install-recommends \
         xvfb \
         openbox \
+        vlc \
+        gimp \
         libreoffice-calc \
+        libreoffice-writer \
+        libreoffice-impress \
+        python3-uno \
         xfce4-terminal \
         xterm \
         pcmanfm \
+        mousepad \
         dunst \
         libnotify-bin \
         pulseaudio \
         pulseaudio-utils \
         at-spi2-core \
         python3-pyatspi \
+        python3-pil \
         xdotool \
+        wmctrl \
+        scrot \
+        ffmpeg \
         x11vnc \
         novnc \
         websockify \
-        gstreamer1.0-tools \
-        gstreamer1.0-plugins-base \
-        gstreamer1.0-plugins-good \
-        gstreamer1.0-plugins-ugly \
         python3-pip \
         python3-venv \
         python3-dev \
         dbus \
         dbus-x11 \
+        curl \
         wget \
         ca-certificates \
         fonts-liberation \
@@ -61,26 +74,40 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         x11-utils \
     && rm -rf /var/lib/apt/lists/*
 
-# Real Chromium-based browser (see note above) + `chromium`/`chromium-browser` aliases.
-RUN wget -q -O /tmp/google-chrome.deb \
-        https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends /tmp/google-chrome.deb \
-    && rm -f /tmp/google-chrome.deb \
-    && rm -rf /var/lib/apt/lists/* \
-    && ln -sf /usr/bin/google-chrome /usr/local/bin/chromium \
-    && ln -sf /usr/bin/google-chrome /usr/local/bin/chromium-browser
+# Optional official multi-arch VS Code install (arm64 / amd64)
+RUN if [ "${INSTALL_VSCODE}" = "1" ]; then \
+        ARCH="$(dpkg --print-architecture)"; \
+        if [ "${ARCH}" = "arm64" ]; then \
+            VS_URL="https://update.code.visualstudio.com/latest/linux-deb-arm64/stable"; \
+        else \
+            VS_URL="https://update.code.visualstudio.com/latest/linux-deb-x64/stable"; \
+        fi; \
+        curl -fsSL -o /tmp/vscode.deb "${VS_URL}" \
+        && apt-get update \
+        && apt-get install -y --no-install-recommends /tmp/vscode.deb \
+        && rm -f /tmp/vscode.deb \
+        && rm -rf /var/lib/apt/lists/*; \
+    fi
 
-# --- Python tooling --------------------------------------------------------
-RUN python3 -m pip install --no-cache-dir --upgrade pip uv
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
 
-# --- Project ---------------------------------------------------------------
+# --- Python tooling (inherit system site-packages for python3-uno & pyatspi) -
+RUN python3 -m pip install --no-cache-dir --break-system-packages uv
+
 WORKDIR /app
 COPY . /app
 
-# Create the runtime venv and install the project (plus dev extras for pytest).
-RUN uv venv /opt/venv \
-    && uv pip install --python /opt/venv/bin/python -e ".[dev]"
+RUN uv venv --system-site-packages /opt/venv \
+    && uv pip install --python /opt/venv/bin/python -e ".[dev]" \
+    && /opt/venv/bin/playwright install --with-deps chromium
+
+# Symlink Playwright's real native Chromium binary to standard names
+RUN CHROME_BIN="$(find /opt/ms-playwright -type f -executable -name chrome | head -n1)" \
+    && test -n "${CHROME_BIN}" \
+    && ln -sf "${CHROME_BIN}" /usr/local/bin/chromium \
+    && ln -sf "${CHROME_BIN}" /usr/local/bin/chromium-browser \
+    && ln -sf "${CHROME_BIN}" /usr/local/bin/google-chrome
 
 ENV PATH="/opt/venv/bin:${PATH}" \
     VIRTUAL_ENV="/opt/venv"
@@ -88,6 +115,7 @@ ENV PATH="/opt/venv/bin:${PATH}" \
 # --- Desktop config --------------------------------------------------------
 COPY docker/openbox-rc.xml /etc/liveos/openbox-rc.xml
 COPY docker/dunstrc /etc/liveos/dunstrc
+COPY docker/probes.py /app/docker/probes.py
 COPY docker/os_daemon.py /app/docker/os_daemon.py
 COPY docker/entrypoint.sh /app/docker/entrypoint.sh
 RUN chmod +x /app/docker/entrypoint.sh

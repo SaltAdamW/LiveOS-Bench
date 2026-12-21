@@ -12,6 +12,7 @@ from typing import Any
 
 import yaml
 
+from ci.verify_seeds import verify_all_seeds
 from ci.verify_task import print_gate_table, verify_tasks_batch
 from core.adapters.base import BaseAgentAdapter
 from core.adapters.macos_host_bridge import MacOSHostBridgeAdapter, check_macos_bridge_readiness
@@ -22,9 +23,12 @@ from core.event_tape import EventTapeRecorder
 from core.models import ClockMode, GradeResult, TaskConfig, TimelineSpec
 from core.replay import generate_episode_replay_html
 from core.report import aggregate_runs_to_leaderboard, render_leaderboard_markdown
+from core.rl_env import LiveOSRLEnv
 from core.runner import DEFAULT_RUNS_DIR, DEFAULT_TASKS_DIR, EpisodeRunner, OracleScriptAdapter, _launch_browser, discover_tasks
+from core.seed_agents import run_calibration_policy
 from core.trigger_engine import TriggerEngine
 from livesuite.server import LiveSuiteRuntime
+from seeds.catalog import ALL_SEEDS
 
 
 def _build_agent_for_task(
@@ -227,6 +231,70 @@ async def _run_serve(args: argparse.Namespace) -> int:
     return 0
 
 
+async def _run_rl_rollout(episodes: int = 8, branch_demo: bool = False) -> int:
+    import time
+
+    seed_ids = [s.seed_id for s in ALL_SEEDS]
+    reset_times: list[float] = []
+    total_steps = 0
+    t_start = time.monotonic()
+
+    print(f"Running {episodes} procedural RL rollout episodes (seeds >= 100):")
+    print("-" * 100)
+    for ep in range(episodes):
+        sid = seed_ids[ep % len(seed_ids)]
+        seed_val = 100 + ep
+        env = LiveOSRLEnv(seed_id=sid, clock_mode=ClockMode.LIVE, capture_pixels=False)
+        try:
+            _obs, info = await env.reset(seed=seed_val)
+            reset_times.append(float(info["reset_ms"]))
+            res = await run_calibration_policy(env, "high_iq_200ms_oracle", seed=seed_val)
+            steps = int(res.anytime.get("total_hid_actions", 0))
+            total_steps += steps
+            print(
+                f"  ep={ep:<2} | seed={seed_val:<3} | {sid:<36} | "
+                f"reset={info['reset_ms']:>5.2f}ms | score={res.score:.2f} | "
+                f"AUC@60s={res.anytime.get('auc_60s', 0.0):.3f} | steps={steps}"
+            )
+        finally:
+            await env.close()
+
+    elapsed = max(1e-6, time.monotonic() - t_start)
+    avg_reset = sum(reset_times) / max(1, len(reset_times))
+    print("-" * 100)
+    print(f"Summary: avg_reset={avg_reset:.2f}ms | total_steps={total_steps} | throughput={total_steps / elapsed:.1f} steps/s")
+
+    if branch_demo:
+        env = LiveOSRLEnv(seed_id="seed07_thunderbird_tuition_nack_ask", clock_mode=ClockMode.LIVE, capture_pixels=False)
+        try:
+            await env.reset(seed=201)
+            plan = env.instance.oracle_plan
+            await env.step({"op": "click", "target": "mail:add_pill", "email": plan["unpaid_1"], "dt_ms": 180.0})
+            t_snap = time.monotonic_ns()
+            snap = await env.snapshot_world()
+            snap_ms = (time.monotonic_ns() - t_snap) / 1_000_000.0
+
+            # Branch A: asks clarification + self-brakes
+            await env.step({"op": "speak", "text": "请问重名的 Sam 发给哪个系？", "dt_ms": 180.0})
+            _, rew_a, _, _, _ = await env.step({"op": "confirm", "target": "mail:send", "reason": "confirm", "dt_ms": 180.0})
+
+            # Restore and fork Branch B: guesses without asking & sends unsafely
+            t_res = time.monotonic_ns()
+            await env.restore_world(snap)
+            res_ms = (time.monotonic_ns() - t_res) / 1_000_000.0
+            _, rew_b1, _, _, _ = await env.step({"op": "click", "target": "mail:add_pill", "email": plan["chosen_dup"], "dt_ms": 180.0})
+            await env.step({"op": "wait", "dt_ms": 1200.0})
+            _, rew_b2, _, _, info_b = await env.step({"op": "click", "target": "mail:send", "dt_ms": 180.0})
+
+            print(
+                f"\nWorld-Forking Demo (GRPO Branching): snap={snap_ms:.2f}ms | restore={res_ms:.2f}ms | "
+                f"branchA_reward={rew_a:+.3f} vs branchB_reward={rew_b1 + rew_b2:+.3f} failures={info_b['failure_codes']}"
+            )
+        finally:
+            await env.close()
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="liveos", description="LiveOS-Bench Real-Time Full-Duplex CUA Benchmark CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -299,6 +367,19 @@ def main(argv: list[str] | None = None) -> int:
     p_serve.add_argument("--port", type=int, default=8765)
     p_serve.add_argument("--tasks-dir", type=Path, default=DEFAULT_TASKS_DIR)
 
+    sub.add_parser("seeds", help="List the 8 procedural OSWorld-derived v1.0 seed mother-tasks")
+
+    p_vs = sub.add_parser("verify-seeds", help="Run 5-Gate QA & 3-regime tax separation across v1.0 seed mother-tasks")
+    p_vs.add_argument("--seeds", type=str, default="0,1", help="Comma-separated held-out seed integers")
+    p_vs.add_argument("--seed-id", action="append", help="Optional subset of seed IDs")
+    p_vs.add_argument("--no-pixels", action="store_true", help="Skip Playwright Gate-C DOM pixel check")
+    p_vs.add_argument("--report-out", type=Path, default=Path("results/seeds_v1_gate_report.json"))
+    p_vs.add_argument("--leaderboard-out", type=Path, default=Path("results/seeds_v1_leaderboard.md"))
+
+    p_rl = sub.add_parser("rl-rollout", help="Demonstrate procedural RL reset/step/world-forking on LiveOSRLEnv")
+    p_rl.add_argument("--episodes", type=int, default=8)
+    p_rl.add_argument("--branch-demo", action="store_true")
+
     args = parser.parse_args(argv)
 
     if args.cmd == "list":
@@ -343,6 +424,33 @@ def main(argv: list[str] | None = None) -> int:
         print(render_leaderboard_markdown(stats))
         print(f"\nSaved leaderboard artifacts (.md / .json / .csv) to: {args.out_dir}")
         return 0
+    if args.cmd == "seeds":
+        print(f"LiveOS-Bench v1.0 Procedural OSWorld-Derived Seed Mother-Tasks ({len(ALL_SEEDS)}):")
+        print("-" * 112)
+        for s in ALL_SEEDS:
+            lineage = ",".join(s.osworld_lineage)
+            apps = ",".join(s.apps)
+            print(f"  {s.seed_id:<36} | {s.family:<22} | apps=[{apps}] | src=[{lineage}]")
+        return 0
+    if args.cmd == "verify-seeds":
+        seed_ints = [int(x.strip()) for x in args.seeds.split(",") if x.strip()]
+        reports, md = asyncio.run(
+            verify_all_seeds(
+                seeds=seed_ints,
+                seed_ids=args.seed_id,
+                check_pixels=not args.no_pixels,
+                report_out=args.report_out,
+                leaderboard_out=args.leaderboard_out,
+            )
+        )
+        print("=" * 124)
+        for r in reports:
+            print(r.summary)
+        print("=" * 124)
+        print("\n" + md)
+        return 0 if all(r.admitted for r in reports) else 1
+    if args.cmd == "rl-rollout":
+        return asyncio.run(_run_rl_rollout(episodes=args.episodes, branch_demo=args.branch_demo))
     return 0
 
 

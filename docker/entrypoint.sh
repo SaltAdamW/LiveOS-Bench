@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# LiveOS-Bench desktop container startup script.
+# LiveOS-Bench v1.0 desktop container startup script.
 #
-# Boots, in order:
-#   D-Bus (system + session)  -> AT-SPI2 accessibility bus -> PulseAudio virtual
-#   sink/source (LiveOS_Mic / LiveOS_Speaker) -> Xvfb :99 (1440x900x24) ->
-#   Openbox -> Dunst -> x11vnc (localhost) -> websockify (noVNC) -> os_daemon.py
-#   -> Chromium kiosk pointing at LiveSuite (http://localhost:8765).
+# Boots:
+#   D-Bus -> AT-SPI2 -> PulseAudio loopback -> Xvfb :99 (1440x900x24) ->
+#   Openbox -> Dunst -> x11vnc -> websockify -> os_daemon.py (/opt/venv/bin/python)
+#   -> Chromium with --remote-debugging-port=9222 pointing at LiveSuite (or blank).
 set -euo pipefail
 
 export DISPLAY="${DISPLAY:-:99}"
@@ -14,10 +13,13 @@ export HOME="${HOME:-/root}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+VENV_PY="/opt/venv/bin/python"
+if [ ! -x "${VENV_PY}" ]; then
+  VENV_PY="$(command -v python3)"
+fi
 
 mkdir -p "${HOME}/.config/openbox" "${HOME}/.config/dunst" /run/dbus /tmp/liveos
 
-# Install desktop config if not already present.
 if [ ! -f "${HOME}/.config/openbox/rc.xml" ]; then
   cp /etc/liveos/openbox-rc.xml "${HOME}/.config/openbox/rc.xml" 2>/dev/null || true
 fi
@@ -35,7 +37,6 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 # --- 1. D-Bus ---------------------------------------------------------------
-mkdir -p /run/dbus
 if command -v dbus-daemon >/dev/null 2>&1; then
   dbus-daemon --system --fork 2>/dev/null || true
 fi
@@ -43,9 +44,7 @@ if command -v dbus-launch >/dev/null 2>&1; then
   # shellcheck disable=SC2046
   eval "$(dbus-launch --sh-syntax)"
   export DBUS_SESSION_BUS_ADDRESS
-  echo "[entrypoint] DBUS_SESSION_BUS_ADDRESS=${DBUS_SESSION_BUS_ADDRESS:-}"
 else
-  # Fallback: a session bus address allows at-spi/dunst to attach best-effort.
   export DBUS_SESSION_BUS_ADDRESS="unix:path=/tmp/liveos/dbus-session"
   (dbus-daemon --session --address="${DBUS_SESSION_BUS_ADDRESS}" --fork 2>/dev/null || true)
 fi
@@ -67,7 +66,6 @@ if command -v pulseaudio >/dev/null 2>&1; then
   pulseaudio --start --exit-idle-time=-1 --disallow-exit 2>/dev/null \
     || pulseaudio --system --daemonize=yes --exit-idle-time=-1 2>/dev/null \
     || true
-  # Give the daemon a beat, then create loopback devices if absent.
   sleep 1
   if command -v pactl >/dev/null 2>&1; then
     pactl load-module module-null-sink sink_name=LiveOS_Speaker \
@@ -79,7 +77,7 @@ if command -v pulseaudio >/dev/null 2>&1; then
   fi
 fi
 
-# --- 4. Xvfb virtual framebuffer -------------------------------------------
+# --- 4. Xvfb virtual framebuffer (1440x900x24) -----------------------------
 Xvfb "${DISPLAY}" -screen 0 "${RESOLUTION}" -ac +extension GLX +render -noreset &
 PIDS+=($!)
 sleep 1
@@ -90,31 +88,29 @@ if command -v openbox >/dev/null 2>&1; then
   PIDS+=($!)
 fi
 
-# --- 6. Notification daemon (Dunst, top-right transient toasts) ------------
+# --- 6. Notification daemon (Dunst) ----------------------------------------
 if command -v dunst >/dev/null 2>&1; then
   dunst -conf "${HOME}/.config/dunst/dunstrc" &
   PIDS+=($!)
 fi
 
-# --- 7. x11vnc raw localhost VNC (<3ms) ------------------------------------
+# --- 7. x11vnc + noVNC -----------------------------------------------------
 if command -v x11vnc >/dev/null 2>&1; then
   x11vnc -display "${DISPLAY}" -localhost -nopw -forever -shared -wait 5 -defer 5 &
   PIDS+=($!)
 fi
-
-# --- 8. noVNC fullscreen loopback (WebSocket bridge) -----------------------
 if command -v websockify >/dev/null 2>&1; then
   websockify --web /usr/share/novnc 6080 localhost:5900 &
   PIDS+=($!)
 fi
 
-# --- 9. OS control daemon (FastAPI, port 8766) ------------------------------
-python3 "${SCRIPT_DIR}/os_daemon.py" &
+# --- 8. OS control & Lisp Machine introspection daemon (:8766) -------------
+PYTHONPATH="${APP_DIR}:${PYTHONPATH:-}" "${VENV_PY}" "${SCRIPT_DIR}/os_daemon.py" &
 PIDS+=($!)
 
-# --- 10. Chromium kiosk/app pointing at LiveSuite --------------------------
+# --- 9. Chromium with CDP (:9222) bound to localhost -----------------------
 BROWSER=""
-for candidate in google-chrome chromium chromium-browser google-chrome-stable; do
+for candidate in chromium chromium-browser google-chrome; do
   if command -v "${candidate}" >/dev/null 2>&1; then
     BROWSER="${candidate}"
     break
@@ -126,23 +122,20 @@ if [ -n "${BROWSER}" ]; then
     --no-sandbox \
     --disable-dev-shm-usage \
     --disable-gpu \
-    --disable-software-rasterizer \
+    --remote-debugging-address=127.0.0.1 \
+    --remote-debugging-port=9222 \
     --disable-features=TranslateUI \
     --no-first-run \
     --no-default-browser-check \
     --window-size=1440,900 \
     --window-position=0,0 \
-    --kiosk \
-    --app="http://localhost:8765" \
+    "about:blank" \
     >/tmp/liveos/chromium.log 2>&1 &
   PIDS+=($!)
 else
-  echo "[entrypoint] WARNING: no Chromium browser found; LiveSuite UI not launched." >&2
+  echo "[entrypoint] WARNING: no Chromium browser found." >&2
 fi
 
-echo "[entrypoint] LiveOS-Bench desktop is up (DISPLAY=${DISPLAY})."
-echo "[entrypoint] LiveSuite=8765 os_daemon=8766 vnc=5900 novnc=6080 rtp=8554"
-
-# Wait on the primary foreground process (os_daemon / chromium) so the
-# container stays alive; trap-based cleanup handles the rest.
+echo "[entrypoint] LiveOS-Bench v1.0 desktop is up (DISPLAY=${DISPLAY})."
+echo "[entrypoint] os_daemon=8766 cdp=9222 vnc=5900 novnc=6080"
 wait

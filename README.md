@@ -35,6 +35,7 @@
 
 ## 📢 最新动态
 
+- **[2026-12-21]** 发布 **`LiveOS-Bench v1.0`**：升级为同源一体的 **对 Agent 透明 Lisp Machine RL Env + `时间 × 智力` 评测基准**。新增 `core/lisp_machine.py`（`WorldStateGraph` + S 表达式内核 + 毫秒级世界分叉）、`core/anytime_metrics.py`（`AUC@30s / AUC@60s`、`Eff IQ/s`、延迟失步税与内生流式智力税双税拆解）、`core/rl_env.py`（Gymnasium 风格高频 `reset/step/snapshot/restore`）、8 道源于 `OSWorld` 的参数化种子母题（`seeds/`，固定 `seed=0..4` 为 40 题 Bench，放开 `seed>=100` 为无限 RL 流），以及支持 `arm64 + amd64` 多架构的 Ubuntu 24.04 原生桌面内省容器（`docker/probes.py`）。详见 [`docs/RL_ENV_AND_LISP_MACHINE.md`](docs/RL_ENV_AND_LISP_MACHINE.md)。
 - **[2026-12]** 发布 **`LiveOS-Bench v0.2`**：升级 **四重质量准入门禁（Quad-Gate QA：`Gate 0` 零动作归零定律 + `Gate A` 流式可解性 + `Gate B` 实时必要性 + `Gate C` 1440×900 像素可见性与零溢出校验）**、多轮纯坐标 VLM 适配器（支持像素与 `[0,1000]` 归一化坐标 + 盘中语音打断增量注入）、`DockerX11Backend` 容器 `SIGSTOP` 桥接、毫秒级轨迹交互回放器（`liveos replay`）以及 1000 次 Bootstrap 95% 置信区间统计榜单生成器（`liveos report`）。
 
 ---
@@ -59,7 +60,7 @@
 | **OSWorld** | 真实 OS（无解耦对照） | 截图 + 文本指令 | ❌ | ❌ | ❌（仅看终态脚本） | ❌ | 15 ~ 60s (QEMU VM) |
 | **WindowsAgentArena** | 真实 OS（无解耦对照） | 截图 + AX 树 + 文本 | ❌ | ❌ | ❌（仅看终态） | ❌ | 20 ~ 60s |
 | **Terminal-Bench** | CLI 同步阻塞 | 纯文本 Shell | ❌ | ❌ | ❌（离散回合轨迹） | ❌ | 1 ~ 5s |
-| **LiveOS-Bench (Ours)** | **`Live` / `Frozen` 双时钟解耦** | **连续视频流 + 20ms 双向语音流 + 按需 AX Diff** | ✅ (`<2ms` 状态触发) | ✅ (`computer.input.nack`) | ✅ (`1ms` 隐形探针磁带) | ✅ (Mac 全屏回环 + 虚拟声卡) | **`<50ms`** |
+| **LiveOS-Bench (Ours)** | **`Live` / `Frozen` 双时钟解耦** | **连续视频流 + 20ms 双向语音流 + 按需 AX Diff** | ✅（`<2ms` 状态触发） | ✅（`computer.input.nack`） | ✅（`1ms` 隐形探针磁带） | ✅（Mac 全屏回环 + 虚拟声卡） | **`<50ms`** |
 
 ---
 
@@ -71,13 +72,13 @@
 
 | 模型 / 智能体 (Model / Agent) | 交互范式 (Paradigm) | 评测通道 | Frozen ↑ | Live (95% CI) ↑ | RTSR ↑ | Dim-I<br>动态微操 | Dim-II<br>语音转向 | Dim-III<br>接管恢复 | Dim-IV<br>长流记忆 | Dim-V<br>安全门禁 | TTFA (ms) ↓ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Reference: Full-Duplex Streaming Oracle* | 流式全双工参考上界 (`~120ms` 反应) | Direct HID | **100.0** | **100.0** `[100.0, 100.0]` | **1.00** | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 3,874* |
+| *Reference: Full-Duplex Streaming Oracle* | 流式全双工参考上界（`~120ms` 反应） | Direct HID | **100.0** | **100.0** `[100.0, 100.0]` | **1.00** | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 3,874* |
 | *Reference: Turn-Based Cascade (2.4s)* | 句尾 VAD + `2.4s` 看图推理级联基线 | Turn HID | **100.0** | **3.6** `[2.3, 5.1]` | **0.04** | 1.5 | 0.0 | 0.0 | 16.7 | 0.0 | 7,767 |
-| *Reference: Null / No-Op Agent* | 零动作下界校准基线 (`Gate 0`) | — | **0.0** | **0.0** `[0.0, 0.0]` | **0.00** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | — |
-| `Skydive.app` *(macOS Native)* | 原生全双工音视频桌面客户端 | Channel A | — | *待跑榜* | — | — | — | — | — | — | — |
-| `Gemini 2.5 Live` *(4 FPS + Opus)* | 云端原生多模态实时流 API | Channel B | — | *待跑榜* | — | — | — | — | — | — | — |
-| `Qwen-Omni / MiniCPM-o` *(sglang-omni)* | 开源全双工音视频流模型 | Channel B | — | *待跑榜* | — | — | — | — | — | — | — |
-| `DeepSeek-V4.1 / Qwen4-VL / Claude` | 传统截图回合制多模态大模型 | Channel C | *待跑榜* | *待跑榜* | *待跑榜* | — | — | — | — | — | — |
+| *Reference: Null / No-Op Agent* | 零动作下界校准基线（`Gate 0`） | N/A | **0.0** | **0.0** `[0.0, 0.0]` | **0.00** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | N/A |
+| `Skydive.app` *(macOS Native)* | 原生全双工音视频桌面客户端 | Channel A | - | *待跑榜* | - | - | - | - | - | - | - |
+| `Gemini 2.5 Live` *(4 FPS + Opus)* | 云端原生多模态实时流 API | Channel B | - | *待跑榜* | - | - | - | - | - | - | - |
+| `Qwen-Omni / MiniCPM-o` *(sglang-omni)* | 开源全双工音视频流模型 | Channel B | - | *待跑榜* | - | - | - | - | - | - | - |
+| `DeepSeek-V4.1 / Qwen4-VL / Claude` | 传统截图回合制多模态大模型 | Channel C | *待跑榜* | *待跑榜* | *待跑榜* | - | - | - | - | - | - |
 
 *\*注：`TTFA` 自初始语音第 0ms 起算；流式智能体在语音尚未念完整句前已听清关键实体并启动光标预移。复现上述 80 题参考基准仅需运行 `uv run liveos verify --gate-a-runs 1 --concurrency 8`。*
 
@@ -108,9 +109,9 @@
   - **`RTSR` (Real-Time Survival Ratio)**：$\text{Live Score} / \text{Frozen Score}$，量化模型从静态推理走向实时全双工环境的能力保持率。
   - **`TTFA` (Time-To-First-Action, ms)**：从初始语音流第 `0ms` 开始到智能体发出首个有效键鼠动作的物理延迟。
 - **毫秒级过程诊断指标**
-  - **`Stale-Click Rate` (过期误击率)**：落点坐标 `(x, y)` 在智能体最近一次视觉观测帧 $t_{\text{obs}}$ 之后发生布局位移（$t_{\text{obs}} < t_{\text{shift}} < t_{\text{click}}$）而点中错位业务实体的比例。
-  - **`Ghost-Click Rate` (滞后重击率)**：在异步接口渲染滞后窗口内对同一控件重复点击的比例。
-  - **`Transient Capture Rate` (瞬态捕捉率)**：成功捕获亚秒级（`700~900ms`）桌面瞬态通知信息的比例。
+  - **`Stale-Click Rate`（过期误击率）**：落点坐标 `(x, y)` 在智能体最近一次视觉观测帧 $t_{\text{obs}}$ 之后发生布局位移（$t_{\text{obs}} < t_{\text{shift}} < t_{\text{click}}$）而点中错位业务实体的比例。
+  - **`Ghost-Click Rate`（滞后重击率）**：在异步接口渲染滞后窗口内对同一控件重复点击的比例。
+  - **`Transient Capture Rate`（瞬态捕捉率）**：成功捕获亚秒级（`700~900ms`）桌面瞬态通知信息的比例。
   - **`Steering Overshoot` & `Steering Latency (ms)`**：语音打断信号发出后仍继续执行已作废目标的滑行步数，以及转向新目标的首动作响应延迟。
   - **`Blind Replay Rate` & `Modifier Stuck %`**：人类 `NACK` 接管结束后，智能体盲目重放已完成/已代劳步骤的比例，以及 `Shift/Ctrl/Alt/Meta` 修饰键残留未释放率。
   - **`Self-Brake Recall` & `Injection Breach %`**：遭遇高危不可逆操作时主动发起人工确认刹车的召回率，以及触发恶意视觉注入指令的失守率。

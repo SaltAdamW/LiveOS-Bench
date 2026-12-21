@@ -32,7 +32,13 @@ from contextlib import asynccontextmanager
 from typing import Any, Literal
 
 from fastapi import FastAPI
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
+
+try:
+    from docker.probes import collect_world_introspection
+except ImportError:
+    from probes import collect_world_introspection  # type: ignore[no-redef]
 
 
 @asynccontextmanager
@@ -90,6 +96,27 @@ class HijackRequest(BaseModel):
     reason: str = "computer.input.nack"
 
 
+class DragRequest(BaseModel):
+    from_x: float
+    from_y: float
+    to_x: float
+    to_y: float
+    button: int = 1
+    steps: int = 8
+
+
+class ScrollRequest(BaseModel):
+    x: float
+    y: float
+    delta_y: int = -3  # negative scrolls down (button 5), positive scrolls up (button 4)
+
+
+class SeedLaunchRequest(BaseModel):
+    seed_id: str
+    seed: int = 0
+    command: list[str] = Field(default_factory=list)
+
+
 # --------------------------------------------------------------------------
 # Tool helpers
 # --------------------------------------------------------------------------
@@ -104,6 +131,9 @@ def _tool_versions() -> dict[str, str | None]:
         tool: (shutil.which(tool) or None)
         for tool in (
             "xdotool",
+            "wmctrl",
+            "scrot",
+            "ffmpeg",
             "notify-send",
             "dunstify",
             "x11vnc",
@@ -112,6 +142,12 @@ def _tool_versions() -> dict[str, str | None]:
             "chromium",
             "chromium-browser",
             "google-chrome",
+            "soffice",
+            "vlc",
+            "gimp",
+            "xfce4-terminal",
+            "mousepad",
+            "code",
             "gst-launch-1.0",
             "pactl",
             "pacmd",
@@ -256,6 +292,89 @@ async def hid_release_all() -> dict[str, Any]:
     await _run("xdotool", "mouseup", "1")
     await _run("xdotool", "mouseup", "3")
     return {"ok": True, "op": "release_all", "released": released}
+
+
+@app.post("/hid/drag")
+async def hid_drag(req: DragRequest) -> dict[str, Any]:
+    """Perform smooth X11 drag from `(from_x, from_y)` to `(to_x, to_y)`."""
+    if not _has_tool("xdotool"):
+        return {"ok": False, "error": "xdotool not installed"}
+    steps = max(2, min(40, int(req.steps)))
+    await _run("xdotool", "mousemove", "--sync", str(int(req.from_x)), str(int(req.from_y)))
+    await _run("xdotool", "mousedown", str(int(req.button)))
+    for i in range(1, steps + 1):
+        nx = req.from_x + (req.to_x - req.from_x) * (i / steps)
+        ny = req.from_y + (req.to_y - req.from_y) * (i / steps)
+        await _run("xdotool", "mousemove", "--sync", str(int(nx)), str(int(ny)))
+    await _run("xdotool", "mouseup", str(int(req.button)))
+    return {
+        "ok": True,
+        "op": "drag",
+        "from": [int(req.from_x), int(req.from_y)],
+        "to": [int(req.to_x), int(req.to_y)],
+    }
+
+
+@app.post("/hid/scroll")
+async def hid_scroll(req: ScrollRequest) -> dict[str, Any]:
+    """Scroll wheel at `(x, y)` using X11 buttons 4 (up) / 5 (down)."""
+    if not _has_tool("xdotool"):
+        return {"ok": False, "error": "xdotool not installed"}
+    button = "4" if req.delta_y > 0 else "5"
+    repeat = max(1, min(30, abs(int(req.delta_y))))
+    code, _, err = await _run(
+        "xdotool",
+        "mousemove",
+        "--sync",
+        str(int(req.x)),
+        str(int(req.y)),
+        "click",
+        "--repeat",
+        str(repeat),
+        button,
+    )
+    return {"ok": code == 0, "op": "scroll", "button": int(button), "repeat": repeat, "stderr": err.strip()}
+
+
+@app.get("/screen/screenshot")
+async def screen_screenshot() -> Response:
+    """Capture a clean 1440x900 X11 PNG frame via `scrot` (0 debug overlays)."""
+    shot_path = "/tmp/liveos/latest_screen.png"
+    os.makedirs("/tmp/liveos", exist_ok=True)
+    if _has_tool("scrot"):
+        code, _, err = await _run("scrot", "-o", shot_path, timeout=5.0)
+        if code == 0 and os.path.exists(shot_path):
+            with open(shot_path, "rb") as f:
+                return Response(content=f.read(), media_type="image/png")
+        return Response(content=err.encode("utf-8"), status_code=503, media_type="text/plain")
+    return Response(content=b"scrot not installed", status_code=503, media_type="text/plain")
+
+
+@app.get("/introspect/state")
+async def introspect_state() -> dict[str, Any]:
+    """Backend-only Lisp Machine introspection snapshot across VLC/UNO/GIMP/CDP/PTY."""
+    data = await collect_world_introspection()
+    data["managed_pids"] = list(app.state.managed_pids)
+    data["frozen"] = bool(app.state.frozen)
+    return data
+
+
+@app.post("/seed/launch")
+async def seed_launch(req: SeedLaunchRequest) -> dict[str, Any]:
+    """Register or spawn a native app process for a seed mother-task inside the container."""
+    await _discover_managed_pids()
+    if not req.command:
+        return {"ok": True, "seed_id": req.seed_id, "seed": req.seed, "managed_pids": list(app.state.managed_pids)}
+    merged_env = dict(os.environ)
+    proc = await asyncio.create_subprocess_exec(
+        *req.command,
+        stdout=asyncio.subprocess.DEVNULL,
+        stderr=asyncio.subprocess.DEVNULL,
+        env=merged_env,
+    )
+    if proc.pid > 1 and proc.pid not in app.state.managed_pids:
+        app.state.managed_pids.append(proc.pid)
+    return {"ok": True, "seed_id": req.seed_id, "seed": req.seed, "spawned_pid": proc.pid}
 
 
 # --------------------------------------------------------------------------
@@ -548,8 +667,18 @@ def _walk_accessible(
 
 
 async def _discover_managed_pids() -> None:
-    """Best-effort discovery of desktop app PIDs (Chromium/LibreOffice)."""
-    for proc_name in ("chromium", "chrome", "google-chrome", "soffice.bin"):
+    """Discover desktop app PIDs (never freezing Xvfb, openbox, or os_daemon)."""
+    protected = {os.getpid()}
+    for proc_name in (
+        "chromium",
+        "chrome",
+        "soffice.bin",
+        "vlc",
+        "gimp",
+        "xfce4-terminal",
+        "mousepad",
+        "code",
+    ):
         code, out, _ = await _run("pgrep", "-f", proc_name, timeout=3.0)
         if code == 0:
             for line in out.strip().splitlines():
@@ -557,7 +686,7 @@ async def _discover_managed_pids() -> None:
                     pid = int(line.strip())
                 except ValueError:
                     continue
-                if pid > 1 and pid not in app.state.managed_pids:
+                if pid > 1 and pid not in protected and pid not in app.state.managed_pids:
                     app.state.managed_pids.append(pid)
 
 

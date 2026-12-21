@@ -183,6 +183,8 @@ class GradeResult(BaseModel):
     subscores: dict[str, float] = Field(default_factory=dict)
     failure_codes: list[str] = Field(default_factory=list)
     metrics: ProcessMetrics = Field(default_factory=ProcessMetrics)
+    anytime: dict[str, Any] = Field(default_factory=dict)
+    progress_curve: list[dict[str, float]] = Field(default_factory=list)
     explanation: str = ""
     duration_ms: float = 0.0
 

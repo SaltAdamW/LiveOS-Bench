@@ -14,3 +14,4 @@ tasks/*/app_seed/audio/*.wav
 *.sqlite3-journal
 *.db
 .DS_Store
+.env

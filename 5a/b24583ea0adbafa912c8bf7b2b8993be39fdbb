@@ -1,0 +1,18 @@
+index.html
+  h_51a466375bd2a8 1-717
+robots.txt
+  h_51a466375bd2a8 1-4
+sitemap.xml
+  h_51a466375bd2a8 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "5ab24583ea0adbafa912c8bf7b2b8993be39fdbb",
+  "prompts": {},
+  "humans": {
+    "h_51a466375bd2a8": {
+      "author": "whwhwh <15385368723@163.com>"
+    }
+  }
+}

@@ -634,13 +634,13 @@ async def evaluate_gemini_live_on_seed(
                 pass
             finally:
                 stop_evt.set()
-                with contextlib.suppress(Exception):
-                    await session.complete()
                 for t in (st, rt):
                     if not t.done():
                         t.cancel()
-                        with contextlib.suppress(asyncio.CancelledError):
-                            await t
+                        with contextlib.suppress(asyncio.CancelledError, Exception):
+                            await asyncio.wait_for(t, timeout=2.0)
+                with contextlib.suppress(Exception):
+                    await asyncio.wait_for(session.complete(), timeout=4.0)
 
         res = env.finalize_grade(agent_name=spec.name)
         mean_lat = round(sum(latencies) / len(latencies), 1) if latencies else 0.0
@@ -802,16 +802,39 @@ async def run_real_model_suite(
 
         async def _run_job(spec: RealModelSpec, sid: str, s: int, mode: ClockMode):
             async with sem:
-                res, meta = await evaluate_model_on_seed(
-                    spec=spec,
-                    seed_id=sid,
-                    seed=s,
-                    clock_mode=mode,
-                    max_steps=max_steps,
-                    client=http,
-                    backend=backend,
-                    docker_url=docker_url,
-                )
+                try:
+                    res, meta = await asyncio.wait_for(
+                        evaluate_model_on_seed(
+                            spec=spec,
+                            seed_id=sid,
+                            seed=s,
+                            clock_mode=mode,
+                            max_steps=max_steps,
+                            client=http,
+                            backend=backend,
+                            docker_url=docker_url,
+                        ),
+                        timeout=120.0,
+                    )
+                except asyncio.TimeoutError:
+                    env_fb = LiveOSRLEnv(seed_id=sid, clock_mode=mode, capture_pixels=False)
+                    await env_fb.reset(seed=s)
+                    res = env_fb.finalize_grade(agent_name=spec.name)
+                    await env_fb.close()
+                    meta = {
+                        "model": spec.name,
+                        "model_id": spec.model_id,
+                        "provider": spec.provider,
+                        "seed_id": sid,
+                        "seed": s,
+                        "clock_mode": mode.value,
+                        "mean_api_latency_ms": 0.0,
+                        "steps_taken": 0,
+                        "api_errors": 1,
+                        "trace": [{"error": "EPISODE_HARD_TIMEOUT_120S"}],
+                    }
+                with (out_dir / "checkpoint.jsonl").open("a", encoding="utf-8") as ck:
+                    ck.write(json.dumps({"result": res.model_dump(), "meta": meta}, ensure_ascii=False) + "\n")
                 print(
                     f"[{spec.name:<22}] {sid:<36} s={s} {mode.value:<6} | "
                     f"score={res.score:.2f} P={res.anytime.get('final_progress',0):.2f} "

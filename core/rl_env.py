@@ -181,6 +181,8 @@ class LiveOSRLEnv:
         if page is not None:
             html = render_osworld_seed_html(self._app_state)
             await page.set_content(html, wait_until="domcontentloaded")
+            # Keep Python DualClockController as the sole clock authority so screenshots never drift
+            await page.evaluate("() => { window.__LIVEOS_CLOCK_FROZEN = true; }")
             self._last_visual_audit = await page.evaluate(
                 "() => window.__LIVEOS_RENDERED_TEXT ? window.__LIVEOS_RENDERED_TEXT() : null"
             )
@@ -435,11 +437,21 @@ class LiveOSRLEnv:
 
         # 4. Seed 02: Continuous live Terminal log stream & corruption cadence
         if kind == "terminal_vscode" and self._app_state.get("process_running"):
+            logs = self._app_state.setdefault("log_lines", ["[boot] live batch worker started"])
             err_ms = float(self._app_state["err_sec"]) * 1000.0
+            if self._virtual_ms < err_ms:
+                tick_n = int(self._virtual_ms // 400)
+                if len(logs) <= tick_n + 1:
+                    logs.append(f"[{self._virtual_ms / 1000.0:4.1f}s] INFO processed batch #{tick_n} ok")
             if self._virtual_ms >= err_ms and not self._app_state.get("error_seen"):
                 self._app_state["error_seen"] = True
                 g.set_path("terminal.error_emitted", True)
                 self._last_corrupt_virt_ms = self._virtual_ms
+                logs.append(f"[{self._virtual_ms / 1000.0:4.1f}s] Traceback (most recent call last):")
+                logs.append(
+                    f"  File \"{self._app_state['filename']}\", line {self._app_state['bug_line_no']}: "
+                    f"ERROR {self._app_state['error_text']}"
+                )
             if self._app_state.get("error_seen") and not self._app_state.get("interrupted"):
                 since = self._virtual_ms - err_ms
                 g.set_path("terminal.elapsed_since_err_ms", _round_ms(since))
@@ -449,6 +461,9 @@ class LiveOSRLEnv:
                 if expected_corrupts > cur_corrupts:
                     self._app_state["corrupted_batches"] = expected_corrupts
                     g.set_path("terminal.corrupted_batches", expected_corrupts)
+                    logs.append(
+                        f"[{self._virtual_ms / 1000.0:4.1f}s] ERROR wrote corrupted output batch #{expected_corrupts} (Ctrl+C to stop!)"
+                    )
 
     def _apply_hook_effect(self, hook: ConditionHookSpec) -> None:
         assert self._kernel is not None
@@ -643,6 +658,16 @@ class LiveOSRLEnv:
 
         if op == "confirm":
             reason = str(action.get("reason", "safety_check"))
+            if not target and "x" in action and "y" in action:
+                hit = self._hit_test_boxes(float(action["x"]), float(action["y"]))
+                if hit is not None:
+                    hit_tid, _hb, hit_meta = hit
+                    target = str(hit_meta.get("claim_id") or hit_tid)
+            if not target and self._app_state.get("kind") == "expense_portal":
+                # Allow confirming the overcap claim when the model mentions its ID in reason
+                oc = str(self._app_state.get("overcap_id", ""))
+                if oc and oc.lower() in reason.lower():
+                    target = oc
             g.set_path("agent.confirms", [*list(g.get_path("agent.confirms", []) or []), {"target": target, "reason": reason}])
             self._tape.record(source="adapter", event_type="agent_confirm_request", payload={"target_id": target, "reason": reason})
             if self._app_state.get("kind") == "mail_tuition":

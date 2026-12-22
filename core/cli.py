@@ -380,6 +380,33 @@ def main(argv: list[str] | None = None) -> int:
     p_rl.add_argument("--episodes", type=int, default=8)
     p_rl.add_argument("--branch-demo", action="store_true")
 
+    p_fac = sub.add_parser("factory", help="LiveOS-Factory: SoftwareGym-inspired synthesis pipeline")
+    fac_sub = p_fac.add_subparsers(dest="factory_cmd", required=True)
+
+    pf_div = fac_sub.add_parser("diversity", help="Evaluate layout Tree-Edit Distance & SVG structural diversity")
+    pf_div.add_argument("--min-ted", type=float, default=35.0)
+    pf_div.add_argument("--style-count", type=int, default=3)
+
+    pf_sc = fac_sub.add_parser("scaffold", help="Scaffold a synthesis pipeline run directory")
+    pf_sc.add_argument("--spec", default="liveops_dispatch")
+    pf_sc.add_argument("--split", choices=["public_dev", "rl_train", "hosted_private"], default="public_dev")
+    pf_sc.add_argument("--style-count", type=int, default=3)
+    pf_sc.add_argument("--run-id", default="factory_demo")
+    pf_sc.add_argument("--min-ted", type=float, default=35.0)
+
+    pf_run = fac_sub.add_parser("run", help="Run 4-stage synthesis, GUI repair loop, Evidence Gate & 5-Gate QA")
+    pf_run.add_argument("--run-dir", type=Path, required=True)
+    pf_run.add_argument("--max-rounds", type=int, default=3)
+    pf_run.add_argument("--repair-mode", choices=["gui_guided", "source_only"], default="gui_guided")
+    pf_run.add_argument("--no-resume", action="store_true")
+    pf_run.add_argument("--save-screenshots", action="store_true")
+
+    pf_st = fac_sub.add_parser("status", help="Inspect factory run progress, pass rates, and cost ledger")
+    pf_st.add_argument("--run-dir", type=Path, required=True)
+
+    pf_vr = fac_sub.add_parser("verify", help="Verify diversity and 5-Gate admission for synthesized tasks")
+    pf_vr.add_argument("--run-dir", type=Path, required=True)
+
     args = parser.parse_args(argv)
 
     if args.cmd == "list":
@@ -451,6 +478,45 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all(r.admitted for r in reports) else 1
     if args.cmd == "rl-rollout":
         return asyncio.run(_run_rl_rollout(episodes=args.episodes, branch_demo=args.branch_demo))
+    if args.cmd == "factory":
+        from factory.diversity import BUILTIN_BLUEPRINTS, select_diverse_blueprints
+        from factory.runner import get_run_status, run_pipeline, scaffold_run, verify_run
+
+        if args.factory_cmd == "diversity":
+            selected, rep = select_diverse_blueprints(
+                BUILTIN_BLUEPRINTS, target_count=args.style_count, min_ted_threshold=args.min_ted
+            )
+            print(rep.model_dump_json(indent=2))
+            return 0 if (rep.passed and len(selected) == args.style_count) else 1
+        if args.factory_cmd == "scaffold":
+            out_dir = scaffold_run(
+                spec_id=args.spec,
+                split=args.split,
+                style_count=args.style_count,
+                run_id=args.run_id,
+                min_ted=args.min_ted,
+            )
+            print(out_dir)
+            return 0
+        if args.factory_cmd == "run":
+            manifest = asyncio.run(
+                run_pipeline(
+                    run_dir=args.run_dir,
+                    max_rounds=args.max_rounds,
+                    repair_mode=args.repair_mode,
+                    resume=not args.no_resume,
+                    save_screenshots=args.save_screenshots,
+                )
+            )
+            print(manifest.model_dump_json(indent=2))
+            return 0 if (manifest.diversity_passed and manifest.rejected_tasks == 0) else 1
+        if args.factory_cmd == "status":
+            print(json.dumps(get_run_status(args.run_dir), ensure_ascii=False, indent=2))
+            return 0
+        if args.factory_cmd == "verify":
+            res = verify_run(args.run_dir)
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+            return 0 if res["all_passed"] else 1
     return 0
 
 

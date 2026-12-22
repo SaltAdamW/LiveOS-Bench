@@ -9,6 +9,8 @@ build/
 *.egg-info/
 runs/
 results/
+hosted_output/
+factory_output/
 tasks/*/app_seed/audio/*.wav
 *.sqlite3
 *.sqlite3-journal

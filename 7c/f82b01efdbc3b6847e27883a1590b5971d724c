@@ -1,0 +1,46 @@
+.gitignore
+  h_51a466375bd2a8 12-13
+core/cli.py
+  h_51a466375bd2a8 383-409,481-519
+docs/SYNTHESIS_PIPELINE.md
+  h_51a466375bd2a8 1-130
+factory/__init__.py
+  h_51a466375bd2a8 1-46
+factory/builder.py
+  h_51a466375bd2a8 1-455
+factory/cost.py
+  h_51a466375bd2a8 1-97
+factory/diversity.py
+  h_51a466375bd2a8 1-503
+factory/evidence_tree.py
+  h_51a466375bd2a8 1-145
+factory/gui_eval.py
+  h_51a466375bd2a8 1-258
+factory/manifest.py
+  h_51a466375bd2a8 1-111
+factory/repair_loop.py
+  h_51a466375bd2a8 1-147
+factory/runner.py
+  h_51a466375bd2a8 1-278
+factory/spec.py
+  h_51a466375bd2a8 1-198
+factory/task_synth.py
+  h_51a466375bd2a8 1-344
+tests/test_factory_diversity.py
+  h_51a466375bd2a8 1-83
+tests/test_factory_evidence_tree.py
+  h_51a466375bd2a8 1-127
+tests/test_factory_runner.py
+  h_51a466375bd2a8 1-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "7cf82b01efdbc3b6847e27883a1590b5971d724c",
+  "prompts": {},
+  "humans": {
+    "h_51a466375bd2a8": {
+      "author": "whwhwh <15385368723@163.com>"
+    }
+  }
+}

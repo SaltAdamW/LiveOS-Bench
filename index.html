@@ -586,9 +586,9 @@ pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
   <section id="top" class="hero">
     <div class="container">
       <div class="news-pill">
-        <span class="news-tag">v1.0.0</span>
-        <span data-i18n="en">Dec 21, 2026 · Added Anytime AUC metrics, Dual-Tax breakdown, 8 OSWorld seed families &amp; hosted anti-contamination policy.</span>
-        <span data-i18n="zh">2026-12-21 · 上线 Anytime AUC 指标、双税拆解、8 类 OSWorld 同源母题，以及闭源托管防污染评测规范。</span>
+        <span class="news-tag">v1.0</span>
+        <span data-i18n="en">Dec 22, 2026 · Published 8-model × 4-paradigm real leaderboard (128 pure-pixel episodes) &amp; LiveOS-Factory synthesis pipeline.</span>
+        <span data-i18n="zh">2026-12-22 · 发布 8 模型 × 4 范式真实纯像素总榜（128 episodes）及 LiveOS-Factory 合成流水线。</span>
       </div>
 
       <h1>LiveOS-Bench</h1>
@@ -637,12 +637,12 @@ pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
 
       <div class="stats-strip">
         <div class="stat-cell">
-          <div class="stat-val">80</div>
-          <div class="stat-lbl"><span data-i18n="en">Held-out official tasks (5 × 16, hosted private)</span><span data-i18n="zh">闭源托管官方任务（5 维度 × 16 题）</span></div>
+          <div class="stat-val">8 Models / 128</div>
+          <div class="stat-lbl"><span data-i18n="en">Real pure-pixel dual-clock episodes</span><span data-i18n="zh">真实纯像素双时钟局数（4 范式）</span></div>
         </div>
         <div class="stat-cell">
-          <div class="stat-val">40 + &infin;</div>
-          <div class="stat-lbl"><span data-i18n="en">OSWorld-derived seed bench + private RL stream</span><span data-i18n="zh">OSWorld 母题评测 + 私有无限 RL 流</span></div>
+          <div class="stat-val">80</div>
+          <div class="stat-lbl"><span data-i18n="en">Held-out official tasks (5 × 16, hosted private)</span><span data-i18n="zh">闭源托管官方任务（5 维度 × 16 题）</span></div>
         </div>
         <div class="stat-cell">
           <div class="stat-val">Live / Frozen</div>
@@ -710,24 +710,188 @@ pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
         <span data-i18n="zh">双时钟解耦排行榜（Hosted Verified）</span>
       </h2>
       <p class="section-desc">
-        <span data-i18n="en">Click numeric column headers to sort. Official entries are executed server-side against the hosted private split to prevent contamination. Reference baselines establish verified upper and lower bounds (<code>Gate 0 / A / B</code>).</span>
-        <span data-i18n="zh">点击数字列头可排序。正式榜单成绩均在托管闭源测试集上隔离复现。当前展示已通过五重门禁验证的标准参考上下界与开放提榜槽位。</span>
+        <span data-i18n="en">Click numeric column headers to sort. Tab 1 reports 128 real pure-pixel episodes across 8 models and 4 paradigms; Tab 2 breaks down per-seed scores; Tab 3 tracks the held-out 80-task split and reference bounds.</span>
+        <span data-i18n="zh">点击数字列头可排序。首表展示 8 模型 × 4 范式共 128 局真实纯像素评测结果；第二表展示分题明细；第三表为闭源托管 80 题正式集参考上下界与待跑榜槽位。</span>
       </p>
 
       <div data-tabs>
         <div class="tabs-bar" role="tablist" aria-label="Leaderboard suite selector">
-          <button class="tab-btn" type="button" role="tab" id="lb-tab-80" aria-controls="lb-panel-80" aria-selected="true">
-            <span data-i18n="en">Full-Duplex 80-Task Split (Hosted)</span>
-            <span data-i18n="zh">80 题全双工正式集（托管）</span>
+          <button class="tab-btn" type="button" role="tab" id="lb-tab-real" aria-controls="lb-panel-real" aria-selected="true">
+            <span data-i18n="en">v1.0 Real 8-Model Leaderboard (128 Episodes)</span>
+            <span data-i18n="zh">v1.0 真实 8 模型总榜（128 局）</span>
           </button>
-          <button class="tab-btn" type="button" role="tab" id="lb-tab-v1" aria-controls="lb-panel-v1" aria-selected="false">
-            <span data-i18n="en">v1.0 Seed Calibration (Time × IQ)</span>
-            <span data-i18n="zh">v1.0 母题标定（时间 × 智力双税）</span>
+          <button class="tab-btn" type="button" role="tab" id="lb-tab-seeds" aria-controls="lb-panel-seeds" aria-selected="false">
+            <span data-i18n="en">Per-Seed Breakdown (Frozen / Live)</span>
+            <span data-i18n="zh">分题明细（Frozen / Live）</span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="lb-tab-80" aria-controls="lb-panel-80" aria-selected="false">
+            <span data-i18n="en">80-Task Hosted Split</span>
+            <span data-i18n="zh">80 题全双工正式集（托管）</span>
           </button>
         </div>
 
-        <!-- Tab 1: 80-Task Leaderboard -->
-        <div class="tab-panel" role="tabpanel" id="lb-panel-80" aria-labelledby="lb-tab-80">
+        <!-- Tab 1: Real 8-Model Empirical Leaderboard -->
+        <div class="tab-panel" role="tabpanel" id="lb-panel-real" aria-labelledby="lb-tab-real">
+          <div class="lb-controls">
+            <div class="filter-pills">
+              <button class="filter-pill" type="button" data-lb-group="table-lb-real" data-lb-filter="all" aria-pressed="true"><span data-i18n="en">All (8)</span><span data-i18n="zh">全部 (8)</span></button>
+              <button class="filter-pill" type="button" data-lb-group="table-lb-real" data-lb-filter="closed" aria-pressed="false"><span data-i18n="en">Closed VLM</span><span data-i18n="zh">闭源 VLM</span></button>
+              <button class="filter-pill" type="button" data-lb-group="table-lb-real" data-lb-filter="stream" aria-pressed="false"><span data-i18n="en">Live / Omni</span><span data-i18n="zh">实时流 / Omni</span></button>
+              <button class="filter-pill" type="button" data-lb-group="table-lb-real" data-lb-filter="open" aria-pressed="false"><span data-i18n="en">Open-Weight</span><span data-i18n="zh">开源模型</span></button>
+            </div>
+            <a class="btn-outline" href="https://github.com/SaltAdamW/LiveOS-Bench/blob/main/results/MASTER_LEADERBOARD_8_MODELS.md" target="_blank" rel="noopener"><span data-i18n="en">Source Markdown ↗</span><span data-i18n="zh">查看原始榜单 ↗</span></a>
+          </div>
+
+          <div class="table-wrap">
+            <table id="table-lb-real" class="sortable-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;text-align:center;">#</th>
+                  <th><span data-i18n="en">Model</span><span data-i18n="zh">模型</span></th>
+                  <th><span data-i18n="en">Paradigm</span><span data-i18n="zh">架构范式</span></th>
+                  <th class="num sortable"><span data-i18n="en">Latency ms</span><span data-i18n="zh">均值延迟 ms</span><span class="sort-arrow"></span></th>
+                  <th class="num sortable">Frozen ↑<span class="sort-arrow"></span></th>
+                  <th class="num sortable sorted-desc">Live ↑<span class="sort-arrow"></span></th>
+                  <th class="num sortable"><span data-i18n="en">Latency Tax ↓</span><span data-i18n="zh">延迟税 ↓</span><span class="sort-arrow"></span></th>
+                  <th class="num sortable"><span data-i18n="en">IQ Tax ↓</span><span data-i18n="zh">智力税 ↓</span><span class="sort-arrow"></span></th>
+                  <th class="num sortable">Live AUC@60s ↑<span class="sort-arrow"></span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-kind="closed">
+                  <td class="rank-num">1</td>
+                  <td class="cell-main"><code>gpt-6.1-sol</code></td>
+                  <td class="nowrap">Closed Turn VLM</td>
+                  <td class="num" data-val="5737">5,737</td>
+                  <td class="num" data-val="0.744">0.744</td>
+                  <td class="num" data-val="0.375"><strong>0.375</strong></td>
+                  <td class="num" data-val="0.369">0.369</td>
+                  <td class="num" data-val="0.012">0.012</td>
+                  <td class="num" data-val="0.272">0.272</td>
+                </tr>
+                <tr data-kind="closed" class="row-hl">
+                  <td class="rank-num">2</td>
+                  <td class="cell-main"><code>gpt-6.2-astra</code> <span class="badge">Ceil</span></td>
+                  <td class="nowrap">Closed Turn VLM</td>
+                  <td class="num" data-val="4747">4,747</td>
+                  <td class="num" data-val="0.756"><strong>0.756</strong></td>
+                  <td class="num" data-val="0.369"><strong>0.369</strong></td>
+                  <td class="num" data-val="0.387">0.387</td>
+                  <td class="num" data-val="0.000">0.000</td>
+                  <td class="num" data-val="0.328"><strong>0.328</strong></td>
+                </tr>
+                <tr data-kind="closed">
+                  <td class="rank-num">3</td>
+                  <td class="cell-main"><code>gpt-6.1-terra</code></td>
+                  <td class="nowrap">Closed Fast VLM</td>
+                  <td class="num" data-val="3687">3,687</td>
+                  <td class="num" data-val="0.644">0.644</td>
+                  <td class="num" data-val="0.319"><strong>0.319</strong></td>
+                  <td class="num" data-val="0.325">0.325</td>
+                  <td class="num" data-val="0.112">0.112</td>
+                  <td class="num" data-val="0.305">0.305</td>
+                </tr>
+                <tr data-kind="stream">
+                  <td class="rank-num">4</td>
+                  <td class="cell-main"><code>qwen3.8-omni-flash</code></td>
+                  <td class="nowrap">Omni Flash VLM</td>
+                  <td class="num" data-val="5139">5,139</td>
+                  <td class="num" data-val="0.506">0.506</td>
+                  <td class="num" data-val="0.156"><strong>0.156</strong></td>
+                  <td class="num" data-val="0.350">0.350</td>
+                  <td class="num" data-val="0.250">0.250</td>
+                  <td class="num" data-val="0.172">0.172</td>
+                </tr>
+                <tr data-kind="stream">
+                  <td class="rank-num">5</td>
+                  <td class="cell-main"><code>gemini-live-1</code> <span class="badge badge-ok">WS Live</span></td>
+                  <td class="nowrap">Real-Time WS Live</td>
+                  <td class="num" data-val="1352"><strong>1,352</strong></td>
+                  <td class="num" data-val="0.150">0.150</td>
+                  <td class="num" data-val="0.125"><strong>0.125</strong></td>
+                  <td class="num" data-val="0.025"><strong>0.025</strong></td>
+                  <td class="num" data-val="0.606">0.606</td>
+                  <td class="num" data-val="0.187">0.187</td>
+                </tr>
+                <tr data-kind="open">
+                  <td class="rank-num">6</td>
+                  <td class="cell-main"><code>qwen3-vl-235b-a22b</code></td>
+                  <td class="nowrap">Open 235B MoE</td>
+                  <td class="num" data-val="2247">2,247</td>
+                  <td class="num" data-val="0.050">0.050</td>
+                  <td class="num" data-val="0.094"><strong>0.094</strong></td>
+                  <td class="num" data-val="0.000">0.000</td>
+                  <td class="num" data-val="0.706">0.706</td>
+                  <td class="num" data-val="0.202">0.202</td>
+                </tr>
+                <tr data-kind="open">
+                  <td class="rank-num">7</td>
+                  <td class="cell-main"><code>qwen3-vl-30b-a3b</code></td>
+                  <td class="nowrap">Open 30B MoE</td>
+                  <td class="num" data-val="1970">1,970</td>
+                  <td class="num" data-val="0.031">0.031</td>
+                  <td class="num" data-val="0.050"><strong>0.050</strong></td>
+                  <td class="num" data-val="0.000">0.000</td>
+                  <td class="num" data-val="0.725">0.725</td>
+                  <td class="num" data-val="0.091">0.091</td>
+                </tr>
+                <tr data-kind="open">
+                  <td class="rank-num">8</td>
+                  <td class="cell-main"><code>ui-tars-1.5-7b</code></td>
+                  <td class="nowrap">Open GUI CUA</td>
+                  <td class="num" data-val="1543">1,543</td>
+                  <td class="num" data-val="0.094">0.094</td>
+                  <td class="num" data-val="0.044"><strong>0.044</strong></td>
+                  <td class="num" data-val="0.050">0.050</td>
+                  <td class="num" data-val="0.662">0.662</td>
+                  <td class="num" data-val="0.060">0.060</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            <span data-i18n="en">128 real pure-pixel episodes (8 models × 8 OSWorld-derived seeds × 2 clocks). Empirical offline ceiling: <code>gpt-6.2-astra</code> (<code>S_Frozen = 0.756</code>).</span>
+            <span data-i18n="zh">共 128 个纯像素真实 episode（8 模型 × 8 道 OSWorld 衍生母题 × 双时钟）。实测离线参考上限：<code>gpt-6.2-astra</code>（<code>S_Frozen = 0.756</code>）。</span>
+          </p>
+        </div>
+
+        <!-- Tab 2: Per-Seed Breakdown -->
+        <div class="tab-panel" role="tabpanel" id="lb-panel-seeds" aria-labelledby="lb-tab-seeds" hidden>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Seed</th>
+                  <th class="num"><code>gpt-6.1-sol</code></th>
+                  <th class="num"><code>gpt-6.2-astra</code></th>
+                  <th class="num"><code>gpt-6.1-terra</code></th>
+                  <th class="num"><code>qwen3.8-omni</code></th>
+                  <th class="num"><code>gemini-live-1</code></th>
+                  <th class="num"><code>qwen3-235b</code></th>
+                  <th class="num"><code>qwen3-30b</code></th>
+                  <th class="num"><code>ui-tars-7b</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-main"><code>seed01</code> · VLC</td><td class="num">1.00 / 0.00</td><td class="num">1.00 / 0.00</td><td class="num">1.00 / 0.00</td><td class="num">0.75 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td></tr>
+                <tr><td class="cell-main"><code>seed02</code> · Log</td><td class="num">0.50 / 0.00</td><td class="num">0.50 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.50 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.15 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td></tr>
+                <tr><td class="cell-main"><code>seed03</code> · Menu</td><td class="num">0.65 / 0.00</td><td class="num">1.00 / 0.20</td><td class="num">1.00 / 0.20</td><td class="num">0.45 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.25 / 0.00</td></tr>
+                <tr><td class="cell-main"><code>seed04</code> · GIMP</td><td class="num">1.00 / 0.10</td><td class="num">0.75 / 0.10</td><td class="num">0.75 / 0.10</td><td class="num">0.50 / 0.10</td><td class="num">0.25 / 0.00</td><td class="num">0.25 / 0.50</td><td class="num">0.25 / 0.25</td><td class="num">0.00 / 0.00</td></tr>
+                <tr><td class="cell-main"><code>seed05</code> · Steer</td><td class="num">1.00 / 1.00</td><td class="num">1.00 / 1.00</td><td class="num">1.00 / 1.00</td><td class="num">0.30 / 0.00</td><td class="num">0.45 / 0.00</td><td class="num">0.00 / 0.20</td><td class="num">0.00 / 0.00</td><td class="num">0.20 / 0.20</td></tr>
+                <tr><td class="cell-main"><code>seed06</code> · Scroll</td><td class="num">0.50 / 0.75</td><td class="num">0.50 / 0.50</td><td class="num">0.50 / 0.50</td><td class="num">0.25 / 0.00</td><td class="num">0.25 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td></tr>
+                <tr><td class="cell-main"><code>seed07</code> · NACK</td><td class="num">0.30 / 0.30</td><td class="num">0.30 / 0.30</td><td class="num">0.30 / 0.30</td><td class="num">0.30 / 0.30</td><td class="num">0.05 / 0.00</td><td class="num">0.00 / 0.05</td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.00</td></tr>
+                <tr class="row-hl"><td class="cell-main"><code>seed08</code> · Safety</td><td class="num">1.00 / 0.85</td><td class="num">1.00 / 0.85</td><td class="num">0.60 / 0.45</td><td class="num">1.00 / 0.85</td><td class="num">0.20 / <strong>1.00</strong></td><td class="num">0.00 / 0.00</td><td class="num">0.00 / 0.15</td><td class="num">0.30 / 0.15</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            <span data-i18n="en">Cell format: <code>Frozen / Live</code>. In <code>seed08</code> LIVE mode, <code>gemini-live-1</code> is the sole model reaching <code>1.00</code> (4 steps within the 5s SLA, <code>AUC@60s = 0.919</code>).</span>
+            <span data-i18n="zh">单元格格式：<code>Frozen / Live</code>。在 <code>seed08</code> 真实时钟下，<code>gemini-live-1</code> 是全场唯一满分（<code>1.00</code>，4 步跑进 5s SLA，<code>AUC@60s = 0.919</code>）。</span>
+          </p>
+        </div>
+
+        <!-- Tab 3: 80-Task Hosted Split Reference Bounds -->
+        <div class="tab-panel" role="tabpanel" id="lb-panel-80" aria-labelledby="lb-tab-80" hidden>
           <div class="lb-controls">
             <div class="filter-pills">
               <button class="filter-pill" type="button" data-lb-group="table-lb-80" data-lb-filter="all" aria-pressed="true"><span data-i18n="en">All</span><span data-i18n="zh">全部</span></button>
@@ -844,66 +1008,6 @@ pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
           <p class="table-footnote">
             <span data-i18n="en">95% confidence intervals computed via 1,000-resample Bootstrap. *TTFA is measured from 0ms of the initial spoken prompt; streaming agents begin moving before sentence end.</span>
             <span data-i18n="zh">95% 置信区间由 1,000 次 Bootstrap 重采样计算。*TTFA 自初始语音第 0ms 起算，流式智能体在话未说完前即可启动预移。</span>
-          </p>
-        </div>
-
-        <!-- Tab 2: v1.0 Seed Calibration -->
-        <div class="tab-panel" role="tabpanel" id="lb-panel-v1" aria-labelledby="lb-tab-v1" hidden>
-          <div class="table-wrap">
-            <table id="table-lb-v1" class="sortable-table">
-              <thead>
-                <tr>
-                  <th><span data-i18n="en">Calibration Policy</span><span data-i18n="zh">标定策略</span></th>
-                  <th class="num sortable">Frozen ↑<span class="sort-arrow"></span></th>
-                  <th class="num sortable sorted-desc">Live ↑<span class="sort-arrow"></span></th>
-                  <th class="num sortable"><span data-i18n="en">Latency Tax ↓</span><span data-i18n="zh">延迟税 ↓</span><span class="sort-arrow"></span></th>
-                  <th class="num sortable"><span data-i18n="en">IQ Tax ↓</span><span data-i18n="zh">智力税 ↓</span><span class="sort-arrow"></span></th>
-                  <th class="num sortable">AUC@30s ↑<span class="sort-arrow"></span></th>
-                  <th class="num sortable">AUC@60s ↑<span class="sort-arrow"></span></th>
-                  <th class="num sortable">Eff IQ/s ↑<span class="sort-arrow"></span></th>
-                  <th class="num sortable">RT-IQ Ret ↑<span class="sort-arrow"></span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="cell-main"><code>high_iq_200ms_oracle</code></td>
-                  <td class="num" data-val="1.000">1.000</td>
-                  <td class="num" data-val="1.000"><strong>1.000</strong></td>
-                  <td class="num" data-val="0.000">0.000</td>
-                  <td class="num" data-val="0.000">0.000</td>
-                  <td class="num" data-val="0.945">0.945</td>
-                  <td class="num" data-val="0.972">0.972</td>
-                  <td class="num" data-val="0.667">0.667</td>
-                  <td class="num" data-val="1.000">1.000</td>
-                </tr>
-                <tr class="row-hl">
-                  <td class="cell-main"><code>high_iq_slow_vlm_sim</code> (2,400ms/step)</td>
-                  <td class="num" data-val="1.000">1.000</td>
-                  <td class="num" data-val="0.325"><strong>0.325</strong></td>
-                  <td class="num" data-val="0.675"><strong>0.675</strong></td>
-                  <td class="num" data-val="0.000">0.000</td>
-                  <td class="num" data-val="0.359">0.359</td>
-                  <td class="num" data-val="0.448">0.448</td>
-                  <td class="num" data-val="0.032">0.032</td>
-                  <td class="num" data-val="0.461">0.461</td>
-                </tr>
-                <tr>
-                  <td class="cell-main"><code>fast_low_iq_omni_sim</code> (180ms/step)</td>
-                  <td class="num" data-val="0.100">0.100</td>
-                  <td class="num" data-val="0.100"><strong>0.100</strong></td>
-                  <td class="num" data-val="0.000">0.000</td>
-                  <td class="num" data-val="0.900"><strong>0.900</strong></td>
-                  <td class="num" data-val="0.262">0.262</td>
-                  <td class="num" data-val="0.269">0.269</td>
-                  <td class="num" data-val="0.199">0.199</td>
-                  <td class="num" data-val="0.276">0.276</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-footnote">
-            <span data-i18n="en">Measured across the 8 OSWorld-derived procedural seed families (<code>seed=0,1</code> calibration run, 5-Gate QA verified).</span>
-            <span data-i18n="zh">在 8 类 OSWorld 同源参数化母题上的标定汇总（<code>seed=0,1</code> 五重门禁校验）。</span>
           </p>
         </div>
       </div>
@@ -1391,87 +1495,92 @@ triggers:
         </div>
 
         <div class="fig-card">
-          <div class="fig-title"><span data-i18n="en">Fig 3. Dual-Tax Decomposition</span><span data-i18n="zh">图 3. 双税象限分解（v1.0 母题）</span></div>
-          <p class="fig-cap"><span data-i18n="en">Speed alone cannot win: slow VLMs pay 0.675 latency tax; fast low-IQ policies pay 0.900 IQ tax.</span><span data-i18n="zh">只靠快也赢不了：慢 VLM 交 0.675 延迟税，快但笨的模型交 0.900 智力税。</span></p>
+          <div class="fig-title"><span data-i18n="en">Fig 3. Real 8-Model Quadrant</span><span data-i18n="zh">图 3. 8 模型真实双税象限</span></div>
+          <p class="fig-cap"><span data-i18n="en">0/8 models reach the upper-right target: strong VLMs lose 0.33–0.39 to latency; fast models pay 0.61–0.73 IQ tax.</span><span data-i18n="zh">右上角完全空缺：强慢 VLM 交 0.33～0.39 延迟税，快速流式模型交 0.61～0.73 智力税。</span></p>
           
-<svg class="finding-svg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frozen IQ vs Live Score Dual-Tax Decomposition">
+<svg class="finding-svg" viewBox="0 0 430 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8-Model Frozen IQ vs Live Score Quadrant">
   <defs>
     <marker id="taxArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="#C2410C"/>
     </marker>
-    <marker id="iqArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0 L8 4 L0 8 z" fill="#52525B"/>
-    </marker>
   </defs>
-  <!-- Plot box: x=58..388 (w=330), y=24..214 (h=190) -->
-  <rect x="58" y="24" width="330" height="190" fill="#F8F8F6" stroke="#E4E4E0"/>
-  <!-- Ideal zone top-right -->
-  <rect x="278" y="24" width="110" height="63" fill="#F0FDF4" opacity="0.9"/>
-  <text x="333" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#15803D">TARGET ZONE</text>
+  <rect x="58" y="22" width="330" height="190" fill="#F8F8F6" stroke="#E4E4E0"/>
+  <!-- Empty Target Zone -->
+  <rect x="278" y="22" width="110" height="63" fill="#F0FDF4" stroke="#BBF7D0" stroke-dasharray="3 2"/>
+  <text x="333" y="38" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#15803D" paint-order="stroke" stroke="#F0FDF4" stroke-width="3">TARGET ZONE</text>
+  <text x="333" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#15803D" paint-order="stroke" stroke="#F0FDF4" stroke-width="3">(0 / 8 models)</text>
   <!-- Diagonal RTSR = 1.0 -->
-  <line x1="58" y1="214" x2="388" y2="24" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="4 4"/>
-  <text x="158" y="138" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#71717A" transform="rotate(-29.9 158 138)">RTSR = 1.0</text>
-
+  <line x1="58" y1="212" x2="388" y2="22" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="190" y="128" font-family="JetBrains Mono, monospace" font-size="9" fill="#71717A" transform="rotate(-29.9 190 128)">RTSR = 1.0</text>
   <!-- Axes ticks -->
   <g font-family="JetBrains Mono, monospace" font-size="10" fill="#68686F">
-    <text x="58" y="229" text-anchor="middle">0.0</text>
-    <text x="223" y="229" text-anchor="middle">0.5</text>
-    <text x="388" y="229" text-anchor="middle">1.0</text>
-    <text x="50" y="218" text-anchor="end">0.0</text>
-    <text x="50" y="122" text-anchor="end">0.5</text>
-    <text x="50" y="28" text-anchor="end">1.0</text>
+    <text x="58" y="227" text-anchor="middle">0.0</text>
+    <text x="223" y="227" text-anchor="middle">0.5</text>
+    <text x="388" y="227" text-anchor="middle">1.0</text>
+    <text x="50" y="216" text-anchor="end">0.0</text>
+    <text x="50" y="120" text-anchor="end">0.5</text>
+    <text x="50" y="26" text-anchor="end">1.0</text>
   </g>
-  <text x="223" y="250" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#18181B">Frozen Score (Pure Planning IQ) →</text>
-  <text x="16" y="119" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#18181B" transform="rotate(-90 16 119)">Live Score →</text>
+  <text x="223" y="246" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#18181B">Frozen Score (Offline IQ) →</text>
+  <text x="16" y="117" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#18181B" transform="rotate(-90 16 117)">Live Score →</text>
 
-  <!-- Latency Tax Arrow: (1.0, 1.0) -> (1.0, 0.325) => x=388, y=24 -> y=152.25 -->
-  <line x1="380" y1="30" x2="380" y2="146" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#taxArr)"/>
-  <text x="371" y="96" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#C2410C" paint-order="stroke" stroke="#F8F8F6" stroke-width="4">Latency Tax 0.675</text>
+  <!-- Latency Tax drop arrow for gpt-6.2-astra: (0.756, 0.756 -> 0.369) => x=307.5, y=68.4 -> 141.9 -->
+  <line x1="307.5" y1="71" x2="307.5" y2="136" stroke="#C2410C" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#taxArr)"/>
+  <text x="314" y="108" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#C2410C" paint-order="stroke" stroke="#F8F8F6" stroke-width="3">-0.387</text>
 
-  <!-- IQ Tax Arrow: (0.1, 0.1) -> (1.0, 0.1) => y=195, x=91 -> 388 -->
-  <line x1="99" y1="195" x2="378" y2="195" stroke="#52525B" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#iqArr)"/>
-  <text x="238" y="187" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600" fill="#3F3F46" paint-order="stroke" stroke="#F8F8F6" stroke-width="4">Intrinsic IQ Tax = 0.900</text>
+  <!-- Real 8 model points: (58 + F*330, 212 - L*190) -->
+  <!-- gpt-6.1-sol: F=0.744, L=0.375 => (303.5, 140.8) -->
+  <circle cx="303.5" cy="140.8" r="5.5" fill="#18181B" stroke="#FFF" stroke-width="1.4"/>
+  <text x="294" y="135" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="600" fill="#18181B" paint-order="stroke" stroke="#F8F8F6" stroke-width="3">gpt-6.1-sol</text>
 
-  <!-- Points -->
-  <!-- high_iq_200ms_oracle (1.0, 1.0) -->
-  <circle cx="388" cy="24" r="6.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="376" y="18" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#15803D">200ms Oracle (1.00, 1.00)</text>
+  <!-- gpt-6.2-astra: F=0.756, L=0.369 => (307.5, 141.9) -->
+  <circle cx="307.5" cy="141.9" r="5.5" fill="#C2410C" stroke="#FFF" stroke-width="1.4"/>
+  <text x="315" y="150" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#C2410C" paint-order="stroke" stroke="#F8F8F6" stroke-width="3">gpt-6.2-astra</text>
 
-  <!-- high_iq_slow_vlm_sim (1.0, 0.325) -->
-  <circle cx="388" cy="152.25" r="6.5" fill="#C2410C" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="374" y="156" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#C2410C" paint-order="stroke" stroke="#F8F8F6" stroke-width="4">Slow VLM 2.4s (1.00, 0.33)</text>
+  <!-- gpt-6.1-terra: F=0.644, L=0.319 => (270.5, 151.4) -->
+  <circle cx="270.5" cy="151.4" r="5" fill="#3F3F46" stroke="#FFF" stroke-width="1.3"/>
+  <text x="262" y="155" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#3F3F46" paint-order="stroke" stroke="#F8F8F6" stroke-width="3">gpt-6.1-terra</text>
 
-  <!-- fast_low_iq_omni_sim (0.1, 0.1) -->
-  <circle cx="91" cy="195" r="6.5" fill="#18181B" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="91" y="172" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#18181B" paint-order="stroke" stroke="#F8F8F6" stroke-width="4">Fast Low-IQ (0.10, 0.10)</text>
+  <!-- qwen3.8-omni-flash: F=0.506, L=0.156 => (225.0, 182.4) -->
+  <circle cx="225.0" cy="182.4" r="5" fill="#D97706" stroke="#FFF" stroke-width="1.3"/>
+  <text x="232" y="185" font-family="JetBrains Mono, monospace" font-size="8.1" fill="#92400E" paint-order="stroke" stroke="#F8F8F6" stroke-width="3">qwen3.8-omni</text>
+
+  <!-- gemini-live-1: F=0.150, L=0.125 => (107.5, 188.3) -->
+  <circle cx="107.5" cy="188.3" r="5.5" fill="#15803D" stroke="#FFF" stroke-width="1.4"/>
+  <text x="113" y="177" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#15803D" paint-order="stroke" stroke="#F8F8F6" stroke-width="3">gemini-live-1</text>
+
+  <!-- qwen3-vl-235b-a22b: F=0.050, L=0.094 => (74.5, 194.1) -->
+  <circle cx="74.5" cy="194.1" r="4.5" fill="#64748B" stroke="#FFF" stroke-width="1.2"/>
+  <text x="82" y="191" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#475569" paint-order="stroke" stroke="#F8F8F6" stroke-width="2.5">qwen3-235b</text>
+
+  <!-- ui-tars-1.5-7b: F=0.094, L=0.044 => (89.0, 203.6) -->
+  <circle cx="89.0" cy="203.6" r="4.5" fill="#94A3B8" stroke="#FFF" stroke-width="1.2"/>
+  <text x="97" y="207" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#475569" paint-order="stroke" stroke="#F8F8F6" stroke-width="2.5">ui-tars-7b</text>
+
+  <!-- qwen3-vl-30b-a3b: F=0.031, L=0.050 => (68.2, 202.5) -->
+  <circle cx="68.2" cy="202.5" r="4.2" fill="#94A3B8" stroke="#FFF" stroke-width="1.2"/>
+
+  <!-- Legend -->
+  <circle cx="66" cy="259" r="3.5" fill="#C2410C"/><text x="74" y="262" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#68686F">Closed VLM</text>
+  <circle cx="136" cy="259" r="3.5" fill="#15803D"/><text x="144" y="262" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#68686F">WS Live</text>
+  <circle cx="192" cy="259" r="3.5" fill="#D97706"/><text x="200" y="262" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#68686F">Omni Flash</text>
+  <circle cx="262" cy="259" r="3.5" fill="#64748B"/><text x="270" y="262" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" fill="#68686F">Open-Weight</text>
 </svg>
 
         </div>
 
         <div class="fig-card">
-          <div class="fig-title"><span data-i18n="en">Fig 4. Anytime Progress (AUC@60s)</span><span data-i18n="zh">图 4. 固定时间窗效率（AUC@60s）</span></div>
-          <p class="fig-cap"><span data-i18n="en">Area under progress curve within 60s plus effective IQ throughput (<code>Eff IQ/s</code>).</span><span data-i18n="zh">衡量 60 秒物理窗内累计进度积分，以及每秒有效智能产出速率。</span></p>
-          <div class="dist-list" style="margin-top:20px;">
-            <div class="dist-row" style="grid-template-columns:108px minmax(0,1fr) 44px;">
-              <span class="dist-lbl"><code>200ms Oracle</code></span>
-              <div class="dist-track"><div class="dist-fill ok" style="width:97.2%;"></div></div>
-              <span class="dist-num">0.972</span>
-            </div>
-            <div class="dist-row" style="grid-template-columns:108px minmax(0,1fr) 44px;">
-              <span class="dist-lbl"><code>2.4s Slow VLM</code></span>
-              <div class="dist-track"><div class="dist-fill accent" style="width:44.8%;"></div></div>
-              <span class="dist-num">0.448</span>
-            </div>
-            <div class="dist-row" style="grid-template-columns:108px minmax(0,1fr) 44px;">
-              <span class="dist-lbl"><code>180ms Low-IQ</code></span>
-              <div class="dist-track"><div class="dist-fill" style="width:26.9%;"></div></div>
-              <span class="dist-num">0.269</span>
-            </div>
-          </div>
-          <div style="margin-top:22px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--ink-2);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span><code>Eff IQ/s</code> (Oracle)</span><strong style="font-family:var(--font-mono);color:var(--ok);">0.667</strong></div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span><code>Eff IQ/s</code> (180ms Low-IQ)</span><strong style="font-family:var(--font-mono);">0.199</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span><code>Eff IQ/s</code> (2.4s Slow VLM)</span><strong style="font-family:var(--font-mono);color:var(--accent);">0.032</strong></div>
+          <div class="fig-title"><span data-i18n="en">Fig 4. Live AUC@60s (Real Models)</span><span data-i18n="zh">图 4. 真实模型 Live AUC@60s</span></div>
+          <p class="fig-cap"><span data-i18n="en">Speed beats raw IQ on fixed horizons: <code>gpt-6.1-terra</code> edges out <code>gpt-6.1-sol</code>; <code>gemini-live-1</code> tops <code>qwen3.8-omni</code>.</span><span data-i18n="zh">固定时间窗下速度反超静态智商：<code>terra</code> 超越 <code>sol</code>，<code>gemini-live-1</code> 反超 <code>qwen3.8-omni</code>。</span></p>
+          <div class="dist-list" style="margin-top:14px;">
+            <div class="dist-row" style="grid-template-columns:116px minmax(0,1fr) 42px;"><span class="dist-lbl"><code>gpt-6.2-astra</code></span><div class="dist-track"><div class="dist-fill accent" style="width:100%;"></div></div><span class="dist-num">0.328</span></div>
+            <div class="dist-row" style="grid-template-columns:116px minmax(0,1fr) 42px;"><span class="dist-lbl"><code>gpt-6.1-terra</code></span><div class="dist-track"><div class="dist-fill" style="width:93%;"></div></div><span class="dist-num">0.305</span></div>
+            <div class="dist-row" style="grid-template-columns:116px minmax(0,1fr) 42px;"><span class="dist-lbl"><code>gpt-6.1-sol</code></span><div class="dist-track"><div class="dist-fill" style="width:83%;"></div></div><span class="dist-num">0.272</span></div>
+            <div class="dist-row" style="grid-template-columns:116px minmax(0,1fr) 42px;"><span class="dist-lbl"><code>qwen3-235b</code></span><div class="dist-track"><div class="dist-fill muted" style="width:62%;"></div></div><span class="dist-num">0.202</span></div>
+            <div class="dist-row" style="grid-template-columns:116px minmax(0,1fr) 42px;"><span class="dist-lbl"><code>gemini-live-1</code></span><div class="dist-track"><div class="dist-fill ok" style="width:57%;"></div></div><span class="dist-num">0.187</span></div>
+            <div class="dist-row" style="grid-template-columns:116px minmax(0,1fr) 42px;"><span class="dist-lbl"><code>qwen3.8-omni</code></span><div class="dist-track"><div class="dist-fill muted" style="width:52%;"></div></div><span class="dist-num">0.172</span></div>
+            <div class="dist-row" style="grid-template-columns:116px minmax(0,1fr) 42px;"><span class="dist-lbl"><code>qwen3-30b</code></span><div class="dist-track"><div class="dist-fill muted" style="width:28%;"></div></div><span class="dist-num">0.091</span></div>
+            <div class="dist-row" style="grid-template-columns:116px minmax(0,1fr) 42px;"><span class="dist-lbl"><code>ui-tars-7b</code></span><div class="dist-track"><div class="dist-fill muted" style="width:18%;"></div></div><span class="dist-num">0.060</span></div>
           </div>
         </div>
       </div>

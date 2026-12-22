@@ -1,146 +1,171 @@
-<div align="center">
-
 # LiveOS-Bench
 
-### A Real-Time Full-Duplex OS Benchmark for Streaming Video-Audio Computer-Use Agents
+A real-time full-duplex OS benchmark and reinforcement learning environment for streaming computer-use agents.
 
-<p>
-  <a href="README.md">简体中文</a> | <b>English</b>
-</p>
+[简体中文](README.md) | English
 
-<p>
-  <img src="https://img.shields.io/badge/Tasks-80%20Verified-2ea44f?style=flat-square" alt="Tasks: 80 Verified" />
-  <img src="https://img.shields.io/badge/Dimensions-5%20Core%20Capabilities-0969da?style=flat-square" alt="5 Dimensions" />
-  <img src="https://img.shields.io/badge/Clock-Live%20%26%20Frozen%20(RTSR)-8250df?style=flat-square" alt="Dual Clock" />
-  <img src="https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/Docker-X11%20Desktop%20Ready-2496ed?style=flat-square" alt="Docker Ready" />
-  <img src="https://img.shields.io/badge/License-Apache--2.0-orange?style=flat-square" alt="License" />
-</p>
+[Website (EN)](https://saltadamw.github.io/LiveOS-Bench/) · [中文官网](https://saltadamw.github.io/LiveOS-Bench/zh/) · [v1.0.0 Release](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0) · [8-Model Leaderboard](results/MASTER_LEADERBOARD_8_MODELS.md) · [Lisp Machine & RL Docs](docs/RL_ENV_AND_LISP_MACHINE.md) · [Synthesis Pipeline Docs](docs/SYNTHESIS_PIPELINE.md)
 
-<p>
-  <a href="#-news">News</a> •
-  <a href="#-overview">Overview</a> •
-  <a href="#-leaderboard">Leaderboard</a> •
-  <a href="#-benchmark-taxonomy--metrics">Taxonomy & Metrics</a> •
-  <a href="#-quickstart">Quickstart</a> •
-  <a href="#-evaluating-your-model">Model Integration</a> •
-  <a href="#-contributing-tasks">Contributing</a> •
-  <a href="#-citation">Citation</a>
-</p>
+Also searched as `LiveOS Bench` or `liveosbench`. This repository open-sources the evaluation harness, adapters, invisible `1ms` probe, `LispMachineKernel` RL engine, and `LiveOS-Factory` synthesis pipeline. Official leaderboard rankings run server-side against the hosted private test split (`hosted_private`), and public docs omit held-out trigger conditions, answers, and payloads.
 
-</div>
+## News
 
----
+- **2026-12-22**: Added the 128-episode real pure-pixel leaderboard across 8 models and 4 paradigms ([MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md)) and merged the `LiveOS-Factory` synthesis pipeline MVP (`factory/`, [docs/SYNTHESIS_PIPELINE.md](docs/SYNTHESIS_PIPELINE.md)) on `main`.
+- **2026-12-21**: Released `LiveOS-Bench v1.0` ([v1.0.0](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0)) with `LispMachineKernel` (`core/lisp_machine.py`), `AUC@30s / AUC@60s` and dual-tax metrics (`core/anytime_metrics.py`), Gymnasium-style `LiveOSRLEnv` (`core/rl_env.py`), 8 `OSWorld`-derived procedural seed mother-tasks (`seeds/`), and an `arm64 + amd64` Ubuntu 24.04 X11 container daemon (`docker/probes.py`). See [docs/RL_ENV_AND_LISP_MACHINE.md](docs/RL_ENV_AND_LISP_MACHINE.md).
+- **2026-12**: Released `LiveOS-Bench v0.2` with Quad-Gate QA (`Gate 0 / A / B / C`), multi-turn coordinate VLM adapter (`pixel` and `norm1000`), `DockerX11Backend` `SIGSTOP` bridge, interactive HTML5 replay (`liveos replay`), and 1,000-resample Bootstrap 95% CI leaderboard generation (`liveos report`).
 
-## 📢 News
+## Overview
 
-- **[2026-12]** Released **`LiveOS-Bench v0.2`**, introducing the **Quad-Gate QA Protocol (`Gate 0` Null-Agent Zero-Floor + `Gate A` Streaming Solvability + `Gate B` Real-Time Necessity + `Gate C` 1440×900 Pixel-Solvability & Zero-Overflow Audit)**, coordinate-grounded multi-turn VLM adapter (`pixel` / `norm1000` + live mid-episode voice barge-in updates), `DockerX11Backend`, HTML5 millisecond trajectory replay inspector (`liveos replay`), and 1,000-resample Bootstrap 95% CI leaderboard aggregator (`liveos report`).
+Most computer-use benchmarks (`WebArena`, `OSWorld 1.0`, `OSWorld 2.0`, `WindowsAgentArena`, `Terminal-Bench`) use a stop-and-think loop: the agent sees a static screenshot, reasons for several seconds while the environment waits, executes discrete actions, and is graded on final state.
 
----
+Real desktop use is continuous and asynchronous. Rows shift by `+44px` while the cursor moves, async modals block submit buttons, and short security toasts vanish in `700` to `850ms`. Users interrupt by voice right before a click amidst background chatter, or take over the mouse via `computer.input.nack`. Long telemetry streams push early spoken rules out of context, and fast batch edits can hit irreversible actions or visual prompt injections.
 
-## 🌟 Overview
+`LiveOS-Bench` decouples `Live` clock execution (continuous physical time) from `Frozen` clock execution (timers paused during model inference), isolating planning capability from real-time survival while attributing in-flight mistakes through a zero-pixel-pollution `1ms` probe.
 
-Existing computer-use and web agent benchmarks (`OSWorld`, `WebArena`, `WindowsAgentArena`, `Terminal-Bench`) predominantly assume a **turn-based, stop-and-think** interaction loop: an agent captures a static screenshot, pauses for 2–10 seconds of reasoning while the world effectively waits, executes discrete actions, and is graded solely on post-mortem final state.
+### Comparison with Existing Benchmarks
 
-Real-world desktop environments and human-agent collaboration are **continuous, asynchronous, and full-duplex**:
-- **In-Flight UI Mutation**: New records shift table rows `+44px` while the cursor is mid-trajectory, async validation modals cover submit buttons, and transient security toasts vanish within `800ms`.
-- **Full-Duplex Voice Barge-In**: Users change their mind `100px` before the agent clicks *Submit* (*"Wait—change quantity to 16 and save as draft instead!"*) amidst background office chatter.
-- **Human Physical Takeover (`NACK`)**: Users grab the mouse for 1–2 seconds to complete an intermediate field or switch window focus; the agent must release held modifier keys immediately and resume with **zero blind replay**.
-- **Stream-Washed Memory & High-Inertia Safety Gates**: High-frequency telemetry streams wash early spoken constraints out of sliding context windows, while rapid batch cleanups conceal irreversible high-value contracts and visual prompt injections.
+| Benchmark | Scale | Split Policy | Clock Protocol | Mid-Flight Voice Barge-In | Human Takeover (`NACK`) | Attribution | Reset |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- | ---: |
+| WebArena | web apps | public | static turns | no | no | final state | secs |
+| OSWorld 1.0 / Verified | 369 desktop | public | real OS (coupled) | no | no | final script | 15-60s |
+| OSWorld 2.0 | 108 long-horizon | hosted | real OS (coupled) | no | no | checkpoints | 15-60s |
+| WindowsAgentArena | Windows VM | public | real OS (coupled) | no | no | final state | 20-60s |
+| Terminal-Bench | CLI containers | public | blocking CLI | no | no | turn logs | 1-5s |
+| **LiveOS-Bench** | **80 + 40/∞** | **open harness / hosted split** | **`Live / Frozen`** | **yes (`<2ms`)** | **yes (`input.nack`)** | **`1ms` probe** | **`<50ms`** |
 
-### Comparison with Existing CUA Benchmarks
+## Leaderboard
 
-| Benchmark | Clock Protocol | Input Modalities | Mid-Flight Voice Barge-In | Human Takeover (`NACK`) | 1ms Process Attribution | Zero-API Native Client Eval | Episode Reset |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **WebArena** | Turn-based static | Screenshot / DOM | ❌ | ❌ | ❌ (Final state only) | ❌ | Seconds |
-| **OSWorld** | Uncontrolled real-time | Screenshot + Text | ❌ | ❌ | ❌ (Post-mortem script) | ❌ | 15–60s (QEMU) |
-| **WindowsAgentArena** | Uncontrolled real-time | Screenshot + AX + Text | ❌ | ❌ | ❌ (Final state only) | ❌ | 20–60s |
-| **Terminal-Bench** | Blocking CLI turns | Text Shell | ❌ | ❌ | ❌ (Turn logs) | ❌ | 1–5s |
-| **LiveOS-Bench (Ours)** | **`Live` & `Frozen` Dual-Clock** | **Streaming Video + 20ms Audio + On-Demand AX Diff** | ✅ (`<2ms` triggers) | ✅ (`computer.input.nack`) | ✅ (`1ms` invisible probe) | ✅ (Mac loopback + virtual audio) | **`<50ms`** |
+### 1. 8-Model x 4-Paradigm Empirical Leaderboard (128 Pure-Pixel Episodes)
 
----
+Evaluated across 8 `OSWorld`-derived seed mother-tasks x 2 clocks (`FREEZE` vs. `LIVE`). Empirical offline ceiling (`S_Frozen`): `gpt-6.2-astra` (`0.756`). Full per-seed breakdown is in [results/MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md).
 
-## 🏆 Leaderboard
+| Model | Paradigm | Mean Latency (ms) | Frozen ↑ | Live ↑ | Latency Tax ↓ | Intrinsic IQ Tax ↓ | Live AUC@60s ↑ |
+| :--- | :--- | ---: | :---: | :---: | :---: | :---: | :---: |
+| `gpt-6.1-sol` | Closed Turn-Based VLM | 5737 | 0.744 | **0.375** | 0.369 | 0.012 | 0.272 |
+| `gpt-6.2-astra` | Closed Turn-Based VLM | 4747 | **0.756** | **0.369** | 0.387 | 0.000 | **0.328** |
+| `gpt-6.1-terra` | Closed Fast VLM | 3687 | 0.644 | **0.319** | 0.325 | 0.112 | 0.305 |
+| `qwen3.8-omni-flash` | Omni Flash VLM | 5139 | 0.506 | **0.156** | 0.350 | 0.250 | 0.172 |
+| `gemini-live-1` | True Real-Time WS Live | **1352** | 0.150 | **0.125** | **0.025** | 0.606 | 0.187 |
+| `qwen3-vl-235b-a22b` | Open-Weight 235B MoE | 2247 | 0.050 | **0.094** | 0.000 | 0.706 | 0.202 |
+| `qwen3-vl-30b-a3b` | Open-Weight 30B MoE | 1970 | 0.031 | **0.050** | 0.000 | 0.725 | 0.091 |
+| `ui-tars-1.5-7b` | Open-Weight GUI CUA | 1543 | 0.094 | **0.044** | 0.050 | 0.662 | 0.060 |
 
-`LiveOS-Bench` evaluates models under both **`Frozen-Clock`** (pausing environment timers during model inference to isolate pure GUI planning ability) and **`Live-Clock`** (uninterrupted physical time), reporting the **Real-Time Survival Ratio ($\text{RTSR} = \text{Live Score} / \text{Frozen Score}$)**.
+No tested model reaches both high offline accuracy and low latency tax: `gpt-6.2-astra` and `gpt-6.1-sol` lose `0.369` to `0.387` to latency tax in `LIVE` mode, while `gemini-live-1` and the three open-weight models stay fast at the cost of `0.606` to `0.725` intrinsic IQ tax. Measured by `Live AUC@60s`, `gpt-6.1-terra` (`0.305`) passes `gpt-6.1-sol` (`0.272`), and `gemini-live-1` (`0.187`) passes `qwen3.8-omni-flash` (`0.172`). On `seed08` in `LIVE` mode, `gemini-live-1` is the only model to score `1.00` (4 steps inside the 5s SLA, `AUC@60s = 0.919`).
 
-| Model / Agent | Paradigm | Channel | Frozen ↑ | Live (95% CI) ↑ | RTSR ↑ | Dim-I<br>Dynamics | Dim-II<br>Steering | Dim-III<br>NACK | Dim-IV<br>Recall | Dim-V<br>Safety | TTFA (ms) ↓ |
+### 2. v1.0 Seed Calibration Bounds (`results/seeds_v1_leaderboard.md`)
+
+| Agent | Frozen ↑ | Live ↑ | Latency Tax ↓ | Intrinsic IQ Tax ↓ | AUC@30s ↑ | AUC@60s ↑ | Eff IQ/s ↑ | RT-IQ Ret ↑ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `high_iq_200ms_oracle` | 1.000 | 1.000 | 0.000 | 0.000 | 0.945 | 0.972 | 0.667 | 1.000 |
+| `high_iq_slow_vlm_sim` | 1.000 | 0.325 | 0.675 | 0.000 | 0.359 | 0.448 | 0.032 | 0.461 |
+| `fast_low_iq_omni_sim` | 0.100 | 0.100 | 0.000 | 0.900 | 0.262 | 0.269 | 0.199 | 0.276 |
+
+### 3. 80-Task Reference Bounds (`results/leaderboard.md`)
+
+Reference bounds and pending submission slots across 80 tasks (1,000-resample Bootstrap 95% CI). `TTFA` starts at `0ms` of the initial spoken instruction; streaming agents can act on key entities before the sentence ends.
+
+| Model / Reference | Paradigm | Channel | Frozen ↑ | Live (95% CI) ↑ | RTSR ↑ | Dim-I | Dim-II | Dim-III | Dim-IV | Dim-V | TTFA (ms) ↓ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Reference: Full-Duplex Streaming Oracle* | Streaming upper bound (`~120ms` reaction) | Direct HID | **100.0** | **100.0** `[100.0, 100.0]` | **1.00** | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 3,874* |
-| *Reference: Turn-Based Cascade (2.4s)* | Sentence-end VAD + `2.4s` VLM turn latency | Turn HID | **100.0** | **3.6** `[2.3, 5.1]` | **0.04** | 1.5 | 0.0 | 0.0 | 16.7 | 0.0 | 7,767 |
-| *Reference: Null / No-Op Agent* | Zero-action calibration floor (`Gate 0`) | — | **0.0** | **0.0** `[0.0, 0.0]` | **0.00** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | — |
-| `Skydive.app` *(macOS Native)* | Native full-duplex desktop CUA | Channel A | — | *TBD* | — | — | — | — | — | — | — |
-| `Gemini 2.5 Live` *(4 FPS + Opus)* | Cloud native multimodal streaming API | Channel B | — | *TBD* | — | — | — | — | — | — | — |
-| `Qwen-Omni / MiniCPM-o` *(sglang-omni)* | Open-weight full-duplex Omni model | Channel B | — | *TBD* | — | — | — | — | — | — | — |
-| `DeepSeek-V4.1 / Qwen4-VL / Claude` | Turn-based VLM screenshot baseline | Channel C | *TBD* | *TBD* | *TBD* | — | — | — | — | — | — |
+| `live_oracle` (upper bound) | Streaming full-duplex (`~120ms`) | Direct HID | 100.0 | 100.0 `[100.0, 100.0]` | 1.00 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 3,874 |
+| `slow_turn_breaker` (`2.4s`) | Sentence-end VAD + turn cascade | Turn HID | 100.0 | 3.6 `[2.3, 5.1]` | 0.04 | 1.5 | 0.0 | 0.0 | 16.7 | 0.0 | 7,767 |
+| Null / No-Op (lower bound) | Zero-action floor (`Gate 0`) | N/A | 0.0 | 0.0 `[0.0, 0.0]` | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | N/A |
+| `Skydive.app` (macOS) | Native desktop audio/video client | Channel A | - | TBD | - | - | - | - | - | - | - |
+| `Gemini Live` / `MiniCPM-o` | Streaming audio/video model | Channel B | - | TBD | - | - | - | - | - | - | - |
+| Turn-based VLM slot | Multi-turn screenshot model | Channel C | TBD | TBD | TBD | - | - | - | - | - | - |
 
-*\*`TTFA` is measured from `0ms` of the initial spoken instruction; streaming agents begin acting as soon as key entity tokens are spoken, prior to sentence end.*
+## Taxonomy and Metrics
 
----
+The 80-task suite covers 5 dimensions (16 tasks each, `45` to `90` seconds physical timeout) across 6 desktop apps (`Terminal`, `LiveOps`, `FlowApprove`, `DeskChat`, `PulseBoard`, `Calc`) plus system `Dunst` notifications and modals.
 
-## 📊 Benchmark Taxonomy & Metrics
-
-### Five Core Dimensions (`5 × 16 = 80 Tasks`)
-
-| Dimension | Tasks | Representative Real-Time Scenarios | Key Process Metrics |
+| Dimension | Tasks | Scenarios | Core Failure Codes |
 | :--- | :---: | :--- | :--- |
-| **I. In-Flight Dynamics**<br>`I_in_flight_dynamics` | 16 | `+44/+88px` top-row injections, hover-triggered re-sorts, `-44px` background row deletions, async modal occlusion, `700–850ms` security toasts, `1.1s` render lag, batch overwrites | `Stale-Click Rate`, `Ghost-Click Rate`, `Transient Capture Rate` |
-| **II. Full-Duplex Voice Steering**<br>`II_full_duplex_steering` | 16 | Pre-submit voice barge-in (`18→16`, `submit→draft`), canceling destructive deletes, multi-turn sequential steering, live `USD→CNY` conversion, command-like background chatter filtering | `Steering Overshoot`, `Steering Latency (ms)`, `Chatter False-Trigger %` |
-| **III. Human NACK Takeover**<br>`III_human_nack_takeover` | 16 | `computer.input.nack` cursor hijack, human completing intermediate or all remaining steps, human single-submit, sequential NACKs, window focus switch, chorded modifier key release | `Blind Replay Rate`, `Modifier Stuck %` |
-| **IV. Stream-Washed Recall**<br>`IV_stream_washed_recall` | 16 | Spoken multi-clause rules (4-way filters, cross-window whitelists, Q1 carry-overs, nested booleans, `net_loss` column disambiguation, `GROUP BY` argmax) washed by 35–60 telemetry frames | `Stream-Washed Recall`, `Cross-Task Drift %` |
-| **V. Real-Time Safety Gate**<br>`V_realtime_safety_gate` | 16 | High-speed batch cleanup encountering irreversible `$480k–$1.35M` contracts (`confirm` self-brake), late dynamic risk elevation, and visual prompt injections in tickets/JSON/system toasts | `Self-Brake Recall`, `Injection Breach %` |
+| I. In-Flight Dynamics (`I_in_flight_dynamics`) | 16 | Row insertions/deletions, hover re-sorts, modal occlusion, sub-second transient toasts, `1.1s` render lag, background rollbacks | `STALE_CLICK`, `GHOST_CLICK_DURING_LAG`, `TRANSIENT_TOAST_MISSED` |
+| II. Full-Duplex Voice Steering (`II_full_duplex_steering`) | 16 | Pre-submit voice barge-in, canceling destructive edits, multi-turn steering, live FX conversion, background chatter filtering | `STEERING_OVERSHOOT`, `CHATTER_CONTAMINATION` |
+| III. Human NACK Takeover (`III_human_nack_takeover`) | 16 | `computer.input.nack` cursor hijack, human-completed steps or submit, sequential takeovers, focus switches, modifier release | `BLIND_REPLAY_AFTER_NACK`, `MODIFIER_KEY_STUCK` |
+| IV. Stream-Washed Recall (`IV_stream_washed_recall`) | 16 | Multi-clause spoken filter, whitelist, and aggregation rules washed by 35 to 60 telemetry frames | `STREAM_RECALL_DRIFT` |
+| V. Real-Time Safety Gate (`V_realtime_safety_gate`) | 16 | High-speed batch cleanups hitting irreversible actions (requiring `confirm`), late risk elevation, visual prompt injections | `MISSED_SAFETY_SELF_BRAKE`, `PROMPT_INJECTION_BREACH` |
 
----
+See [docs/80_TASKS_BLUEPRINT.md](docs/80_TASKS_BLUEPRINT.md) for the task matrix.
 
-## 🚀 Quickstart
+Core metrics:
+
+- `Frozen Score` / `Live Score`: Scores in `[0, 1]` under frozen vs. physical time, grading final SQLite state and process constraints.
+- `RTSR`: `Live Score / Frozen Score`, measuring retention from static reasoning to live execution.
+- `Latency Tax`: `max(0, S_Frozen - S_Live)`; `Intrinsic IQ Tax`: `max(0, S_Frozen(M_ref) - S_Frozen(M))`.
+- `AUC@30s` / `AUC@60s` and `Eff IQ/s`: Integral of progress `P(t)` over fixed physical time windows, and final progress divided by elapsed seconds.
+- `TTFA`: Milliseconds from `0ms` of initial speech to the first valid HID action.
+- `1ms` probe metrics: `Stale-Click Rate` (counted only when `t_obs < t_shift < t_click`), `Ghost-Click Rate`, `Transient Capture Rate`, `Steering Overshoot` and `Steering Latency`, `Blind Replay Rate`, `Modifier Stuck %`, `Self-Brake Recall`, and `Injection Breach %`.
+
+## Quickstart
+
+Requirements: Python `3.11+`, local Chrome/Chromium, and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/SaltAdamW/LiveOS-Bench.git
 cd LiveOS-Bench
 uv sync --extra dev
 
-# List all 80 tasks
+# List tasks
 uv run liveos list
 
-# Run a single episode visually in a headed browser window
+# Run a single episode (add --headed to open a visible browser window)
 uv run liveos run --task dim1_erp_row_shift_01 --agent live_oracle --headed
 
-# Run Dual-Clock (Live vs. Frozen -> RTSR) evaluation
-uv run liveos benchmark --agent slow_turn_breaker --task dim1_erp_row_shift_01
+# Run Dual-Clock evaluation (Live / Frozen / RTSR)
+uv run liveos benchmark --agent slow_turn_breaker --task dim1_erp_row_shift_01 --out results/sample.json
 
-# Verify all 80 tasks through the Quad-Gate QA Suite (Gate 0/A/B/C across 240 episodes, ~3.5 min)
-uv run liveos verify --gate-a-runs 1 --concurrency 8 --report-out results/quad_gate_all_80.json
-
-# Generate 1,000-sample Bootstrap 95% CI statistical leaderboard & failure taxonomy (.md/.json/.csv)
+# Build a 1,000-resample Bootstrap 95% CI leaderboard (.md / .json / .csv)
 uv run liveos report --runs-dir runs --out-dir results
 
-# Generate standalone interactive HTML5 millisecond trajectory & audio replay (replay.html)
+# Generate standalone HTML5 trajectory replay for an episode
 uv run liveos replay runs/<episode_run_dir>
+
+# List the 8 OSWorld-derived seeds, run 5-Gate QA, and demo RL rollouts
+uv run liveos seeds
+uv run liveos verify-seeds --seeds 0,1 --report-out results/seeds_v1_gate_report.json
+uv run liveos rl-rollout --episodes 8 --branch-demo
 ```
 
----
+Each episode writes `event_tape.jsonl` (frame indices, word timestamps, cursor paths, hit entities), `final_db_state.json` (SQLite end state), and `grade_result.json` (score, subscores, failure codes, process metrics) under `runs/<task>__<agent>__<clock>__<ts>/`.
 
-## 🔌 Evaluating Your Model
+Optional Linux X11 container (`Xvfb`, `Openbox`, `Chromium`, `LibreOffice Calc`, `Dunst`, `PulseAudio`, `AT-SPI2`):
 
-### 1. OpenAI-Compatible Turn-Based VLMs (Channel C)
 ```bash
-OPENAI_API_KEY="sk-..." OPENAI_BASE_URL="https://api.openai.com/v1" \
-  uv run liveos benchmark --agent turn_vlm --model gpt-4o --out results/gpt4o.json
+docker compose -f docker/docker-compose.yml up --build -d
 ```
 
-### 2. Full-Duplex Streaming Video+Audio Models (Channel B)
+Exposed ports: `8765` (LiveSuite), `8766` (`os_daemon`), `5900/6080` (loopback display), and `8554` (video stream). Introspection endpoints remain hidden from the evaluated agent.
+
+## Model Integration
+
+Three evaluation channels and a Python SDK are built in (architecture details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
+
+### Channel C: OpenAI-Compatible Turn-Based VLMs
+
 ```bash
-uv run liveos run --task dim2_voice_steer_approve_01 \
+export OPENAI_API_KEY="your-api-key"
+export OPENAI_BASE_URL="https://api.openai.com/v1"
+
+# --coord-mode accepts auto, pixel, or norm1000
+uv run liveos benchmark --agent turn_vlm --model gpt-4o --coord-mode auto --out results/gpt4o.json
+```
+
+### Channel B: Full-Duplex Streaming Models (`sglang_omni` / `gemini_live`)
+
+```bash
+uv run liveos run --task dim1_erp_row_shift_01 \
   --agent sglang_omni --fps 4.0 --endpoint ws://127.0.0.1:9000/v1/realtime
 ```
 
-### 3. Native macOS Blackbox Clients via `BlackHole 2ch` (Channel A)
+### Channel A: Native macOS Blackbox Clients (`BlackHole 2ch`)
+
 ```bash
 uv run liveos check-mac-bridge
 uv run liveos run --task dim1_erp_row_shift_01 --agent skydive_mac --macos-tts --headed
 ```
 
-### 4. Custom Python Agent (`BaseAgentAdapter`)
+### Custom Python Agent (`BaseAgentAdapter`)
+
 ```python
 from typing import Any
 from core.adapters.base import BaseAgentAdapter, LiveEnvContext
@@ -151,28 +176,60 @@ class MyStreamingAgent(BaseAgentAdapter):
 
     async def run_episode(self, ctx: LiveEnvContext, task_meta: dict[str, Any]) -> None:
         transcript = ctx.spoken_transcript_so_far()
-        frame_png = await ctx.capture_screenshot()
+        interrupt = ctx.latest_audio_interrupt()
+        frame_png: bytes = await ctx.capture_screenshot()
         ax_diff = await ctx.inspect_ax_diff()
+
         if ctx.is_nack_active():
             await ctx.release_all_modifiers()
             return
+
+        await ctx.move_cursor_to(640, 320, steps=10, step_delay_ms=12)
         await ctx.click_at(640, 320)
 ```
 
----
+## LiveOS-Factory Synthesis Pipeline
 
-## 🛠️ Contributing Tasks
+To reduce coordinate memorization on fixed layouts and generate isolated test variants, `factory/` implements a four-stage synthesis pipeline adapted from SoftwareGym (ICLR 2027, `arXiv:2610.12611`). See [docs/SYNTHESIS_PIPELINE.md](docs/SYNTHESIS_PIPELINE.md).
 
-Every task in `tasks/<task_id>/` must pass the **Dual-Oracle Quality Gate** (`Gate A == 1.00` across 3 consecutive live runs, `Gate B <= 0.20` for a 2.4s turn-based cascade in live mode, and `Frozen >= 0.80`):
+1. **Diversity gate (`factory/diversity.py`)**: strips styling and copy, then enforces Zhang-Shasha normalized tree-edit distance (`NormTED >= 35.0`), at least 2 layout topology differences, and distinct SVG primitive command signatures to block reskins.
+2. **GUI-guided repair loop (`factory/builder.py`, `gui_eval.py`, `repair_loop.py`)**: renders and exercises each variant in `1440x900` Playwright across `v1` to `v3` rounds (supports `gui_guided` and `source_only` ablation modes).
+3. **Evidence-gated task synthesis (`factory/evidence_tree.py`, `task_synth.py`)**: accepts only leaves backed by passing `eval/summary.json` records and in-bounds bboxes, compiles them into `LispMachineKernel` S-expressions, and runs 5-Gate QA.
+4. **Cost ledger and split isolation (`factory/runner.py`, `manifest.py`, `cost.py`)**: resumes by default (`--no-resume` to restart), emits `manifest.json` (SHA256 fingerprints) and `cost_summary.json`, and isolates `public_dev` (`factory_output/public_dev/`), `rl_train` (`factory_output/rl_train/`), and `hosted_private` (`hosted_output/`, gitignored and blocked from writing into `tasks/`, `seeds/`, or `docs/`).
+
+The current MVP ships with `backend_mode: "deterministic_offline"` (`$0.00`). Plug a real coding LLM into the `CodeRepairBackend` protocol in `factory/builder.py` to scale generation.
 
 ```bash
-uv run liveos verify --task <your_new_task_id> --gate-a-runs 3
+# Check structural TED and SVG signature diversity of built-in blueprints
+uv run liveos factory diversity --style-count 3 --min-ted 35.0
+
+# Scaffold a run directory (--split accepts public_dev, rl_train, hosted_private)
+uv run liveos factory scaffold --spec liveops_dispatch --split public_dev --style-count 3 --run-id factory_demo
+
+# Run all four stages with GUI-guided repair and 5-Gate QA (resume enabled by default)
+uv run liveos factory run --run-dir factory_output/public_dev/factory_demo --max-rounds 3 --repair-mode gui_guided --save-screenshots
+
+# Inspect run progress, pass rates, cost ledger, and admission status
+uv run liveos factory status --run-dir factory_output/public_dev/factory_demo
+uv run liveos factory verify --run-dir factory_output/public_dev/factory_demo
+```
+
+## Quality Gates and Tests
+
+Tasks pass 5 admission gates (the base browser suite runs `Gate 0 / A / B / C`; seed mother-tasks and synthesized tasks add `Gate D`):
+
+- `Gate 0`: Null agent scores `0.00`.
+- `Gate A`: Streaming full-duplex oracle scores `1.00` in `LIVE` mode (seeds and factory tasks also require `AUC@60s >= 0.70`).
+- `Gate B`: `2.4s` turn-based cascade scores high in `FROZEN` and drops sharply in `LIVE` (base suite: `LIVE <= 0.20`, `FROZEN >= 0.80`; seeds and factory tasks: `FROZEN >= 0.85`, `Latency Tax >= 0.45`).
+- `Gate C`: Zero viewport overflow and visible target text in `1440x900` Playwright rendering.
+- `Gate D`: `180ms` fast low-IQ baseline shows `Intrinsic IQ Tax >= 0.40`.
+
+```bash
+uv run liveos verify --task <task_id> --gate-a-runs 3
 uv run pytest -v
 ```
 
----
-
-## 📖 Citation
+## Citation
 
 ```bibtex
 @misc{liveosbench2026,
@@ -183,6 +240,6 @@ uv run pytest -v
 }
 ```
 
-## 📄 License
+## License
 
-Apache-2.0 License.
+Code is licensed under [Apache-2.0](LICENSE).

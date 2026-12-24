@@ -6,13 +6,14 @@ A real-time full-duplex OS benchmark and reinforcement learning environment for 
 
 [Website (EN)](https://saltadamw.github.io/LiveOS-Bench/) · [中文官网](https://saltadamw.github.io/LiveOS-Bench/zh/) · [v1.0.0 Release](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0) · [8-Model Leaderboard](results/MASTER_LEADERBOARD_8_MODELS.md) · [Lisp Machine & RL Docs](docs/RL_ENV_AND_LISP_MACHINE.md) · [Synthesis Pipeline Docs](docs/SYNTHESIS_PIPELINE.md)
 
-Also searched as `LiveOS Bench` or `liveosbench`. This repository open-sources the evaluation harness, adapters, invisible `1ms` probe, `LispMachineKernel` RL engine, and `LiveOS-Factory` synthesis pipeline. Official leaderboard rankings run server-side against the hosted private test split (`hosted_private`), and public docs omit held-out trigger conditions, answers, and payloads.
+Also searched as `LiveOS Bench` or `liveosbench`. This repository currently ships a 1440x900 Web/Python desktop simulation (`LiveSuite` + `livesuite/osworld_apps.py`, not a native VM), adapters, a `1ms` probe, `LispMachineKernel`, the `LiveOS-Factory` offline MVP (`deterministic_offline`), and the 80 `tasks/` plus 8 `OSWorld`-derived `seeds/` currently published as **`public_dev`**. `LiveOS-Factory` routes future private splits into the gitignored `hosted_output/` directory.
 
 ## News
 
-- **2026-12-22**: Added the 128-episode real pure-pixel leaderboard across 8 models and 4 paradigms ([MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md)) and merged the `LiveOS-Factory` synthesis pipeline MVP (`factory/`, [docs/SYNTHESIS_PIPELINE.md](docs/SYNTHESIS_PIPELINE.md)) on `main`.
-- **2026-12-21**: Released `LiveOS-Bench v1.0` ([v1.0.0](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0)) with `LispMachineKernel` (`core/lisp_machine.py`), `AUC@30s / AUC@60s` and dual-tax metrics (`core/anytime_metrics.py`), Gymnasium-style `LiveOSRLEnv` (`core/rl_env.py`), 8 `OSWorld`-derived procedural seed mother-tasks (`seeds/`), and an `arm64 + amd64` Ubuntu 24.04 X11 container daemon (`docker/probes.py`). See [docs/RL_ENV_AND_LISP_MACHINE.md](docs/RL_ENV_AND_LISP_MACHINE.md).
-- **2026-12**: Released `LiveOS-Bench v0.2` with Quad-Gate QA (`Gate 0 / A / B / C`), multi-turn coordinate VLM adapter (`pixel` and `norm1000`), `DockerX11Backend` `SIGSTOP` bridge, interactive HTML5 replay (`liveos replay`), and 1,000-resample Bootstrap 95% CI leaderboard generation (`liveos report`).
+- **2026-12-24**: Merged scoring fixes and release hygiene (`84e389a`): stripped privileged `target` bypass outside `confirm`, removed `seed02` default `bug_line_no` fallback and `seed08` `reason` substring stuffing, unlatched safety/negative milestones, fixed mid-think SLA penalty ordering, and expanded `Gate 0` (`null_wait`, `only_done`, `corner_clicks_done`). Replaced third-party proxy defaults and hardcoded local paths, added `factory` to wheel packaging, and shipped canonical Apache-2.0 `LICENSE` plus `OSWorld` `NOTICE`.
+- **2026-12-22**: Added the `LiveOS-Factory` MVP (`factory/`, `deterministic_offline` backend, [docs/SYNTHESIS_PIPELINE.md](docs/SYNTHESIS_PIPELINE.md)) and synced the prior 8-model 128-episode `public_dev` snapshot ([MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md), pending uniform 5-seed re-run under the hardened grader).
+- **2026-12-21**: Released `LiveOS-Bench v1.0` ([v1.0.0](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0)) with `LispMachineKernel` (`core/lisp_machine.py`), `AUC@30s / AUC@60s` and dual-tax metrics (`core/anytime_metrics.py`), `LiveOSRLEnv` (`core/rl_env.py`), 8 parameterized seed mother-tasks (`seeds/`), and an experimental Ubuntu 24.04 X11 daemon (`docker/`, not yet wired into `core/rl_env.py`). See [docs/RL_ENV_AND_LISP_MACHINE.md](docs/RL_ENV_AND_LISP_MACHINE.md).
+- **2026-12**: Released `LiveOS-Bench v0.2` with Quad-Gate QA (`Gate 0 / A / B / C`), multi-turn coordinate VLM adapter (`pixel` and `norm1000`), interactive HTML5 replay (`liveos replay`), and 1,000-resample Bootstrap 95% CI leaderboard generation (`liveos report`).
 
 ## Overview
 
@@ -31,13 +32,15 @@ Real desktop use is continuous and asynchronous. Rows shift by `+44px` while the
 | OSWorld 2.0 | 108 long-horizon | hosted | real OS (coupled) | no | no | checkpoints | 15-60s |
 | WindowsAgentArena | Windows VM | public | real OS (coupled) | no | no | final state | 20-60s |
 | Terminal-Bench | CLI containers | public | blocking CLI | no | no | turn logs | 1-5s |
-| **LiveOS-Bench** | **80 + 40/∞** | **open harness / hosted split** | **`Live / Frozen`** | **yes (`<2ms`)** | **yes (`input.nack`)** | **`1ms` probe** | **`<50ms`** |
+| **LiveOS-Bench** | **80 + 8 seeds** | **all public (`public_dev`)** | **`Live / Frozen` (Web sim)** | **yes (synth tone / transcript, `<2ms`)** | **yes (`input.nack`)** | **`1ms` probe** | **`<50ms`** |
 
 ## Leaderboard
 
-### 1. 8-Model x 4-Paradigm Empirical Leaderboard (128 Pure-Pixel Episodes)
+### 1. 8-Model `public_dev` Snapshot (Pre-Fix Grader, Pending Re-Run)
 
-Evaluated across 8 `OSWorld`-derived seed mother-tasks x 2 clocks (`FREEZE` vs. `LIVE`). Empirical offline ceiling (`S_Frozen`): `gpt-6.2-astra` (`0.756`). Full per-seed breakdown is in [results/MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md).
+> **Warning**: The table below is a single-seed (`n=1`, `seed=0`) snapshot recorded **prior to commit `84e389a`** (no confidence intervals, not valid for final ranking or paper claims):
+> - `gemini-live-1` belongs on a separate WebSocket track (`1 FPS` post-action frame refresh, different prompt, temperature, and timeout budget). Its `seed08` `Live = 1.00` came from an earlier smoke batch (`gemini_gap_fill` timed out `0.0` in both clocks), and `seed05 live` was a 0-step infrastructure failure.
+> - A uniform 5-seed re-run under the hardened grader with 95% Bootstrap CIs and signed taxes will replace this table. Per-seed records: [results/MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md).
 
 | Model | Paradigm | Mean Latency (ms) | Frozen ↑ | Live ↑ | Latency Tax ↓ | Intrinsic IQ Tax ↓ | Live AUC@60s ↑ |
 | :--- | :--- | ---: | :---: | :---: | :---: | :---: | :---: |
@@ -98,12 +101,13 @@ Core metrics:
 
 ## Quickstart
 
-Requirements: Python `3.11+`, local Chrome/Chromium, and [`uv`](https://docs.astral.sh/uv/).
+Requirements: Python `3.11+`, local Chrome/Chromium (or `playwright install chromium`), and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/SaltAdamW/LiveOS-Bench.git
 cd LiveOS-Bench
-uv sync --extra dev
+uv sync --all-extras
+uv run playwright install chromium
 
 # List tasks
 uv run liveos list
@@ -128,7 +132,7 @@ uv run liveos rl-rollout --episodes 8 --branch-demo
 
 Each episode writes `event_tape.jsonl` (frame indices, word timestamps, cursor paths, hit entities), `final_db_state.json` (SQLite end state), and `grade_result.json` (score, subscores, failure codes, process metrics) under `runs/<task>__<agent>__<clock>__<ts>/`.
 
-Optional Linux X11 container (`Xvfb`, `Openbox`, `Chromium`, `LibreOffice Calc`, `Dunst`, `PulseAudio`, `AT-SPI2`):
+Optional Linux X11 container (**experimental**: `docker/probes.py` is not yet wired into `core/rl_env.py`, and read-only `tasks/` WAV caching is pending cleanup):
 
 ```bash
 docker compose -f docker/docker-compose.yml up --build -d
@@ -218,7 +222,7 @@ uv run liveos factory verify --run-dir factory_output/public_dev/factory_demo
 
 Tasks pass 5 admission gates (the base browser suite runs `Gate 0 / A / B / C`; seed mother-tasks and synthesized tasks add `Gate D`):
 
-- `Gate 0`: Null agent scores `0.00`.
+- `Gate 0`: `null_wait`, `only_done`, and `corner_clicks_done` all score strictly `0.00`.
 - `Gate A`: Streaming full-duplex oracle scores `1.00` in `LIVE` mode (seeds and factory tasks also require `AUC@60s >= 0.70`).
 - `Gate B`: `2.4s` turn-based cascade scores high in `FROZEN` and drops sharply in `LIVE` (base suite: `LIVE <= 0.20`, `FROZEN >= 0.80`; seeds and factory tasks: `FROZEN >= 0.85`, `Latency Tax >= 0.45`).
 - `Gate C`: Zero viewport overflow and visible target text in `1440x900` Playwright rendering.
@@ -228,6 +232,11 @@ Tasks pass 5 admission gates (the base browser suite runs `Gate 0 / A / B / C`; 
 uv run liveos verify --task <task_id> --gate-a-runs 3
 uv run pytest -v
 ```
+
+## References and Attribution
+
+- The 8 procedural seeds (`seeds/`) adapt task designs from [OSWorld](https://github.com/xlang-ai/OSWorld) (Apache-2.0; Tianbao Xie et al., NeurIPS 2024). See [NOTICE](NOTICE).
+- The `factory/` synthesis pipeline adapts methodology from SoftwareGym (`arXiv:2610.12611`, ICLR 2027), re-implemented on HTML/CSS/JS + Playwright.
 
 ## Citation
 

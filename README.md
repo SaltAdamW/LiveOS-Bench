@@ -6,13 +6,14 @@
 
 [中文官网](https://saltadamw.github.io/LiveOS-Bench/zh/) · [Website (EN)](https://saltadamw.github.io/LiveOS-Bench/) · [v1.0.0 Release](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0) · [8 模型实测榜](results/MASTER_LEADERBOARD_8_MODELS.md) · [Lisp Machine 与 RL 文档](docs/RL_ENV_AND_LISP_MACHINE.md) · [合成流水线文档](docs/SYNTHESIS_PIPELINE.md)
 
-项目亦常被检索为 `LiveOS Bench` 或 `liveosbench`。仓库开源了评测框架、适配器、`1ms` 隐形探针、`LispMachineKernel` 强化学习内核与 `LiveOS-Factory` 环境合成流水线；正式榜单排名采用服务端闭源托管题库（`hosted_private`）运行，公开文档与示例不披露保留测试题的触发条件、正确答案和具体载荷。
+项目亦常被检索为 `LiveOS Bench` 或 `liveosbench`。当前仓库包含 1440×900 Web/Python 桌面仿真底座（`LiveSuite` + `livesuite/osworld_apps.py`，非原生 VM）、适配器、`1ms` 探针、`LispMachineKernel`、`LiveOS-Factory` 离线 MVP（`deterministic_offline`），以及目前作为 **`public_dev`** 公开的 80 道任务（`tasks/`）与 8 道 `OSWorld` 衍生种子母题（`seeds/`）。`LiveOS-Factory` 另提供被 `.gitignore` 隔离的 `hosted_output/` 目录，用于后续生成真正不入仓的私有正式评测集。
 
 ## 更新日志
 
-- **2026-12-22**：汇总 8 个模型、4 类架构范式共 128 局纯像素双时钟实测结果（[MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md)），并在 `main` 合入 `LiveOS-Factory` 实时环境合成流水线 MVP（`factory/`、[docs/SYNTHESIS_PIPELINE.md](docs/SYNTHESIS_PIPELINE.md)）。
-- **2026-12-21**：发布 `LiveOS-Bench v1.0`（[v1.0.0](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0)），新增对智能体透明的 `LispMachineKernel`（`core/lisp_machine.py`）、`AUC@30s / AUC@60s` 与双税指标（`core/anytime_metrics.py`）、Gymnasium 风格环境 `LiveOSRLEnv`（`core/rl_env.py`）、8 道源自 `OSWorld` 的参数化种子母题（`seeds/`）及支持 `arm64 + amd64` 的 Ubuntu 24.04 X11 容器内省服务（`docker/probes.py`）。详见 [docs/RL_ENV_AND_LISP_MACHINE.md](docs/RL_ENV_AND_LISP_MACHINE.md)。
-- **2026-12**：发布 `LiveOS-Bench v0.2`，引入四重质量门禁（`Gate 0 / A / B / C`）、多轮纯坐标 VLM 适配器（支持 `pixel` 与 `norm1000` 坐标）、`DockerX11Backend` 容器 `SIGSTOP` 桥接、交互式回放器（`liveos replay`）和 1,000 次 Bootstrap 95% 置信区间榜单工具（`liveos report`）。
+- **2026-12-24**：合入评测修复与发布卫生补丁（`84e389a`）：封堵非 `confirm` 动作的 `target` 旁路、`seed02` 缺省补行号、`seed08` `reason` 子串扫串与安全里程碑永久锁存，修复 `think_ms` 中途 SLA 罚分竞态，`Gate 0` 扩充 `null_wait` / `only_done` / `corner_clicks_done` 三类平凡策略；移除脚本中私用代理默认值与本机路径，`pyproject.toml` 补入 `factory`，补全 202 行 Apache-2.0 `LICENSE` 与 `OSWorld` `NOTICE`。
+- **2026-12-22**：合入 `LiveOS-Factory` 四阶段合成流水线 MVP（`factory/`，当前为 `deterministic_offline` 后端，[docs/SYNTHESIS_PIPELINE.md](docs/SYNTHESIS_PIPELINE.md)），并同步此前 8 模型 128 局 `public_dev` 快照表（[MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md)，待按新判分器同批 5-seed 重跑）。
+- **2026-12-21**：发布 `LiveOS-Bench v1.0`（[v1.0.0](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0)），新增 `LispMachineKernel`（`core/lisp_machine.py`）、`AUC@30s / AUC@60s` 与双税指标（`core/anytime_metrics.py`）、`LiveOSRLEnv`（`core/rl_env.py`）、8 道参数化种子母题（`seeds/`）及实验性 X11 守护进程（`docker/`，尚未接入 `core/rl_env.py`）。详见 [docs/RL_ENV_AND_LISP_MACHINE.md](docs/RL_ENV_AND_LISP_MACHINE.md)。
+- **2026-12**：发布 `LiveOS-Bench v0.2`，引入四重质量门禁（`Gate 0 / A / B / C`）、多轮纯坐标 VLM 适配器（支持 `pixel` 与 `norm1000` 坐标）、交互式回放器（`liveos replay`）和 1,000 次 Bootstrap 95% 置信区间榜单工具（`liveos report`）。
 
 ## 简介
 
@@ -31,13 +32,15 @@
 | OSWorld 2.0 | 108 长程题 | 托管 | 真实 OS（无解耦） | 无 | 无 | 检查点 | 15 到 60s |
 | WindowsAgentArena | Windows VM | 开源 | 真实 OS（无解耦） | 无 | 无 | 终态 | 20 到 60s |
 | Terminal-Bench | CLI 容器 | 开源 | 同步阻塞 CLI | 无 | 无 | 回合日志 | 1 到 5s |
-| **LiveOS-Bench** | **80 + 40/∞** | **框架开源 / 正式集托管** | **`Live / Frozen` 双时钟** | **有（`<2ms` 触发）** | **有（`input.nack`）** | **`1ms` 隐形探针** | **`<50ms`** |
+| **LiveOS-Bench** | **80 + 8 母题** | **当前均公开 (`public_dev`)** | **`Live / Frozen` 双时钟（Web 仿真）** | **有（合成音/文本转写，`<2ms` 触发）** | **有（`input.nack`）** | **`1ms` 探针** | **`<50ms`** |
 
 ## 排行榜
 
-### 1. 8 模型 × 4 范式实测榜（128 局纯像素）
+### 1. 8 模型 `public_dev` 快照（修复前旧判分器，待重跑）
 
-基于 8 道 `OSWorld` 衍生种子母题 × `FREEZE / LIVE` 双时钟，共 128 局真实纯像素评测。以本批最高离线分 `gpt-6.2-astra`（`Frozen = 0.756`）作为实测参考上限。逐题明细见 [results/MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md)。
+> **注意**：下表为提交 `84e389a` 修复评分漏洞前的单 seed（`n=1`, `seed=0`）历史快照，**不含置信区间，不可直接用于最终排名或论文结论**：
+> - `gemini-live-1` 属于独立的 WebSocket 轨道（`1 FPS` 动作后刷帧，Prompt、温度和整局超时均与 HTTP VLM 不同），且其在 `seed08` 的 `Live = 1.00` 来自早期冒烟批次（`gemini_gap_fill` 同题双时钟均为 `HARD_TIMEOUT 0.0`），`seed05 live` 为 0 步基建失败；
+> - 计划在修复后判分器下统一以 **同批次 5 seed** 重跑并补齐 95% Bootstrap CI 与带符号税值。明细见 [results/MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md)。
 
 | 模型 | 架构范式 | 均值延迟 (ms) | Frozen ↑ | Live ↑ | Latency Tax ↓ | Intrinsic IQ Tax ↓ | Live AUC@60s ↑ |
 | :--- | :--- | ---: | :---: | :---: | :---: | :---: | :---: |
@@ -98,12 +101,13 @@
 
 ## 快速开始
 
-环境要求：Python `3.11+`、本地 Chrome / Chromium、[`uv`](https://docs.astral.sh/uv/)。
+环境要求：Python `3.11+`、本地 Chrome / Chromium（或 `playwright install chromium`）、[`uv`](https://docs.astral.sh/uv/)。
 
 ```bash
 git clone https://github.com/SaltAdamW/LiveOS-Bench.git
 cd LiveOS-Bench
-uv sync --extra dev
+uv sync --all-extras
+uv run playwright install chromium
 
 # 查看任务清单
 uv run liveos list
@@ -128,7 +132,7 @@ uv run liveos rl-rollout --episodes 8 --branch-demo
 
 每轮运行会在 `runs/<task>__<agent>__<clock>__<ts>/` 生成 `event_tape.jsonl`（画面帧、语音时间戳、光标轨迹与命中实体）、`final_db_state.json`（SQLite 终态）和 `grade_result.json`（总分、分项得分、失败码与过程指标）。
 
-可选 Linux X11 桌面容器（包含 `Xvfb`、`Openbox`、`Chromium`、`LibreOffice Calc`、`Dunst`、`PulseAudio`、`AT-SPI2`）：
+可选 Linux X11 桌面容器（**experimental**：`docker/probes.py` 尚未接入 `core/rl_env.py`，`tasks/` 音频缓存路径仍在适配中）：
 
 ```bash
 docker compose -f docker/docker-compose.yml up --build -d
@@ -218,7 +222,7 @@ uv run liveos factory verify --run-dir factory_output/public_dev/factory_demo
 
 任务准入使用五重门禁（基础浏览器套件运行 `Gate 0 / A / B / C`，参数化母题与合成任务额外运行 `Gate D`）：
 
-- `Gate 0`：零动作基线得分必须为 `0.00`。
+- `Gate 0`：`null_wait`、`only_done` 与 `corner_clicks_done` 三类平凡策略得分必须严格为 `0.00`。
 - `Gate A`：流式全双工标准解在 `LIVE` 模式下满分 `1.00`（母题与合成任务同时校验 `AUC@60s >= 0.70`）。
 - `Gate B`：`2.4s` 慢回合级联基线在 `FROZEN` 模式下高分且在 `LIVE` 模式下显著掉分（基础套件：`LIVE <= 0.20` 且 `FROZEN >= 0.80`；母题与合成任务：`FROZEN >= 0.85` 且 `Latency Tax >= 0.45`）。
 - `Gate C`：`1440×900` 真实渲染零视口溢出，关键文本完整可见。
@@ -228,6 +232,11 @@ uv run liveos factory verify --run-dir factory_output/public_dev/factory_demo
 uv run liveos verify --task <task_id> --gate-a-runs 3
 uv run pytest -v
 ```
+
+## 参考与致谢
+
+- 8 道种子母题（`seeds/`）改编自 [OSWorld](https://github.com/xlang-ai/OSWorld)（Apache-2.0；Tianbao Xie et al., NeurIPS 2024），完整归属见 [NOTICE](NOTICE)。
+- `factory/` 合成流水线设计方法学参考 SoftwareGym（`arXiv:2610.12611`, ICLR 2027），在 HTML/CSS/JS + Playwright 栈上独立实现。
 
 ## 引用
 

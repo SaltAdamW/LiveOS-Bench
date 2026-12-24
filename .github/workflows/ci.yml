@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies (locked)
+        run: uv sync --locked --all-extras
+
+      - name: Install Playwright Chromium
+        run: uv run --no-sync playwright install chromium --with-deps
+
+      - name: Run unit, regression, and factory tests
+        run: |
+          uv run --no-sync pytest \
+            tests/test_scoring_exploits_fixed.py \
+            tests/test_lisp_machine_and_anytime.py \
+            tests/test_rl_env_and_8_seeds.py \
+            tests/test_clock_and_tape.py \
+            tests/test_adapters_and_daemon.py \
+            tests/test_benchmark_hardening.py \
+            tests/test_factory_*.py -v
+
+      - name: Run 5-Gate QA across v1.0 seeds (state mode)
+        run: |
+          uv run --no-sync liveos verify-seeds --seeds 0,1 --no-pixels \
+            --report-out /tmp/seeds_gate_ci.json \
+            --leaderboard-out /tmp/seeds_lb_ci.md

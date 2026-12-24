@@ -116,11 +116,11 @@ $$\text{NormTED}(T_1, T_2) = 100 \times \frac{\text{TED}(T_1, T_2)}{\max(|T_1|, 
 # 1. 创建流水线运行目录与契约脚手架
 uv run liveos factory scaffold --split hosted_private --style-count 3 --run-id demo_run
 
-# 2. 执行完整四阶段合成流水线（支持断点续跑）
-uv run liveos factory run --run-dir hosted_output/demo_run --max-rounds 3 --resume
+# 2. 执行完整四阶段合成流水线（默认断点续跑，加 --no-resume 重跑）
+uv run liveos factory run --run-dir hosted_output/demo_run --max-rounds 3 --repair-mode gui_guided
 
 # 3. 单独检验变体集合的布局树编辑距离与 SVG 图标结构多样性
-uv run liveos factory diversity --spec liveops_dispatch --min-ted 35.0
+uv run liveos factory diversity --style-count 3 --min-ted 35.0
 
 # 4. 查看运行进度、各轮 GUI 通过率与成本摘要
 uv run liveos factory status --run-dir hosted_output/demo_run

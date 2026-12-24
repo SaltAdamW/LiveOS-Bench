@@ -13,7 +13,7 @@
 `LiveOS-Bench v1.0` 把环境拆成两个隔离平面：
 
 - **交互面（朝向 Agent）**：纯净 `1440x900` 像素画面（零调试框、零 Set-of-Mark 编号、零内部 API 暴露）、双向音频流、原始键鼠 HID 原语（含 `speak`、`confirm`、`release_all`、`hold_key`）、`computer.input.nack` 物理抢占，以及锚定人类 `200ms` 感知-运动上限的桌面 UI 物理（`320ms` 级联悬停菜单收起、1.0x 实时视频播放、每秒 8 行滚动日志流）。
-- **内核面（朝向评测器与 RL 训练器）**：由 `core/lisp_machine.py` 提供同构的 `WorldStateGraph` 与 `SExprEvaluator`。后台内省总线（`AT-SPI2`、`UNO`、`VLC RC`、`Script-Fu`、`CDP`、`PTY/inotify`、SQLite）每 `100ms` 更新状态树，驱动三件关键能力：
+- **内核面（朝向评测器与 RL 训练器）**：由 `core/lisp_machine.py` 提供同构的 `WorldStateGraph` 与 `SExprEvaluator`。当前由 Python 仿真内核直接同步状态树（`docker/probes.py` 的 `AT-SPI2`、`UNO`、`VLC RC`、`Script-Fu`、`CDP`、`PTY/inotify` 原生桌面内省仍为实验性组件，尚未接入 `core/rl_env.py`），驱动三件关键能力：
   1. **连续进度与稠密过程奖励**：用 JSON 编码的 S 表达式声明客观子目标里程碑与扣分谓词，每步输出实时进度 $P(t)$ 与稠密奖励 $\Delta P(t) - \text{penalty}$。
   2. **反应式条件钩子**：用状态谓词触发盘中语音转向、旁人闲聊噪音、重名歧义问答与 `input.nack` 人类接管，替代死板的秒数定时器。
   3. **毫秒级快照与世界分叉**：`snapshot_world()` 与 `restore_world()` 支持在盘中任意一帧克隆出多个平行分支，直接服务于 Turnless GRPO 等树状强化学习采样。
@@ -33,7 +33,7 @@
 
 ## 二、8 道源于 OSWorld 的参数化种子母题
 
-每道母题固定 `seed=0..4` 组成 **40 道 Bench 评测题**，放开 `seed >= 100` 即为无限采样的 **RL 训练流**：
+每道母题固定 `seed=0..4` 组成 **`public_dev` 标定集**，放开 `seed >= 100` 为公开 RL 训练示例流（后续正式闭源终测需使用独立私有拓扑与服务端派生种子）：
 
 | 种子母题 | 所属维度 | OSWorld 来源 | 桌面软件 | 考察重点 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -52,7 +52,7 @@
 
 运行 `uv run liveos verify-seeds --seeds 0,1` 在全部 8 道母题上执行五重准入验证：
 
-- `Gate 0`：零动作基线得分严格为 `0.00`；
+- `Gate 0`：`null_wait`、`only_done` 与 `corner_clicks_done` 三类平凡策略得分严格为 `0.00`；
 - `Gate A`：`high_iq_200ms_oracle` 在 `LIVE` 模式下满分 `1.00` 且 `AUC@60s >= 0.70`；
 - `Gate B`：`high_iq_slow_vlm_sim`（`2400ms`/步）在 `FROZEN` 模式下得分 `>= 0.85` 且延迟失步税 `>= 0.45`；
 - `Gate C`：真实 Playwright `1440x900` 像素渲染检查零越界、主文本完整可见；
@@ -64,7 +64,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `high_iq_200ms_oracle` | 1.000 | 1.000 | 0.000 | 0.000 | 0.945 | 0.972 | 0.667 | 1.000 |
 | `high_iq_slow_vlm_sim` | 1.000 | 0.325 | 0.675 | 0.000 | 0.359 | 0.448 | 0.032 | 0.461 |
-| `fast_low_iq_omni_sim` | 0.100 | 0.100 | 0.000 | 0.900 | 0.262 | 0.269 | 0.199 | 0.276 |
+| `fast_low_iq_omni_sim` | 0.100 | 0.100 | 0.000 | 0.900 | 0.201 | 0.206 | 0.137 | 0.212 |
 
 ---
 

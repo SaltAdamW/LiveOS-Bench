@@ -1,4 +1,8 @@
-# LiveOS-Bench v1.0: 8-Model x 4-Paradigm Real Empirical Leaderboard
+# LiveOS-Bench v1.0: 8-Model `public_dev` Snapshot (Pre-Fix Grader)
+
+> **Status**: Legacy single-seed (`n=1`, `seed=0`) snapshot collected **before commit `84e389a`** (scoring fixes & Gate-0 hardening). No confidence intervals; do not cite as final rankings.
+> - `gemini-live-1` runs on a separate WebSocket track (`1 FPS`, refreshed post-action, different prompt/timeout). Its `seed08` `Live = 1.00` came from an earlier smoke batch (`gemini_gap_fill` timed out `0.0` on both clocks); `seed05` `live` was a 0-step infra failure.
+> - Pending uniform 5-seed re-run under the hardened grader with 95% Bootstrap CIs and signed taxes.
 
 128 real pure-pixel episodes (8 models x 8 OSWorld-derived seeds x 2 clocks: `FREEZE` vs `LIVE`).
 Empirical Offline Reference Ceiling (`S_Frozen`): `gpt-6.2-astra` (0.756).

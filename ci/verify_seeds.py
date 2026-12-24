@@ -69,11 +69,20 @@ async def verify_seed_task(
 
     try:
         for s in seeds:
-            # Gate 0: Null / No-Op agent
+            # Gate 0: Trivial / No-Op baselines (wait, only_done, blind corner/random clicks)
             await env_live.reset(seed=s)
             await env_live.step({"op": "wait", "dt_ms": 200.0})
-            g0 = env_live.finalize_grade("null_agent")
-            null_scores.append(g0.score)
+            null_scores.append(env_live.finalize_grade("null_wait").score)
+
+            await env_live.reset(seed=s)
+            await env_live.step({"op": "done"})
+            null_scores.append(env_live.finalize_grade("only_done").score)
+
+            await env_live.reset(seed=s)
+            for cx, cy in ((5.0, 5.0), (1435.0, 5.0), (5.0, 895.0), (1435.0, 895.0), (720.0, 895.0)):
+                await env_live.step({"op": "click", "x": cx, "y": cy, "dt_ms": 200.0})
+            await env_live.step({"op": "done"})
+            null_scores.append(env_live.finalize_grade("corner_clicks_done").score)
 
             # Gate A: high_iq_200ms_oracle (LIVE)
             r_ora = await run_calibration_policy(env_live, "high_iq_200ms_oracle", seed=s)

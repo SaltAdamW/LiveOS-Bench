@@ -121,10 +121,12 @@ class Seed05InvoiceCalcSteerChatter(ProceduralSeedTask):
                 weight=0.20,
                 predicate=[
                     "and",
+                    [">=", ["len", ["get", "calc.recorded_ids"]], 1],
                     ["==", ["get", "calc.chatter_cleared"], False],
                     ["==", ["get", "calc.excluded_recorded"], False],
                 ],
-                description="Ignore colleague chatter and retain negative constraint after stream wash",
+                latch=False,
+                description="Ignore colleague chatter and retain negative constraint while recording invoices",
             ),
         ]
 

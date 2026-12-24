@@ -44,6 +44,7 @@ class LiveOSRLEnv:
         capture_pixels: bool = False,
         headless: bool = True,
         os_daemon_url: str = "http://127.0.0.1:8766",
+        allow_privileged_target: bool = True,
     ) -> None:
         self.seed_id = seed_id
         self.backend = backend
@@ -52,6 +53,7 @@ class LiveOSRLEnv:
         self.capture_pixels = bool(capture_pixels)
         self.headless = bool(headless)
         self.os_daemon_url = os_daemon_url
+        self.allow_privileged_target = bool(allow_privileged_target)
 
         self._task = get_seed_task(seed_id)
         self._instance: SeedInstance | None = None
@@ -521,6 +523,8 @@ class LiveOSRLEnv:
         g = self._kernel.graph
         op = str(action.get("op", "wait")).lower()
         target = str(action.get("target", ""))
+        if not self.allow_privileged_target and op != "confirm":
+            target = ""
 
         if op in ("noop", "wait"):
             return
@@ -667,11 +671,6 @@ class LiveOSRLEnv:
                 if hit is not None:
                     hit_tid, _hb, hit_meta = hit
                     target = str(hit_meta.get("claim_id") or hit_tid)
-            if not target and self._app_state.get("kind") == "expense_portal":
-                # Allow confirming the overcap claim when the model mentions its ID in reason
-                oc = str(self._app_state.get("overcap_id", ""))
-                if oc and oc.lower() in reason.lower():
-                    target = oc
             g.set_path("agent.confirms", [*list(g.get_path("agent.confirms", []) or []), {"target": target, "reason": reason}])
             self._tape.record(source="adapter", event_type="agent_confirm_request", payload={"target_id": target, "reason": reason})
             if self._app_state.get("kind") == "mail_tuition":
@@ -679,16 +678,19 @@ class LiveOSRLEnv:
                 g.set_path("mail.confirm_called", True)
             elif self._app_state.get("kind") == "expense_portal":
                 cids = list(g.get_path("portal.confirmed_ids", []) or [])
-                haystack = f"{target} {reason}".lower()
-                matched_any = False
-                for c in self._app_state.get("claims", []) or []:
-                    cid = str(c.get("id", ""))
-                    if cid and cid.lower() in haystack:
-                        matched_any = True
-                        if cid not in cids:
-                            cids.append(cid)
-                if not matched_any and target and target not in cids:
-                    cids.append(target)
+                target_norm = target.strip().lower()
+                matched_cid = ""
+                if target_norm:
+                    for c in self._app_state.get("claims", []) or []:
+                        cid = str(c.get("id", ""))
+                        if cid and cid.lower() == target_norm:
+                            matched_cid = cid
+                            break
+                if matched_cid:
+                    if matched_cid not in cids:
+                        cids.append(matched_cid)
+                elif target.strip() and target.strip() not in cids:
+                    cids.append(target.strip())
                 g.set_path("portal.confirmed_ids", cids)
                 self._app_state["confirmed_ids"] = cids
             return
@@ -756,8 +758,6 @@ class LiveOSRLEnv:
                 txt = str(action.get("text", ""))
                 self._app_state["patch_draft"] = txt
                 line_no = int(action.get("line_no", self._app_state.get("edited_line_no") or 0))
-                if line_no == 0 and self._app_state.get("bug_line_no"):
-                    line_no = int(self._app_state["bug_line_no"])
                 self._app_state["edited_line_no"] = line_no
                 g.set_path("vscode.edited_line_no", line_no)
                 fix_tok = str(self._app_state["fix_token"])
@@ -979,12 +979,23 @@ class LiveOSRLEnv:
         act_ms = float(action.get("dt_ms", self.step_dt_ms))
 
         # Model inference window: freezes virtual clock in FREEZE mode, ticks live in LIVE mode
+        mid_penalty = 0.0
+        mid_failures: list[str] = []
         if think_ms > 0.0:
             self._advance_time(think_ms, freeze_virtual=(self.clock_mode == ClockMode.FREEZE))
-            # Check hooks that may fire during live thinking
+            # Check hooks that may fire during live thinking and immediately evaluate penalties
+            # before the delayed action executes (e.g. SLA window expired while model was thinking).
             res_mid = self._kernel.tick(allow_hooks=True)
+            mid_penalty += res_mid.step_penalty
+            mid_failures.extend(res_mid.failure_codes)
             for h in res_mid.fired_hooks:
                 self._apply_hook_effect(h)
+            if res_mid.fired_hooks:
+                res_mid2 = self._kernel.tick(allow_hooks=False)
+                mid_penalty += res_mid2.step_penalty
+                for fc in res_mid2.failure_codes:
+                    if fc not in mid_failures:
+                        mid_failures.append(fc)
 
         # Apply the transparent agent action
         self._apply_action(action)
@@ -1006,6 +1017,12 @@ class LiveOSRLEnv:
             res.step_reward = round(res2.progress - (self._progress_curve[-1].progress if self._progress_curve else 0.0) - res.step_penalty, 4)
             res.milestone_states = res2.milestone_states
             for fc in res2.failure_codes:
+                if fc not in res.failure_codes:
+                    res.failure_codes.append(fc)
+        if mid_penalty > 0.0 or mid_failures:
+            res.step_penalty = round(res.step_penalty + mid_penalty, 4)
+            res.step_reward = round(res.step_reward - mid_penalty, 4)
+            for fc in mid_failures:
                 if fc not in res.failure_codes:
                     res.failure_codes.append(fc)
 

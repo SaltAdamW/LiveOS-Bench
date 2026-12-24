@@ -1,19 +1,17 @@
 """Run LiveOS-Bench v1.0 real multimodal model comparisons on the Daytona server.
 
-Loads configured closed-source API credentials from standard local runtime configs
-on the server (never prints or logs any key) and optionally attaches OpenAI-compatible
-open-source VLM endpoints (e.g., local vLLM / SGLang / Ollama / DashScope).
+Reads API credentials strictly from environment variables (`OPENAI_API_KEY`,
+`OPENAI_BASE_URL`, `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL`) and never prints
+or logs any key. Optionally attaches OpenAI-compatible open-source VLM endpoints
+(e.g., local vLLM / SGLang / Ollama / DashScope).
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
-import json
 import os
-import sqlite3
 from pathlib import Path
-from typing import Any
 
 from core.real_model_runner import RealModelSpec, run_real_model_suite
 from seeds.catalog import ALL_SEEDS
@@ -21,45 +19,13 @@ from seeds.catalog import ALL_SEEDS
 
 def _read_openai_credentials() -> tuple[str, str]:
     key = os.environ.get("OPENAI_API_KEY", "").strip()
-    base = os.environ.get("OPENAI_BASE_URL", "https://timicc.com/v1").strip()
-    if not key:
-        codex_auth = Path("/root/.codex/auth.json")
-        if codex_auth.exists():
-            data = json.loads(codex_auth.read_text(encoding="utf-8"))
-            key = str(data.get("OPENAI_API_KEY", "")).strip()
+    base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
     return base, key
 
 
 def _read_anthropic_credentials() -> tuple[str, str]:
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-    base = os.environ.get("ANTHROPIC_BASE_URL", "https://timicc.com").strip()
-    if not key:
-        claude_cfg = Path("/root/.claude/settings.json")
-        if claude_cfg.exists():
-            data = json.loads(claude_cfg.read_text(encoding="utf-8"))
-            env = data.get("env") or {}
-            key = str(env.get("ANTHROPIC_AUTH_TOKEN") or env.get("ANTHROPIC_API_KEY") or "").strip()
-            if env.get("ANTHROPIC_BASE_URL"):
-                base = str(env["ANTHROPIC_BASE_URL"]).strip()
-    if not key:
-        db_path = Path("/root/.cc-switch/cc-switch.db")
-        if db_path.exists():
-            con = sqlite3.connect(str(db_path))
-            try:
-                rows = con.execute(
-                    "SELECT settings_config FROM providers WHERE app_type='claude' ORDER BY is_current DESC"
-                ).fetchall()
-                for (cfg_raw,) in rows:
-                    cfg = json.loads(cfg_raw)
-                    env = cfg.get("env") or {}
-                    tok = str(env.get("ANTHROPIC_AUTH_TOKEN") or env.get("ANTHROPIC_API_KEY") or "").strip()
-                    if tok:
-                        key = tok
-                        if env.get("ANTHROPIC_BASE_URL"):
-                            base = str(env["ANTHROPIC_BASE_URL"]).strip()
-                        break
-            finally:
-                con.close()
+    base = os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").strip()
     return base.rstrip("/"), key
 
 

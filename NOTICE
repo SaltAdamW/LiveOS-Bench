@@ -1,0 +1,21 @@
+LiveOS-Bench
+Copyright 2026 LiveOS-Bench Contributors
+
+This project includes procedural real-time task designs in `seeds/` that are
+inspired by and adapted from OSWorld (Apache License 2.0):
+  - Project: OSWorld (https://github.com/xlang-ai/OSWorld)
+  - Paper: Tianbao Xie et al., "OSWorld: Benchmarking Multimodal Agents for
+    Open-Ended Tasks in Real Computer Environments", NeurIPS 2024.
+  - Upstream License: Apache License, Version 2.0
+
+Modifications made in LiveOS-Bench:
+  - Converted selected multi-app and desktop task patterns into parameterized
+    real-time Web/desktop simulation seeds (`seeds/seed01_*.py` through
+    `seeds/seed08_*.py`) with dual-clock (`LIVE` / `FREEZE`) evaluation,
+    audio interruption hooks, human takeover (`NACK`) events, and safety gates.
+  - No upstream OSWorld VM images or evaluation binaries are redistributed in
+    this repository.
+
+The `factory/` synthesis pipeline design takes methodological inspiration from:
+  - SoftwareGym (arXiv:2610.12611, ICLR 2027), re-implemented independently on
+    HTML/CSS/JS + Playwright + LispMachineKernel.

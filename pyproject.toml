@@ -36,7 +36,7 @@ realtime = [
 liveos = "core.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["core", "livesuite", "ci", "seeds"]
+packages = ["core", "livesuite", "ci", "seeds", "factory"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

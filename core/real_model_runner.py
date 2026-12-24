@@ -172,9 +172,11 @@ def parse_model_action(
 
     op = str(obj.get("op") or obj.get("action") or "wait").lower().strip()
     action: dict[str, Any] = {"op": op}
-    for k in ("x", "y", "delta_y", "text", "key", "modifiers", "target", "reason", "dt_ms"):
+    for k in ("x", "y", "delta_y", "text", "key", "modifiers", "reason", "dt_ms"):
         if k in obj and obj[k] is not None:
             action[k] = obj[k]
+    if op == "confirm" and obj.get("target") is not None:
+        action["target"] = obj["target"]
 
     # Handle list/tuple-packed `"x": [951, 129]` or `"point": [x, y]` or `"coordinate": [x, y]`
     for packed_key in ("x", "point", "coordinate", "coordinates", "pos"):
@@ -443,6 +445,7 @@ async def evaluate_gemini_live_on_seed(
         headless=True,
         backend=backend,
         os_daemon_url=docker_url,
+        allow_privileged_target=False,
     )
     trace: list[dict[str, Any]] = []
     latencies: list[float] = []
@@ -694,6 +697,7 @@ async def evaluate_model_on_seed(
         headless=True,
         backend=backend,
         os_daemon_url=docker_url,
+        allow_privileged_target=False,
     )
     trace: list[dict[str, Any]] = []
     latencies: list[float] = []

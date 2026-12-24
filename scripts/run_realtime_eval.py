@@ -35,12 +35,11 @@ def _load_dotenv(paths: list[Path]) -> None:
 
 
 def build_realtime_and_open_specs(selected: list[str] | None = None) -> list[RealModelSpec]:
-    _load_dotenv(
-        [
-            Path(".env"),
-            Path("/Users/weihan.16/Downloads/skydive/gemini_duplex_bench/.env"),
-        ]
-    )
+    env_paths = [Path(".env")]
+    custom_env = os.environ.get("LIVEOS_ENV_FILE", "").strip()
+    if custom_env:
+        env_paths.append(Path(custom_env))
+    _load_dotenv(env_paths)
     or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     gm_key = os.environ.get("GEMINI_API_KEY", "").strip()
 

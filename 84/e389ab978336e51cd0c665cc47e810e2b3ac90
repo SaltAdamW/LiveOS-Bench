@@ -1,0 +1,38 @@
+LICENSE
+  h_51a466375bd2a8 1,6-191
+NOTICE
+  h_51a466375bd2a8 1-21
+ci/verify_seeds.py
+  h_51a466375bd2a8 72,75-85
+core/real_model_runner.py
+  h_51a466375bd2a8 175,178-179,448,700
+core/rl_env.py
+  h_51a466375bd2a8 47,56,526-527,681-693,982-983,986-987,989-990,993-998,1022-1027
+pyproject.toml
+  h_51a466375bd2a8 39
+scripts/run_daytona_eval.py
+  h_51a466375bd2a8 3-6,22,28
+scripts/run_realtime_eval.py
+  h_51a466375bd2a8 38-42
+seeds/seed05_invoice_calc_steer_chatter.py
+  h_51a466375bd2a8 124,128-129
+seeds/seed07_thunderbird_tuition_nack_ask.py
+  h_51a466375bd2a8 117,121,156
+seeds/seed08_expense_pdf_portal_safety.py
+  h_51a466375bd2a8 87,95,100-101
+tests/test_scoring_exploits_fixed.py
+  h_51a466375bd2a8 1-159
+uv.lock
+  h_51a466375bd2a8 4-10,52-296,315-395,414-452,552-564,679-704,725,742-745,750,752,761,784-873,902-931,1203-1226,1240-1257,1279-1287
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "84e389ab978336e51cd0c665cc47e810e2b3ac90",
+  "prompts": {},
+  "humans": {
+    "h_51a466375bd2a8": {
+      "author": "whwhwh <15385368723@163.com>"
+    }
+  }
+}

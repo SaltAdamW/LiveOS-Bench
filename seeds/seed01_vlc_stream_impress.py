@@ -12,7 +12,7 @@ from __future__ import annotations
 import random
 
 from core.lisp_machine import ConditionHookSpec, MilestoneSpec, PenaltySpec
-from seeds.base import ProceduralSeedTask, SeedInstance
+from seeds.base import ProceduralSeedTask, SeedInstance, derive_layout_config
 
 
 class Seed01VlcStreamImpress(ProceduralSeedTask):
@@ -25,9 +25,23 @@ class Seed01VlcStreamImpress(ProceduralSeedTask):
 
     def generate_instance(self, seed: int) -> SeedInstance:
         rng = random.Random(f"{self.seed_id}:{seed}")
+        layout = derive_layout_config(self.seed_id, seed, split_range=(0.44, 0.56))
+        num_slides = rng.choice([3, 4, 5])
+        slide_order = list(range(1, num_slides + 1))
+        rng.shuffle(slide_order)
+        target_slide = rng.choice(list(range(2, num_slides + 1)))
+        layout.update(
+            {
+                "canvas_h": rng.choice([360, 400, 440, 480]),
+                "vlc_ctrl_pad_left": rng.choice([0, 20, 48, 84, 120]),
+                "thumb_w": rng.choice([116, 128, 140]),
+                "thumb_h": rng.choice([68, 76, 84, 92]),
+                "menu_prefix": rng.choice([[], ["File"], ["File", "Edit"], ["File", "Edit", "View"]]),
+            }
+        )
+
         target_sec = round(rng.uniform(3.2, 6.4), 1)
         window_half_sec = 0.65
-        target_slide = rng.choice([2, 3])
         scene_label = rng.choice(
             ["ALERT_BRIDGE_RED", "SENSOR_OVERHEAT", "ROBOT_ALIGN_OK", "CRANE_LOCKED"]
         )
@@ -44,18 +58,21 @@ class Seed01VlcStreamImpress(ProceduralSeedTask):
         app_state = {
             "seed_id": self.seed_id,
             "kind": "vlc_impress",
+            "layout": layout,
             "video_name": video_name,
             "duration_sec": duration_sec,
             "target_sec": target_sec,
             "window_half_sec": window_half_sec,
             "scene_label": scene_label,
+            "num_slides": num_slides,
+            "slide_order": slide_order,
             "target_slide": target_slide,
             "active_slide": 1,
             "playing": True,
             "current_sec": 0.0,
             "snapshot_taken": False,
             "snapshot_sec": None,
-            "slide_backgrounds": {"1": None, "2": None, "3": None},
+            "slide_backgrounds": {str(i): None for i in range(1, num_slides + 1)},
             "menu_collapse_ms": 320,
         }
 

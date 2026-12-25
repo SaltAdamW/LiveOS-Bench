@@ -255,6 +255,144 @@ def select_diverse_blueprints(
     return selected, final_report
 
 
+# ---------------------------------------------------------------------------------------------
+# Rendered-DOM diversity gate (anti-bypass): judges what the browser actually rendered, never the
+# blueprint's declared `layout_tree`/`icons`.
+# ---------------------------------------------------------------------------------------------
+
+
+class RenderedPairDiversity(BaseModel):
+    variant_a: str
+    variant_b: str
+    raw_ted: int
+    normalized_ted: float
+    grid_diff: float
+    svg_overlap: float
+    shared_svg_signatures: list[str] = Field(default_factory=list)
+    passed: bool
+    reasons: list[str] = Field(default_factory=list)
+
+
+class RenderedDiversityReport(BaseModel):
+    variant_ids: list[str]
+    min_ted_threshold: float
+    min_grid_diff: float
+    max_svg_overlap: float
+    min_pairwise_ted: float
+    min_pairwise_grid_diff: float
+    max_pairwise_svg_overlap: float
+    pairs: list[RenderedPairDiversity] = Field(default_factory=list)
+    missing_evidence: list[str] = Field(default_factory=list)
+    passed: bool
+    reasons: list[str] = Field(default_factory=list)
+
+
+def rendered_tree_to_layout_node(node: dict) -> LayoutNode:
+    """Convert a browser-extracted layout node into a `LayoutNode` (labels = role:region, never raw tags)."""
+    role = str(node.get("role", "node"))
+    return LayoutNode(
+        tag=role,
+        role=role,
+        region=str(node.get("region", "body")),
+        children=[rendered_tree_to_layout_node(c) for c in node.get("children", [])],
+    )
+
+
+def _evidence_fields(ev: object) -> tuple[dict, list[list[str]], list[str]]:
+    """Accept RenderedEvidence, GuiEvalSummary, or their dict forms."""
+    if isinstance(ev, dict):
+        tree = ev.get("layout_tree") or ev.get("rendered_layout_tree") or {}
+        grid = ev.get("layout_grid") or ev.get("rendered_layout_grid") or []
+        sigs = ev.get("svg_signatures") or ev.get("rendered_svg_signatures") or []
+    else:
+        tree = getattr(ev, "layout_tree", None) or getattr(ev, "rendered_layout_tree", None) or {}
+        grid = getattr(ev, "layout_grid", None) or getattr(ev, "rendered_layout_grid", None) or []
+        sigs = getattr(ev, "svg_signatures", None) or getattr(ev, "rendered_svg_signatures", None) or []
+    return dict(tree), [list(r) for r in grid], list(sigs)
+
+
+def _grid_diff(a: list[list[str]], b: list[list[str]]) -> float:
+    cells = 0
+    diff = 0
+    for ra, rb in zip(a, b):
+        for ca, cb in zip(ra, rb):
+            cells += 1
+            diff += int(ca != cb)
+    return round(diff / cells, 4) if cells else 0.0
+
+
+def evaluate_rendered_diversity(
+    evidence: "dict[str, object]",
+    min_ted_threshold: float = 35.0,
+    min_grid_diff: float = 0.12,
+    max_svg_overlap: float = 0.5,
+) -> RenderedDiversityReport:
+    """Hard-reject variants whose REAL rendered DOM tree / layout raster / `<svg>` geometry collide.
+
+    Fail-closed: a variant with no rendered layout tree or no rendered `<svg>` is rejected outright.
+    Two variants pass only if rendered NormTED >= `min_ted_threshold`, the rendered role raster differs by
+    at least `min_grid_diff`, and rendered SVG signature overlap is <= `max_svg_overlap`.
+    """
+    ids = list(evidence.keys())
+    parsed: dict[str, tuple[LayoutNode, list[list[str]], set[str]]] = {}
+    missing: list[str] = []
+    reasons: list[str] = []
+    for vid in ids:
+        tree, grid, sigs = _evidence_fields(evidence[vid])
+        if not tree or not tree.get("children"):
+            missing.append(f"{vid}:NO_RENDERED_LAYOUT_TREE")
+            continue
+        if not sigs:
+            missing.append(f"{vid}:NO_RENDERED_SVG")
+            continue
+        parsed[vid] = (rendered_tree_to_layout_node(tree), grid, set(sigs))
+
+    pairs: list[RenderedPairDiversity] = []
+    for va, vb in combinations([v for v in ids if v in parsed], 2):
+        ta, ga, sa = parsed[va]
+        tb, gb, sb = parsed[vb]
+        raw = zhang_shasha_tree_edit_distance(ta, tb)
+        nted = normalized_tree_edit_distance(ta, tb)
+        gdiff = _grid_diff(ga, gb)
+        shared = sorted(sa & sb)
+        overlap = round(len(shared) / max(1, min(len(sa), len(sb))), 4)
+        why: list[str] = []
+        if nted < min_ted_threshold:
+            why.append(f"RENDERED_TREE_COLLISION(nted={nted}<{min_ted_threshold})")
+        if gdiff < min_grid_diff:
+            why.append(f"RENDERED_LAYOUT_RASTER_COLLISION(diff={gdiff}<{min_grid_diff})")
+        if overlap > max_svg_overlap:
+            why.append(f"RENDERED_SVG_GEOMETRY_COLLISION(overlap={overlap}>{max_svg_overlap})")
+        pairs.append(
+            RenderedPairDiversity(
+                variant_a=va,
+                variant_b=vb,
+                raw_ted=raw,
+                normalized_ted=nted,
+                grid_diff=gdiff,
+                svg_overlap=overlap,
+                shared_svg_signatures=shared,
+                passed=not why,
+                reasons=why,
+            )
+        )
+        reasons.extend(f"{va}~{vb}:{w}" for w in why)
+    reasons.extend(missing)
+    return RenderedDiversityReport(
+        variant_ids=ids,
+        min_ted_threshold=min_ted_threshold,
+        min_grid_diff=min_grid_diff,
+        max_svg_overlap=max_svg_overlap,
+        min_pairwise_ted=min((p.normalized_ted for p in pairs), default=100.0),
+        min_pairwise_grid_diff=min((p.grid_diff for p in pairs), default=1.0),
+        max_pairwise_svg_overlap=max((p.svg_overlap for p in pairs), default=0.0),
+        pairs=pairs,
+        missing_evidence=missing,
+        passed=bool(ids) and not missing and all(p.passed for p in pairs),
+        reasons=reasons,
+    )
+
+
 def _icon_set(variant_idx: int, color: str) -> list[IconAsset]:
     """Return structurally distinct SVG icon sets per layout archetype."""
     if variant_idx == 0:

@@ -11,7 +11,15 @@ from __future__ import annotations
 import random
 
 from core.lisp_machine import ConditionHookSpec, MilestoneSpec, PenaltySpec
-from seeds.base import ProceduralSeedTask, SeedInstance
+from seeds.base import ProceduralSeedTask, SeedInstance, derive_layout_config
+
+_DISTRACTOR_LAYERS = [
+    "vignette_fx",
+    "color_grade",
+    "guides_ref",
+    "grain_noise",
+    "mask_border",
+]
 
 
 class Seed04GimpLayerScaleFilter(ProceduralSeedTask):
@@ -24,10 +32,25 @@ class Seed04GimpLayerScaleFilter(ProceduralSeedTask):
 
     def generate_instance(self, seed: int) -> SeedInstance:
         rng = random.Random(f"{self.seed_id}:{seed}")
+        layout = derive_layout_config(self.seed_id, seed)
+        layout.update(
+            {
+                "sidebar_w": rng.choice([224, 248, 272, 296]),
+                "layer_row_h": rng.choice([22, 24, 26, 28]),
+                "slider_w": rng.choice([200, 224, 248, 272]),
+                "canvas_ctrl_top": rng.choice([150, 200, 250, 300]),
+                "canvas_ctrl_left": rng.choice([60, 120, 180, 240, 300]),
+                "menu_prefix": rng.choice([[], ["File"], ["File", "Edit"], ["File", "Edit", "Select"]]),
+            }
+        )
+
         target_layer = rng.choice(["dog_subject", "drone_mask", "logo_layer"])
         target_height = rng.choice([512, 384, 640])
         target_brightness = rng.choice([30, 40, 50])
-        layers = ["background", "shadow_fx", target_layer, "text_overlay"]
+        n_extra = rng.choice([1, 2, 3])
+        extras = rng.sample(_DISTRACTOR_LAYERS, n_extra)
+        layers = ["background", "shadow_fx", target_layer, "text_overlay", *extras]
+        rng.shuffle(layers)
         orig_h = 1024
         orig_w = rng.choice([1280, 1536, 1024])
         expected_w = int(round(orig_w * (target_height / orig_h)))
@@ -40,6 +63,7 @@ class Seed04GimpLayerScaleFilter(ProceduralSeedTask):
         app_state = {
             "seed_id": self.seed_id,
             "kind": "gimp_layers",
+            "layout": layout,
             "layers": layers,
             "active_layer": "background",
             "target_layer": target_layer,

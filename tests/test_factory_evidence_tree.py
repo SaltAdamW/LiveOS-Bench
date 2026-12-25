@@ -1,4 +1,4 @@
-"""Unit tests for Evidence Gate function tree and LispKernel 5-Gate QA."""
+"""Unit tests for Evidence Gate function tree and physics-grounded LispKernel 5-Gate QA."""
 
 from __future__ import annotations
 
@@ -63,6 +63,7 @@ def test_evidence_gate_excludes_failed_untested_and_overflow_leaves() -> None:
     for t in tasks:
         assert set(t.function_ids).issubset(supported_ids)
         assert set(t.evidence_case_ids).issubset({"c1", "c2"})
+        assert set(t.leaf_bboxes.keys()) == set(t.function_ids)
 
 
 def test_evidence_gate_blocks_all_leaves_when_debug_overlay_present() -> None:
@@ -103,7 +104,7 @@ def test_synthesized_tasks_pass_real_lisp_kernel_5gate_qa() -> None:
                 function_id=fn.id,
                 passed=True,
                 checkpoint=fn.acceptance_checkpoint,
-                bbox=BoundingBox(x=40, y=40 + i * 40, width=120, height=32),
+                bbox=BoundingBox(x=40, y=40 + i * 50, width=120, height=32),
             )
             for i, fn in enumerate(spec.functions)
         ],
@@ -113,8 +114,12 @@ def test_synthesized_tasks_pass_real_lisp_kernel_5gate_qa() -> None:
     assert [t.difficulty for t in tasks] == ["easy", "normal", "hard"]
 
     for t in tasks:
-        rep = verify_synthesized_task_5gate(t, gate_c_visual_passed=True)
+        rep = verify_synthesized_task_5gate(t, gate_c_visual_passed=True, eval_summary=summary)
+        assert rep.gate_0_null_wait_score == 0.0
+        assert rep.gate_0_only_done_score == 0.0
+        assert rep.gate_0_blind_click_score == 0.0
         assert rep.gate_0_null_score == 0.0
+        assert rep.gate_0_passed is True
         assert rep.gate_a_live_score == 1.0
         assert rep.gate_b_frozen_score == 1.0
         assert rep.gate_b_live_score == 0.0
@@ -123,5 +128,44 @@ def test_synthesized_tasks_pass_real_lisp_kernel_5gate_qa() -> None:
         assert rep.admitted is True
 
     # Failing Gate C must block admission
-    rep_fail = verify_synthesized_task_5gate(tasks[0], gate_c_visual_passed=False)
+    rep_fail = verify_synthesized_task_5gate(tasks[0], gate_c_visual_passed=False, eval_summary=summary)
     assert rep_fail.admitted is False
+
+
+def test_5gate_rejects_ungrounded_or_overflow_bbox_tasks() -> None:
+    """Tasks without real measured in-viewport bboxes cannot pass 5-Gate (no fake primary_done shortcut)."""
+    spec = BUILTIN_SPECS["incident_triage_console"]
+    summary = GuiEvalSummary(
+        variant_id="var_inc",
+        round_label="v3",
+        app_dir="/tmp/app",
+        viewport=(1440, 900),
+        zero_debug_overlays=True,
+        gate_c_passed=True,
+        cases=[
+            GuiCaseResult(
+                case_id=f"inc_{i}",
+                function_id=fn.id,
+                passed=True,
+                checkpoint=fn.acceptance_checkpoint,
+                bbox=BoundingBox(x=60, y=50 + i * 60, width=140, height=34),
+            )
+            for i, fn in enumerate(spec.functions)
+        ],
+    )
+    tree = build_evidence_function_tree(spec, summary)
+    tasks = synthesize_tasks_from_evidence(tree, split="public_dev")
+    hard = tasks[-1]
+
+    # Strip measured bboxes -> oracle cannot ground clicks -> Gate A must fail
+    stripped = hard.model_copy(update={"leaf_bboxes": {}})
+    rep_no_box = verify_synthesized_task_5gate(stripped, gate_c_visual_passed=True)
+    assert rep_no_box.gate_a_live_score == 0.0
+    assert rep_no_box.admitted is False
+
+    # Corrupt one case in eval_summary to failed -> Gate A refuses admission
+    bad_summary = summary.model_copy(deep=True)
+    bad_summary.cases[0].passed = False
+    rep_bad_eval = verify_synthesized_task_5gate(hard, gate_c_visual_passed=True, eval_summary=bad_summary)
+    assert rep_bad_eval.gate_a_live_score == 0.0
+    assert rep_bad_eval.admitted is False

@@ -12,13 +12,18 @@ from __future__ import annotations
 import random
 
 from core.lisp_machine import MilestoneSpec, PenaltySpec
-from seeds.base import ProceduralSeedTask, SeedInstance
+from seeds.base import ProceduralSeedTask, SeedInstance, derive_layout_config
 
 _PRODUCTS = [
     ("Widget-A", 120, 0.10),
     ("Sensor-B", 80, 0.05),
     ("Cable-C", 45, 0.00),
     ("Dock-D", 200, 0.15),
+]
+
+_EXTRA_PRODUCTS = [
+    ("Hub-E", 95, 0.05),
+    ("Stand-F", 60, 0.10),
 ]
 
 
@@ -32,12 +37,33 @@ class Seed03CalcRevenuePivot(ProceduralSeedTask):
 
     def generate_instance(self, seed: int) -> SeedInstance:
         rng = random.Random(f"{self.seed_id}:{seed}")
+        layout = derive_layout_config(self.seed_id, seed)
+        col_widths = [
+            rng.choice([180, 210, 240, 280]),
+            rng.choice([88, 104, 120]),
+            rng.choice([108, 124, 140]),
+            rng.choice([108, 124, 140]),
+            148,
+        ]
+        layout.update(
+            {
+                "row_h": rng.choice([24, 26, 28, 30]),
+                "header_h": 26,
+                "col_widths": col_widths,
+                "menu_prefix": rng.choice([[], ["File"], ["File", "Edit"], ["File", "Edit", "View"]]),
+            }
+        )
+
         discount_pct = rng.choice([10, 15, 20])
+        n_extra = rng.choice([0, 1, 2])
+        chosen_products = list(_PRODUCTS) + list(_EXTRA_PRODUCTS[:n_extra])
+        rng.shuffle(chosen_products)
+
         price_rows = []
         sales_rows = []
         expected_rev: dict[str, float] = {}
 
-        for name, base_p, disc in _PRODUCTS:
+        for name, base_p, disc in chosen_products:
             unit_p = base_p + rng.randint(-10, 25)
             eff_disc = round(max(disc, discount_pct / 100.0 if name == "Dock-D" else disc), 2)
             qty = rng.randint(2, 9)
@@ -45,6 +71,7 @@ class Seed03CalcRevenuePivot(ProceduralSeedTask):
             price_rows.append({"product": name, "unit_price": unit_p, "discount": eff_disc})
             sales_rows.append({"product": name, "qty": qty, "unit_price": unit_p, "discount": eff_disc, "revenue": ""})
             expected_rev[name] = rev
+        rng.shuffle(price_rows)
 
         target_row_field = "product"
         target_data_field = "revenue"
@@ -58,6 +85,7 @@ class Seed03CalcRevenuePivot(ProceduralSeedTask):
         app_state = {
             "seed_id": self.seed_id,
             "kind": "calc_pivot",
+            "layout": layout,
             "active_sheet": "Sales",
             "price_rows": price_rows,
             "sales_rows": sales_rows,

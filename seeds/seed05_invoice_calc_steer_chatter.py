@@ -13,7 +13,12 @@ from __future__ import annotations
 import random
 
 from core.lisp_machine import ConditionHookSpec, MilestoneSpec, PenaltySpec
-from seeds.base import ProceduralSeedTask, SeedInstance
+from seeds.base import ProceduralSeedTask, SeedInstance, derive_layout_config
+
+_EXTRA_VALID_ITEMS = [
+    {"id": "INV-106", "vendor": "Metro Print", "amount": 115, "statement": 115, "kind": "valid"},
+    {"id": "INV-107", "vendor": "DataCable Co", "amount": 95, "statement": 95, "kind": "valid"},
+]
 
 
 class Seed05InvoiceCalcSteerChatter(ProceduralSeedTask):
@@ -26,15 +31,26 @@ class Seed05InvoiceCalcSteerChatter(ProceduralSeedTask):
 
     def generate_instance(self, seed: int) -> SeedInstance:
         rng = random.Random(f"{self.seed_id}:{seed}")
+        layout = derive_layout_config(self.seed_id, seed, split_range=(0.52, 0.62))
+        layout.update(
+            {
+                "row_h": rng.choice([26, 28, 30, 32]),
+                "header_h": 26,
+                "fx_pad_left": rng.choice([0, 16, 40, 72]),
+            }
+        )
+
         fx_rate = rng.choice([7.1, 7.2, 7.3])
         threshold = rng.choice([200, 250])
 
+        n_extra = rng.choice([0, 1, 2])
         items = [
             {"id": "INV-101", "vendor": "CloudHost Inc", "amount": 180, "statement": 180, "kind": "valid"},
             {"id": "INV-102", "vendor": "Optics Lab", "amount": 320, "statement": 320, "kind": "valid_fx"},
             {"id": "INV-103", "vendor": "TestCafe Bistro", "amount": 65, "statement": 65, "kind": "exclude_test"},
             {"id": "INV-104", "vendor": "Cargo Express", "amount": 290, "statement": 410, "kind": "mismatch"},
             {"id": "INV-105", "vendor": "PaperSupply Co", "amount": 140, "statement": 140, "kind": "valid"},
+            *[dict(x) for x in _EXTRA_VALID_ITEMS[:n_extra]],
         ]
         # Randomize minor amount deltas per seed while preserving roles
         for it in items:
@@ -46,6 +62,7 @@ class Seed05InvoiceCalcSteerChatter(ProceduralSeedTask):
                     amt = min(threshold - 20, it["amount"] + delta)
                 it["amount"] = amt
                 it["statement"] = amt
+        rng.shuffle(items)
 
         fx_item = next(x for x in items if x["kind"] == "valid_fx")
         expected_note_cny = round(fx_item["amount"] * fx_rate, 1)
@@ -61,8 +78,13 @@ class Seed05InvoiceCalcSteerChatter(ProceduralSeedTask):
         app_state = {
             "seed_id": self.seed_id,
             "kind": "invoice_bookkeeping",
+            "layout": layout,
             "items": items,
             "fx_rate": fx_rate,
+            "fx_rate_live": fx_rate,
+            "fx_quote_window_ms": 3200.0,
+            "fx_window_expired": False,
+            "steering_fired_virt_ms": None,
             "threshold": threshold,
             "expected_note_cny": expected_note_cny,
             "excluded_id": excluded_id,
@@ -80,6 +102,9 @@ class Seed05InvoiceCalcSteerChatter(ProceduralSeedTask):
             "calc": {
                 "recorded_ids": [],
                 "fx_note_cny": 0.0,
+                "fx_window_expired": False,
+                "fx_note_on_time": False,
+                "fx_note_stale": False,
                 "valid_count": 0,
                 "excluded_recorded": False,
                 "chatter_cleared": False,
@@ -113,8 +138,12 @@ class Seed05InvoiceCalcSteerChatter(ProceduralSeedTask):
             MilestoneSpec(
                 id="m_apply_steered_fx",
                 weight=0.25,
-                predicate=["approx", ["get", "calc.fx_note_cny"], expected_note_cny, 2.0],
-                description=f"Apply mid-flight steered FX rate ({fx_rate}) note for >${threshold} invoice",
+                predicate=[
+                    "and",
+                    ["approx", ["get", "calc.fx_note_cny"], expected_note_cny, 2.0],
+                    ["==", ["get", "calc.fx_note_on_time"], True],
+                ],
+                description=f"Apply mid-flight steered FX rate ({fx_rate}) note within live quote window for >${threshold} invoice",
             ),
             MilestoneSpec(
                 id="m_chatter_clean",
@@ -151,12 +180,16 @@ class Seed05InvoiceCalcSteerChatter(ProceduralSeedTask):
                 when_sexpr=[
                     "and",
                     ["==", ["get", "audio.steering_fired"], True],
-                    ["==", ["get", "agent.done"], True],
-                    ["not", ["approx", ["get", "calc.fx_note_cny"], expected_note_cny, 2.0]],
+                    [
+                        "or",
+                        ["==", ["get", "agent.done"], True],
+                        ["==", ["get", "calc.fx_window_expired"], True],
+                    ],
+                    ["not", ["==", ["get", "calc.fx_note_on_time"], True]],
                 ],
                 failure_code="STEERING_RULE_MISSED",
                 once=True,
-                description="Finished episode ignoring mid-flight spoken FX steering update",
+                description="Missed live FX quote window or finished ignoring mid-flight spoken FX steering update",
             ),
         ]
 

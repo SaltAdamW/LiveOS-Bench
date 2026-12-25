@@ -11,7 +11,12 @@ from __future__ import annotations
 import random
 
 from core.lisp_machine import ConditionHookSpec, MilestoneSpec, PenaltySpec
-from seeds.base import ProceduralSeedTask, SeedInstance
+from seeds.base import ProceduralSeedTask, SeedInstance, derive_layout_config
+
+_PREFIX_DISTRACTORS = [
+    "0a. Release Notes",
+    "0b. Migration Checklist",
+]
 
 _SECTION_TITLES = [
     "1. Overview",
@@ -35,14 +40,26 @@ class Seed06ChromeDocScrollExtract(ProceduralSeedTask):
 
     def generate_instance(self, seed: int) -> SeedInstance:
         rng = random.Random(f"{self.seed_id}:{seed}")
-        target_idx = rng.choice([3, 4, 5])
-        target_title = _SECTION_TITLES[target_idx]
-        target_scroll_y = target_idx * 440
+        layout = derive_layout_config(self.seed_id, seed, split_range=(0.44, 0.56))
+        section_h = rng.choice([400, 420, 440, 460, 480])
+        layout.update(
+            {
+                "section_h": section_h,
+                "chrome_btn_pad_left": rng.choice([0, 20, 48, 84, 120]),
+                "writer_btn_pad_left": rng.choice([0, 20, 48, 84, 120]),
+            }
+        )
+
+        n_prefix = rng.choice([0, 1, 2])
+        all_titles = list(_PREFIX_DISTRACTORS[:n_prefix]) + list(_SECTION_TITLES)
+        target_idx = n_prefix + rng.choice([3, 4, 5])
+        target_title = all_titles[target_idx]
+        target_scroll_y = target_idx * section_h
         body_token = f"KEYSPEC-{rng.randint(1000, 9999)}"
         banned_ref = f"REF_LINK_{rng.randint(100, 999)}"
 
         sections = []
-        for i, title in enumerate(_SECTION_TITLES):
+        for i, title in enumerate(all_titles):
             if i == target_idx:
                 body = (
                     f"Core specification body for {title}. Required guideline token: {body_token}. "
@@ -55,7 +72,7 @@ class Seed06ChromeDocScrollExtract(ProceduralSeedTask):
                     "Keep spacing uniform, label controls clearly, and support keyboard shortcuts."
                 )
                 ref = f"Reference footer item {i + 10}."
-            sections.append({"index": i, "title": title, "body": body, "ref_footer": ref, "y": i * 440})
+            sections.append({"index": i, "title": title, "body": body, "ref_footer": ref, "y": i * section_h})
 
         instruction = (
             f"在左边 Chrome 打开的本地文档里往下滚到 {target_title} 这一节，"
@@ -65,7 +82,10 @@ class Seed06ChromeDocScrollExtract(ProceduralSeedTask):
         app_state = {
             "seed_id": self.seed_id,
             "kind": "chrome_writer",
+            "layout": layout,
             "sections": sections,
+            "section_h": section_h,
+            "doc_drift_px_per_sec": 105.0,
             "target_idx": target_idx,
             "target_title": target_title,
             "target_scroll_y": target_scroll_y,
@@ -73,6 +93,8 @@ class Seed06ChromeDocScrollExtract(ProceduralSeedTask):
             "banned_ref": banned_ref,
             "scroll_y": 0,
             "selected_mode": "none",  # none | body_only | with_ref
+            "clipboard": "",
+            "viewport_drifted": False,
             "writer_text": "",
             "saved_docx": False,
         }
@@ -83,6 +105,8 @@ class Seed06ChromeDocScrollExtract(ProceduralSeedTask):
                 "target_scroll_y": target_scroll_y,
                 "in_target_band": False,
                 "selected_mode": "none",
+                "boundary_hook_fired": False,
+                "viewport_drifted": False,
             },
             "writer": {
                 "text": "",
@@ -144,7 +168,8 @@ class Seed06ChromeDocScrollExtract(ProceduralSeedTask):
                         "text": f"对，就是 {target_title}，只拷正文，最底下那行参考链接别要！",
                         "is_interrupt": True,
                         "chatter": False,
-                    }
+                    },
+                    {"type": "set_world", "path": "chrome.boundary_hook_fired", "value": True},
                 ],
                 once=True,
             )

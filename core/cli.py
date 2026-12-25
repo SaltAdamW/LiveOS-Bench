@@ -78,6 +78,95 @@ def _build_agent_for_task(
     )
 
 
+def _load_script_module(name: str) -> Any:
+    """Import `scripts/<name>.py` from the repo checkout (scripts/ is not part of the wheel)."""
+    import importlib.util
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / f"{name}.py"
+    if not path.exists():
+        raise FileNotFoundError(f"scripts/{name}.py not found next to the liveos checkout ({path})")
+    spec = importlib.util.spec_from_file_location(f"liveos_scripts_{name}", path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _build_eval_specs(selected: list[str] | None) -> list[Any]:
+    """Resolve model specs (API keys from env / .env) for `liveos eval-seeds`. Never prints secrets."""
+    mod = _load_script_module("run_realtime_eval")
+    return list(mod.build_realtime_and_open_specs(selected))
+
+
+def _cmd_make_leaderboard(args: argparse.Namespace) -> int:
+    try:
+        mod = _load_script_module("make_leaderboard")
+        return int(mod.run(args))
+    except FileNotFoundError as exc:
+        print(f"make-leaderboard: {exc}", file=sys.stderr)
+        return 2
+
+
+def _cmd_eval_seeds(args: argparse.Namespace) -> int:
+    valid_ids = [s.seed_id for s in ALL_SEEDS]
+    seed_ids = list(args.seed_id) if args.seed_id else valid_ids
+    unknown = [sid for sid in seed_ids if sid not in valid_ids]
+    if unknown:
+        print(f"eval-seeds: unknown seed id(s) {unknown}. Valid: {valid_ids}", file=sys.stderr)
+        return 2
+    try:
+        seeds = [int(x.strip()) for x in args.seeds.split(",") if x.strip()]
+    except ValueError:
+        print(f"eval-seeds: --seeds must be comma-separated integers, got `{args.seeds}`", file=sys.stderr)
+        return 2
+    if not seeds:
+        print("eval-seeds: --seeds is empty", file=sys.stderr)
+        return 2
+    selected = [m.strip() for m in args.models.split(",") if m.strip()] or None
+    try:
+        specs = _build_eval_specs(selected)
+    except FileNotFoundError as exc:
+        print(f"eval-seeds: {exc}", file=sys.stderr)
+        return 2
+    configured = [sp.name for sp in specs]
+    missing = [m for m in (selected or []) if m not in configured]
+    n_eps = len(configured) * len(seed_ids) * len(seeds) * 2
+    print(
+        f"eval-seeds plan | models={configured} | seed_ids={len(seed_ids)} | seeds={seeds} | "
+        f"episodes={n_eps} (x2 clock modes included) | max_steps={args.max_steps} | concurrency={args.concurrency} | "
+        f"backend={args.backend} | out_dir={args.out_dir}"
+    )
+    if missing:
+        print(f"eval-seeds: requested model(s) not configured (missing API key or unknown name): {missing}", file=sys.stderr)
+    if not configured:
+        print("eval-seeds: no models configured. Set OPENROUTER_API_KEY / GEMINI_API_KEY (env or .env).", file=sys.stderr)
+        return 2
+    if missing:
+        return 2
+    if args.dry_run:
+        print("eval-seeds --dry-run: configuration valid, no requests sent.")
+        return 0
+
+    from core.real_model_runner import run_real_model_suite
+
+    _, md = asyncio.run(
+        run_real_model_suite(
+            specs=specs,
+            seed_ids=seed_ids,
+            seeds=seeds,
+            max_steps=args.max_steps,
+            concurrency=args.concurrency,
+            out_dir=args.out_dir,
+            backend=args.backend,
+            docker_url=args.docker_url,
+        )
+    )
+    print("\n" + md)
+    print(f"\nPublishable leaderboard: liveos make-leaderboard {args.out_dir / 'checkpoint.jsonl'} --out-dir results/leaderboard")
+    return 0
+
+
 def _cmd_list(args: argparse.Namespace) -> int:
     tasks = discover_tasks(args.tasks_dir)
     print(f"Implemented Tasks ({len(tasks)}):")
@@ -376,6 +465,27 @@ def main(argv: list[str] | None = None) -> int:
     p_vs.add_argument("--report-out", type=Path, default=Path("results/seeds_v1_gate_report.json"))
     p_vs.add_argument("--leaderboard-out", type=Path, default=Path("results/seeds_v1_leaderboard.md"))
 
+    p_ml = sub.add_parser(
+        "make-leaderboard",
+        help="Reproducible leaderboard (95% CI, infra-failure N/A, track split, SHA256 manifest) from episode JSON/checkpoint.jsonl",
+    )
+    try:
+        _load_script_module("make_leaderboard").build_parser(p_ml)
+    except FileNotFoundError:
+        p_ml.add_argument("inputs", nargs="+", type=Path)
+        p_ml.add_argument("--out-dir", type=Path, default=Path("results/leaderboard"))
+
+    p_es = sub.add_parser("eval-seeds", help="Evaluate real VLM / streaming models on the v1.0 seed mother-tasks (LIVE + FREEZE)")
+    p_es.add_argument("--models", type=str, default="", help="Comma-separated model names (default: all configured)")
+    p_es.add_argument("--seed-id", action="append", help="Optional subset of seed IDs (default: all 8)")
+    p_es.add_argument("--seeds", type=str, default="0", help="Comma-separated integer seeds (default: 0)")
+    p_es.add_argument("--max-steps", type=int, default=16)
+    p_es.add_argument("--concurrency", type=int, default=4)
+    p_es.add_argument("--backend", choices=["local", "docker"], default="local")
+    p_es.add_argument("--docker-url", type=str, default="http://127.0.0.1:8765")
+    p_es.add_argument("--out-dir", type=Path, default=Path("results/real_models"))
+    p_es.add_argument("--dry-run", action="store_true", help="Validate configuration and print the plan; send no requests")
+
     p_rl = sub.add_parser("rl-rollout", help="Demonstrate procedural RL reset/step/world-forking on LiveOSRLEnv")
     p_rl.add_argument("--episodes", type=int, default=8)
     p_rl.add_argument("--branch-demo", action="store_true")
@@ -476,6 +586,10 @@ def main(argv: list[str] | None = None) -> int:
         print("=" * 124)
         print("\n" + md)
         return 0 if all(r.admitted for r in reports) else 1
+    if args.cmd == "make-leaderboard":
+        return _cmd_make_leaderboard(args)
+    if args.cmd == "eval-seeds":
+        return _cmd_eval_seeds(args)
     if args.cmd == "rl-rollout":
         return asyncio.run(_run_rl_rollout(episodes=args.episodes, branch_demo=args.branch_demo))
     if args.cmd == "factory":

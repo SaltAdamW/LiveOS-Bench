@@ -26,6 +26,7 @@ class RepairRoundResult(BaseModel):
     round_label: str
     active_faults_before: list[str]
     fixed_faults: list[str]
+    patch_notes: str = ""
     pass_rate: float
     gate_c_passed: bool
     eval_summary_path: str
@@ -52,6 +53,7 @@ async def run_variant_repair_loop(
     repair_mode: RepairMode = "gui_guided",
     stop_on_pass: bool = True,
     save_screenshots: bool = False,
+    html_override: str | None = None,
 ) -> RepairLoopReport:
     """Build, GUI-evaluate, and iteratively repair a single variant across v1..vN."""
     repair_backend = backend or DeterministicRepairBackend()
@@ -62,6 +64,7 @@ async def run_variant_repair_loop(
     )
     rounds: list[RepairRoundResult] = []
     prev_eval: GuiEvalSummary | None = None
+    prev_source: str | None = None
 
     for r_idx in range(1, max_rounds + 1):
         label = f"v{r_idx}"
@@ -70,6 +73,7 @@ async def run_variant_repair_loop(
         eval_dir = loop_dir / "eval"
         faults_before = faults.active_list()
         fixed_now: list[str] = []
+        patch_notes = ""
 
         if r_idx > 1 and prev_eval is not None:
             t0 = time.perf_counter()
@@ -79,9 +83,11 @@ async def run_variant_repair_loop(
                 current_faults=faults,
                 eval_summary=prev_eval.model_dump() if repair_mode == "gui_guided" else None,
                 repair_mode=repair_mode,
+                app_source=prev_source,
             )
             faults = apply_repair_patch(faults, patch)
             fixed_now = list(patch.fixed_faults)
+            patch_notes = patch.notes
             if ledger is not None:
                 ledger.record(
                     stage=f"repair_{label}",
@@ -95,12 +101,16 @@ async def run_variant_repair_loop(
 
         t_build = time.perf_counter()
         build_variant_package(spec=spec, blueprint=blueprint, out_app_dir=app_dir, faults=faults)
+        if html_override is not None:
+            (app_dir / "index.html").write_text(html_override, encoding="utf-8")
         if ledger is not None:
             ledger.record(
                 stage=f"build_{label}",
                 variant_id=blueprint.variant_id,
                 duration_sec=time.perf_counter() - t_build,
             )
+
+        prev_source = (app_dir / "index.html").read_text(encoding="utf-8")
 
         t_eval = time.perf_counter()
         summary = await evaluate_variant_gui(
@@ -124,6 +134,7 @@ async def run_variant_repair_loop(
                 round_label=label,
                 active_faults_before=faults_before,
                 fixed_faults=fixed_now,
+                patch_notes=patch_notes,
                 pass_rate=summary.pass_rate,
                 gate_c_passed=summary.gate_c_passed,
                 eval_summary_path=str(eval_dir / "summary.json"),

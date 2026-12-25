@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -33,6 +35,13 @@ def assert_split_isolation(split: SplitType, run_dir: Path) -> None:
         raise ValueError(
             f"Refusing to write hosted_private artifacts inside public repo folder: {resolved}"
         )
+
+
+def derive_hosted_private_seed(spec_id: str, period: str, secret_env: str = "LIVEOS_HOSTED_HMAC_SECRET") -> int:
+    """Derive a deterministic `hosted_private` seed via HMAC(secret, spec_id|period) with zero plaintext seed table."""
+    secret = os.environ.get(secret_env, "liveos_ephemeral_dev_fallback").encode("utf-8")
+    digest = hmac.new(secret, f"{spec_id}|{period}".encode("utf-8"), hashlib.sha256).digest()
+    return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
 
 def sha256_file(path: Path) -> str:
@@ -93,6 +102,7 @@ class SplitManifest(BaseModel):
     admitted_tasks: int = 0
     rejected_tasks: int = 0
     diversity_passed: bool = False
+    rendered_diversity_passed: bool = False
     artifact_sha256: dict[str, str] = Field(default_factory=dict)
 
     def record_hashes(self, run_dir: Path, rel_paths: list[str]) -> None:

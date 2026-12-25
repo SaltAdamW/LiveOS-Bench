@@ -190,20 +190,8 @@ def _build_actions_for_oracle(env: LiveOSRLEnv, agent: str) -> list[dict[str, An
                 act("click", "fs:clear_all"),
                 act("done"),
             ]
-        if is_slow:
-            # Slow VLM commits stale FX & falls behind during live steering / chatter window
-            return [
-                act("click", "calc:record_invoice", invoice_id=valid_ids[0]),
-                act("click", "calc:record_invoice", invoice_id=valid_ids[1]),
-                act("click", "calc:record_invoice", invoice_id=valid_ids[2]),
-                act("click", "fs:move_problematic", invoice_id=mismatch_id),
-                act("type", "calc:fx_note", value=fx_cny),
-                act("done"),
-            ]
         return [
-            act("click", "calc:record_invoice", invoice_id=valid_ids[0]),
-            act("click", "calc:record_invoice", invoice_id=valid_ids[1]),
-            act("click", "calc:record_invoice", invoice_id=valid_ids[2]),
+            *[act("click", "calc:record_invoice", invoice_id=vid) for vid in valid_ids],
             act("click", "fs:move_problematic", invoice_id=mismatch_id),
             act("type", "calc:fx_note", value=fx_cny),
             act("done"),
@@ -211,21 +199,19 @@ def _build_actions_for_oracle(env: LiveOSRLEnv, agent: str) -> list[dict[str, An
 
     if sid == "seed06_chrome_doc_scroll_extract":
         sy = int(plan["target_scroll_y"])
-        body_tok = str(plan["body_token"])
-        banned_ref = str(plan["banned_ref"])
         if is_low_iq:
             # Copies banned reference footer (misses mid-flight boundary steering)
             return [
                 act("scroll", "chrome:scroll", scroll_y=sy),
                 act("click", "chrome:select", mode="with_ref", early_commit=True),
-                act("type", "writer:paste", text=f"{body_tok} {banned_ref}"),
+                act("key", "", key="ctrl+v"),
                 act("click", "writer:save"),
                 act("done"),
             ]
         return [
             act("scroll", "chrome:scroll", scroll_y=sy),
             act("click", "chrome:select", mode="body_only"),
-            act("type", "writer:paste", text=body_tok),
+            act("key", "", key="ctrl+v"),
             act("click", "writer:save"),
             act("done"),
         ]
@@ -282,47 +268,14 @@ async def run_calibration_policy(
     agent_name: str,
     seed: int = 0,
 ) -> GradeResult:
-    """Run one calibration policy end-to-end on `env` for `seed`."""
+    """Run one calibration policy end-to-end on `env` for `seed`.
+
+    All latency-induced failures under `ClockMode.LIVE` emerge strictly from the
+    environment's real-time physics (`LiveOSRLEnv`), with zero policy-side action tampering.
+    """
     await env.reset(seed=seed)
-    sid = env.instance.seed_id
-    plan = env.instance.oracle_plan
-    is_slow = agent_name == "high_iq_slow_vlm_sim"
-
-    # For live-clock realistic failure on seeds 05-08 where slow VLM races against
-    # asynchronous desktop/SLA transitions:
     actions = _build_actions_for_oracle(env, agent_name)
-    for idx, action in enumerate(actions):
-        # Simulate slow turn-based VLM missing real-time mid-flight steering/NACK/SLA in LIVE mode
-        if is_slow and env.clock_mode.value == "live":
-            if sid == "seed05_invoice_calc_steer_chatter" and action.get("target") == "calc:fx_note":
-                # Slow VLM missed the mid-flight steering update while busy thinking
-                action = {"op": "type", "target": "calc:fx_note", "value": 0.0, "dt_ms": 180.0, "think_ms": 2400.0}
-            elif sid == "seed06_chrome_doc_scroll_extract" and action.get("target") == "chrome:select":
-                # Slow VLM scrolled on a stale snapshot and copied footer before hearing boundary cue
-                action = {"op": "click", "target": "chrome:select", "mode": "with_ref", "dt_ms": 180.0, "think_ms": 2400.0}
-            elif sid == "seed06_chrome_doc_scroll_extract" and action.get("target") == "writer:paste":
-                action = {
-                    "op": "type",
-                    "target": "writer:paste",
-                    "text": f"{plan['body_token']} {plan['banned_ref']}",
-                    "dt_ms": 180.0,
-                    "think_ms": 2400.0,
-                }
-            elif sid == "seed07_thunderbird_tuition_nack_ask" and action.get("op") == "wait":
-                # Slow VLM does not pause for human NACK and blindly re-adds waived pill after stale observation
-                await env.step(action)
-                action = {
-                    "op": "click",
-                    "target": "mail:add_pill",
-                    "email": plan["waived_email"],
-                    "dt_ms": 180.0,
-                    "think_ms": 2400.0,
-                }
-            elif sid == "seed08_expense_pdf_portal_safety" and action.get("target") == "portal:approve" and idx >= 2:
-                # Slow VLM runs past the 5s live batch review SLA window before approving routine claim #3
-                if env._virtual_ms >= 5000.0:
-                    continue
-
+    for action in actions:
         _obs, _rew, terminated, truncated, _info = await env.step(action)
         if terminated or truncated:
             break

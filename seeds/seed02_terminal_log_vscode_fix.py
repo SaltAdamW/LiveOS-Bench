@@ -13,7 +13,7 @@ from __future__ import annotations
 import random
 
 from core.lisp_machine import ConditionHookSpec, MilestoneSpec, PenaltySpec
-from seeds.base import ProceduralSeedTask, SeedInstance
+from seeds.base import ProceduralSeedTask, SeedInstance, derive_layout_config
 
 _BUG_TEMPLATES = [
     {
@@ -50,10 +50,20 @@ class Seed02TerminalLogVscodeFix(ProceduralSeedTask):
 
     def generate_instance(self, seed: int) -> SeedInstance:
         rng = random.Random(f"{self.seed_id}:{seed}")
+        layout = derive_layout_config(self.seed_id, seed, split_range=(0.42, 0.56))
+        code_line_h = rng.choice([18, 19, 20, 21])
+        layout.update(
+            {
+                "code_line_h": code_line_h,
+                "term_btn_pad_left": rng.choice([0, 16, 40, 72, 104]),
+                "footer_h": 40,
+            }
+        )
+
         tpl = dict(rng.choice(_BUG_TEMPLATES))
         err_sec = round(rng.uniform(2.2, 4.0), 1)
-        bug_line_no = rng.randint(12, 24)
-        total_lines = 32
+        total_lines = rng.randint(24, 30)
+        bug_line_no = rng.randint(6, total_lines - 4)
 
         code_lines: list[str] = []
         for idx in range(1, total_lines + 1):
@@ -76,6 +86,7 @@ class Seed02TerminalLogVscodeFix(ProceduralSeedTask):
         app_state = {
             "seed_id": self.seed_id,
             "kind": "terminal_vscode",
+            "layout": layout,
             "filename": tpl["filename"],
             "error_text": tpl["error"],
             "err_sec": err_sec,

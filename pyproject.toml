@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "liveos-bench"
-version = "1.0.0"
+version = "1.0.1"
 description = "Real-Time Full-Duplex OS & Enterprise Desktop Benchmark for Streaming Video/Audio Computer-Use Agents"
 readme = "README.md"
 requires-python = ">=3.11"

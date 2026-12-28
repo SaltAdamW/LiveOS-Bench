@@ -4,12 +4,17 @@ A real-time full-duplex OS benchmark and reinforcement learning environment for 
 
 [简体中文](README.md) | English
 
-[Website (EN)](https://saltadamw.github.io/LiveOS-Bench/) · [中文官网](https://saltadamw.github.io/LiveOS-Bench/zh/) · [v1.0.0 Release](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0) · [8-Model Leaderboard](results/MASTER_LEADERBOARD_8_MODELS.md) · [Lisp Machine & RL Docs](docs/RL_ENV_AND_LISP_MACHINE.md) · [Synthesis Pipeline Docs](docs/SYNTHESIS_PIPELINE.md)
+[Website (EN)](https://saltadamw.github.io/LiveOS-Bench/) · [中文官网](https://saltadamw.github.io/LiveOS-Bench/zh/) · [v1.0.1 Release](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.1) · [8-Model Leaderboard](results/MASTER_LEADERBOARD_8_MODELS.md) · [Benchmark Survey & Roadmap](docs/BENCHMARK_SURVEY_AND_DEEPENING_PLAN.md) · [Lisp Machine & RL Docs](docs/RL_ENV_AND_LISP_MACHINE.md) · [Synthesis Pipeline Docs](docs/SYNTHESIS_PIPELINE.md)
 
 Also searched as `LiveOS Bench` or `liveosbench`. This repository currently ships a 1440x900 Web/Python desktop simulation (`LiveSuite` + `livesuite/osworld_apps.py`, not a native VM), adapters, a `1ms` probe, `LispMachineKernel`, the `LiveOS-Factory` offline MVP (`deterministic_offline`), and the 80 `tasks/` plus 8 `OSWorld`-derived `seeds/` currently published as **`public_dev`**. `LiveOS-Factory` routes future private splits into the gitignored `hosted_output/` directory.
 
 ## News
 
+- **2026-12-25**: Released `LiveOS-Bench v1.0.1` ([v1.0.1](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.1)):
+  - **Real environment physics and geometry randomization**: Removed all slow-agent tampering branches in `core/seed_agents.py`; latency loss on `seed05..08` now emerges from real quote windows, live scroll drift, NACK takeover windows, and SLA expiry inside `core/rl_env.py`. Added `derive_layout_config` (`seeds/base.py`, including `layout_family` and `seed>=200` OOD layouts) delivering `unique_pure_geoms = 10/10` across `seed=0..9` on all 8 seeds with `0px` DOM alignment. Completed `snapshot_world` / `restore_world` (deep-copying `EventTape` and mutable runtime fields) and wired `ProgressPoint.cumulative_penalty`.
+  - **Penalty-net Anytime metrics and single-source leaderboard CLI**: Updated `core/anytime_metrics.py` to integrate `max(0, progress - cumulative_penalty)` for `AUC@30s / AUC@60s`, added `signed_latency_tax`, `signed_iq_tax`, 95% Bootstrap CIs (1,000 resamples), and pooled `grounding_miss_rate`. Added `scripts/make_leaderboard.py` wired into `liveos make-leaderboard` and `liveos eval-seeds` (`N/A` exclusion for infra failures, HTTP vs. WS tracks, scrubbed JSON, SHA256 manifest).
+  - **Rendered DOM/SVG factory gates and multi-domain expansion**: `LiveOS-Factory` now extracts `rendered_layout_tree`, a 12x8 role grid, `<svg>` `getBBox()` signatures, and `functional_task_pass` directly from `1440x900` Playwright rendering to block reskins behind fake declarations. Expanded to 3 orthogonal specs (`liveops_dispatch`, `incident_triage_console`, `compliance_approval_desk`), replaced the stub `source_only` ablation with static HTML/JS analysis (`factory/static_analysis.py`), and physicalized 5-Gate factory QA.
+  - **Benchmark survey and roadmap**: Added [docs/BENCHMARK_SURVEY_AND_DEEPENING_PLAN.md](docs/BENCHMARK_SURVEY_AND_DEEPENING_PLAN.md) covering 48 verified arXiv papers and a v1.5 / v2.0 deepening roadmap.
 - **2026-12-24**: Merged scoring fixes and release hygiene (`84e389a`): stripped privileged `target` bypass outside `confirm`, removed `seed02` default `bug_line_no` fallback and `seed08` `reason` substring stuffing, unlatched safety/negative milestones, fixed mid-think SLA penalty ordering, and expanded `Gate 0` (`null_wait`, `only_done`, `corner_clicks_done`). Replaced third-party proxy defaults and hardcoded local paths, added `factory` to wheel packaging, and shipped canonical Apache-2.0 `LICENSE` plus `OSWorld` `NOTICE`.
 - **2026-12-22**: Added the `LiveOS-Factory` MVP (`factory/`, `deterministic_offline` backend, [docs/SYNTHESIS_PIPELINE.md](docs/SYNTHESIS_PIPELINE.md)) and synced the prior 8-model 128-episode `public_dev` snapshot ([MASTER_LEADERBOARD_8_MODELS.md](results/MASTER_LEADERBOARD_8_MODELS.md), pending uniform 5-seed re-run under the hardened grader).
 - **2026-12-21**: Released `LiveOS-Bench v1.0` ([v1.0.0](https://github.com/SaltAdamW/LiveOS-Bench/releases/tag/v1.0.0)) with `LispMachineKernel` (`core/lisp_machine.py`), `AUC@30s / AUC@60s` and dual-tax metrics (`core/anytime_metrics.py`), `LiveOSRLEnv` (`core/rl_env.py`), 8 parameterized seed mother-tasks (`seeds/`), and an experimental Ubuntu 24.04 X11 daemon (`docker/`, not yet wired into `core/rl_env.py`). See [docs/RL_ENV_AND_LISP_MACHINE.md](docs/RL_ENV_AND_LISP_MACHINE.md).
@@ -55,13 +60,17 @@ Real desktop use is continuous and asynchronous. Rows shift by `+44px` while the
 
 No tested model reaches both high offline accuracy and low latency tax: `gpt-6.2-astra` and `gpt-6.1-sol` lose `0.369` to `0.387` to latency tax in `LIVE` mode, while `gemini-live-1` and the three open-weight models stay fast at the cost of `0.606` to `0.725` intrinsic IQ tax. Measured by `Live AUC@60s`, `gpt-6.1-terra` (`0.305`) passes `gpt-6.1-sol` (`0.272`), and `gemini-live-1` (`0.187`) passes `qwen3.8-omni-flash` (`0.172`). On `seed08` in `LIVE` mode, `gemini-live-1` is the only model to score `1.00` (4 steps inside the 5s SLA, `AUC@60s = 0.919`).
 
-### 2. v1.0 Seed Calibration Bounds (`results/seeds_v1_leaderboard.md`)
+### 2. v1.0.1 Seed Calibration Bounds (`seeds 0..4`, `results/seeds_v1_leaderboard.md`)
 
-| Agent | Frozen ↑ | Live ↑ | Latency Tax ↓ | Intrinsic IQ Tax ↓ | AUC@30s ↑ | AUC@60s ↑ | Eff IQ/s ↑ | RT-IQ Ret ↑ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `high_iq_200ms_oracle` | 1.000 | 1.000 | 0.000 | 0.000 | 0.945 | 0.972 | 0.667 | 1.000 |
-| `high_iq_slow_vlm_sim` | 1.000 | 0.325 | 0.675 | 0.000 | 0.359 | 0.448 | 0.032 | 0.461 |
-| `fast_low_iq_omni_sim` | 0.100 | 0.100 | 0.000 | 0.900 | 0.262 | 0.269 | 0.199 | 0.276 |
+1440x900 Playwright verification passes **8/8 `ADMITTED`** (`G0=0.00`, `GC=OK`), with `n=40/8` (8 seed families x 5 seeds) per agent, penalty-net `AUC`, and 1,000-resample Bootstrap 95% CIs (`seed=42`).
+
+| Agent | `n (eps/seeds)` | Frozen ↑ [95% CI] | Live ↑ [95% CI] | IQ Tax ↓ | Signed Latency Tax [95% CI] | AUC@30s ↑ | AUC@60s ↑ [95% CI] | Eff IQ/s ↑ | RT-IQ Ret ↑ | Grounding Miss ↓ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `high_iq_200ms_oracle` | 40/8 | 1.000 `n/a` | 1.000 `[1.000, 1.000]` | 0.000 | `n/a` (unpaired) | 0.941 | 0.970 `[0.962, 0.978]` | 0.643 | 1.000 | 0.000 (0/31) |
+| `high_iq_slow_vlm_sim` | 40/8 | 1.000 `[1.000, 1.000]` | 0.287 `[0.239, 0.335]` | 0.000 | +0.713 `[+0.670, +0.762]` | 0.192 | 0.240 `[0.201, 0.279]` | 0.016 | 0.247 | 0.000 (0/31) |
+| `fast_low_iq_omni_sim` | 40/8 | 0.100 `[0.059, 0.142]` | 0.100 `[0.060, 0.142]` | 0.900 | +0.000 `[+0.000, +0.000]` | 0.094 | 0.097 `[0.061, 0.140]` | 0.063 | 0.100 | 0.800 (20/25) |
+
+> Note: Reference ceiling uses `in_batch_agent: high_iq_slow_vlm_sim` (`S_ref = 1.000`). The `oracle` baseline runs only `LIVE` inside `Gate A` (`n=40`), so its `Frozen` and paired `Signed Latency Tax` columns are `n/a`.
 
 ### 3. 80-Task Reference Bounds (`results/leaderboard.md`)
 
@@ -126,8 +135,12 @@ uv run liveos replay runs/<episode_run_dir>
 
 # List the 8 OSWorld-derived seeds, run 5-Gate QA, and demo RL rollouts
 uv run liveos seeds
-uv run liveos verify-seeds --seeds 0,1 --report-out results/seeds_v1_gate_report.json
+uv run liveos verify-seeds --seeds 0,1,2,3,4 --report-out results/seeds_v1_gate_report.json --leaderboard-out results/seeds_v1_leaderboard.md
 uv run liveos rl-rollout --episodes 8 --branch-demo
+
+# Dry-run 5-seed real-model plan (requires OPENROUTER_API_KEY / GEMINI_API_KEY) and build reproducible leaderboard
+uv run liveos eval-seeds --seeds 0,1,2,3,4 --dry-run
+uv run liveos make-leaderboard --inputs results/real_models --out-dir results/leaderboard_v101 --expected-seeds 0,1,2,3,4
 ```
 
 Each episode writes `event_tape.jsonl` (frame indices, word timestamps, cursor paths, hit entities), `final_db_state.json` (SQLite end state), and `grade_result.json` (score, subscores, failure codes, process metrics) under `runs/<task>__<agent>__<clock>__<ts>/`.
@@ -196,9 +209,9 @@ class MyStreamingAgent(BaseAgentAdapter):
 
 To reduce coordinate memorization on fixed layouts and generate isolated test variants, `factory/` implements a four-stage synthesis pipeline adapted from SoftwareGym (ICLR 2027, `arXiv:2610.12611`). See [docs/SYNTHESIS_PIPELINE.md](docs/SYNTHESIS_PIPELINE.md).
 
-1. **Diversity gate (`factory/diversity.py`)**: strips styling and copy, then enforces Zhang-Shasha normalized tree-edit distance (`NormTED >= 35.0`), at least 2 layout topology differences, and distinct SVG primitive command signatures to block reskins.
-2. **GUI-guided repair loop (`factory/builder.py`, `gui_eval.py`, `repair_loop.py`)**: renders and exercises each variant in `1440x900` Playwright across `v1` to `v3` rounds (supports `gui_guided` and `source_only` ablation modes).
-3. **Evidence-gated task synthesis (`factory/evidence_tree.py`, `task_synth.py`)**: accepts only leaves backed by passing `eval/summary.json` records and in-bounds bboxes, compiles them into `LispMachineKernel` S-expressions, and runs 5-Gate QA.
+1. **Rendered DOM/SVG diversity gate (`factory/diversity.py`, `gui_eval.py`)**: strips styling and copy, extracts `rendered_layout_tree`, a 12x8 role grid, `<svg>` `getBBox()` signatures, and `functional_task_pass` directly from `1440x900` Playwright rendering, and enforces Zhang-Shasha `NormTED >= 35.0` plus at least 2 layout topology differences to block reskins behind fake declarations.
+2. **GUI-guided repair loop and static ablation (`factory/builder.py`, `domains.py`, `static_analysis.py`, `repair_loop.py`)**: ships 3 orthogonal desktop specs (`liveops_dispatch`, `incident_triage_console`, `compliance_approval_desk`) verified across `v1` to `v3` in `1440x900` Playwright; `source_only` uses `HTMLParser` + JS selector/binding static checks to catch code-level bugs while naturally missing CSS overflow without browser geometry.
+3. **Physicalized evidence-gated task synthesis (`factory/evidence_tree.py`, `task_synth.py`)**: accepts only leaves backed by passing `eval/summary.json` records and in-bounds bboxes, compiles them into `LispMachineKernel` S-expressions, and drives 5-Gate QA via real bbox hits and time/SLA hooks.
 4. **Cost ledger and split isolation (`factory/runner.py`, `manifest.py`, `cost.py`)**: resumes by default (`--no-resume` to restart), emits `manifest.json` (SHA256 fingerprints) and `cost_summary.json`, and isolates `public_dev` (`factory_output/public_dev/`), `rl_train` (`factory_output/rl_train/`), and `hosted_private` (`hosted_output/`, gitignored and blocked from writing into `tasks/`, `seeds/`, or `docs/`).
 
 The current MVP ships with `backend_mode: "deterministic_offline"` (`$0.00`). Plug a real coding LLM into the `CodeRepairBackend` protocol in `factory/builder.py` to scale generation.
@@ -207,8 +220,8 @@ The current MVP ships with `backend_mode: "deterministic_offline"` (`$0.00`). Pl
 # Check structural TED and SVG signature diversity of built-in blueprints
 uv run liveos factory diversity --style-count 3 --min-ted 35.0
 
-# Scaffold a run directory (--split accepts public_dev, rl_train, hosted_private)
-uv run liveos factory scaffold --spec liveops_dispatch --split public_dev --style-count 3 --run-id factory_demo
+# Scaffold a run directory (--spec: liveops_dispatch, incident_triage_console, compliance_approval_desk; --split: public_dev, rl_train, hosted_private)
+uv run liveos factory scaffold --spec incident_triage_console --split public_dev --style-count 3 --run-id factory_demo
 
 # Run all four stages with GUI-guided repair and 5-Gate QA (resume enabled by default)
 uv run liveos factory run --run-dir factory_output/public_dev/factory_demo --max-rounds 3 --repair-mode gui_guided --save-screenshots
